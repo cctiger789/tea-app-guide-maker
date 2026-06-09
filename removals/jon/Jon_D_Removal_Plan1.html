@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Removal Execution Plan — Jon D.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e29;
+    --border: #252a38;
+    --border-bright: #2e3448;
+    --amber: #e8a838;
+    --amber-dim: #a07420;
+    --amber-glow: rgba(232, 168, 56, 0.08);
+    --red: #c94f4f;
+    --red-dim: rgba(201, 79, 79, 0.12);
+    --green: #4a9e6b;
+    --green-dim: rgba(74, 158, 107, 0.12);
+    --blue: #4a7fc1;
+    --blue-dim: rgba(74, 127, 193, 0.12);
+    --text: #dce1ee;
+    --text-dim: #8a90a8;
+    --text-faint: #4a5068;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Libre Baskerville', serif;
+    --display: 'Playfair Display', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR NAV */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 240px;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 32px 0;
+  }
+
+  .sidebar-logo {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .sidebar-logo .case-id {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-logo h1 {
+    font-family: var(--display);
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .sidebar-logo .priority {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--red-dim);
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-section {
+    padding: 0 24px 8px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-faint);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 24px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-link:hover {
+    color: var(--amber);
+    background: var(--amber-glow);
+    border-left-color: var(--amber);
+  }
+
+  .nav-link .nav-num {
+    color: var(--text-faint);
+    font-size: 9px;
+  }
+
+  .nav-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 24px;
+  }
+
+  /* MAIN */
+  .main {
+    margin-left: 240px;
+    padding: 60px 64px;
+    max-width: 1100px;
+  }
+
+  /* HEADER HERO */
+  .hero {
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: var(--amber-dim);
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .meta-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+  }
+
+  .meta-pill strong { color: var(--text); }
+  .meta-pill.high { border-color: var(--red); color: var(--red); background: var(--red-dim); }
+  .meta-pill.amber { border-color: var(--amber-dim); color: var(--amber); background: var(--amber-glow); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--amber);
+    border: 1px solid var(--amber-dim);
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .section-header h2 {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .section-header p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .card.highlight {
+    border-color: var(--amber-dim);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(232, 168, 56, 0.04) 100%);
+  }
+
+  .card.danger {
+    border-color: rgba(201, 79, 79, 0.4);
+    background: var(--red-dim);
+  }
+
+  .card h3 {
+    font-family: var(--display);
+    font-size: 17px;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .card h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    margin-top: 18px;
+  }
+
+  .card h4:first-child { margin-top: 0; }
+
+  /* TWO-COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* EVIDENCE TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+  }
+
+  th {
+    background: var(--surface2);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-bright);
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+
+  td code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--surface2);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--amber);
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.15s;
+  }
+
+  .checklist li:hover { border-color: var(--border-bright); }
+
+  .checklist li .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-bright);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .checklist li.done .check-box {
+    background: var(--green);
+    border-color: var(--green);
+    position: relative;
+  }
+
+  .checklist li.done .check-box::after {
+    content: '✓';
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    font-size: 12px;
+    color: #fff;
+  }
+
+  .checklist li .check-content { flex: 1; }
+
+  .check-step {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .check-title {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .check-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .check-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(74, 127, 193, 0.3);
+    transition: color 0.15s;
+  }
+  .check-link:hover { color: #7ab0e8; }
+
+  /* COPY BLOCKS */
+  .copy-block {
+    background: #0a0c11;
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .copy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .copy-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .copy-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-faint);
+  }
+
+  .copy-btn {
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 5px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+  }
+
+  .copy-btn:hover {
+    background: var(--amber-glow);
+    border-color: var(--amber-dim);
+    color: var(--amber);
+  }
+
+  .copy-btn.copied {
+    background: var(--green-dim);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .copy-to-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .to-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .to-email {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--blue);
+    background: var(--blue-dim);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  .subject-row {
+    padding: 8px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .subject-row strong { color: var(--text); }
+
+  .copy-body {
+    padding: 24px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #b8c0d8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .copy-body .placeholder {
+    background: rgba(232, 168, 56, 0.2);
+    color: var(--amber);
+    padding: 0 4px;
+    border-radius: 2px;
+    font-style: normal;
+  }
+
+  /* LEGAL THEORIES */
+  .theory {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .theory:last-child { border-bottom: none; }
+
+  .theory-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    height: fit-content;
+    margin-top: 2px;
+  }
+  .theory-badge.primary { background: rgba(232, 168, 56, 0.15); color: var(--amber); border: 1px solid var(--amber-dim); }
+  .theory-badge.secondary { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(74,127,193,0.3); }
+  .theory-badge.tertiary { background: rgba(74,158,107,0.1); color: var(--green); border: 1px solid rgba(74,158,107,0.3); }
+
+  .theory-content h4 {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  .theory-content p {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--amber), var(--red));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -34px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--amber);
+  }
+
+  .timeline-dot.urgent { border-color: var(--red); }
+  .timeline-dot.done { background: var(--green); border-color: var(--green); }
+
+  .timeline-day {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--amber);
+    margin-bottom: 6px;
+    letter-spacing: 0.1em;
+  }
+  .timeline-day.urgent { color: var(--red); }
+
+  .timeline-item h4 {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .timeline-item p {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .timeline-actions {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .action-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: var(--surface2);
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+  }
+
+  /* CONTACT GRID */
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    transition: border-color 0.15s;
+  }
+  .contact-card:hover { border-color: var(--border-bright); }
+
+  .contact-org {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-faint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .contact-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .contact-email {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 6px;
+    text-decoration: none;
+  }
+
+  .contact-url {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    display: block;
+    word-break: break-all;
+    text-decoration: none;
+  }
+
+  .contact-email:hover, .contact-url:hover { text-decoration: underline; }
+
+  /* DRAFT STATUS */
+  .draft-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .draft-row:last-child { border-bottom: none; }
+
+  .draft-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .draft-status.update { background: rgba(232,168,56,0.12); color: var(--amber); border: 1px solid var(--amber-dim); }
+  .draft-status.use { background: var(--green-dim); color: var(--green); border: 1px solid rgba(74,158,107,0.3); }
+  .draft-status.internal { background: var(--surface2); color: var(--text-faint); border: 1px solid var(--border); }
+
+  .draft-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    flex: 1;
+  }
+  .draft-action { font-size: 13px; color: var(--text-dim); font-style: italic; }
+
+  /* BANNER */
+  .banner {
+    background: var(--amber-glow);
+    border: 1px solid var(--amber-dim);
+    border-radius: 6px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .banner-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .banner-text {
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .banner-text strong { color: var(--amber); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 80px;
+    padding: 32px 64px;
+    border-top: 1px solid var(--border);
+    margin-left: 240px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1000px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 40px 24px; }
+    footer { margin-left: 0; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="case-id">CASE · JON-D-001</div>
+    <h1>Jon D.<br>Removal Plan</h1>
+    <span class="priority">⬤ HIGH PRIORITY</span>
+  </div>
+
+  <div class="nav-section">Overview</div>
+  <a href="#summary" class="nav-link"><span class="nav-num">01</span> Case Summary</a>
+  <a href="#evidence" class="nav-link"><span class="nav-num">02</span> Evidence on File</a>
+  <a href="#legal" class="nav-link"><span class="nav-num">03</span> Legal Theories</a>
+
+  <hr class="nav-divider">
+  <div class="nav-section">Action Plan</div>
+  <a href="#checklist" class="nav-link"><span class="nav-num">04</span> Step-by-Step Checklist</a>
+  <a href="#contacts" class="nav-link"><span class="nav-num">05</span> Contact Directory</a>
+
+  <hr class="nav-divider">
+  <div class="nav-section">Copy-Paste</div>
+  <a href="#inapp" class="nav-link"><span class="nav-num">06</span> Tea In-App Report</a>
+  <a href="#support-email" class="nav-link"><span class="nav-num">07</span> Tea Support Email</a>
+  <a href="#formal" class="nav-link"><span class="nav-num">08</span> Formal C&D Letter</a>
+  <a href="#vercel" class="nav-link"><span class="nav-num">09</span> Vercel Abuse Report</a>
+  <a href="#firebase" class="nav-link"><span class="nav-num">10</span> Google Cloud Report</a>
+  <a href="#final-notice" class="nav-link"><span class="nav-num">11</span> Final Escalation Notice</a>
+
+  <hr class="nav-divider">
+  <div class="nav-section">Timeline</div>
+  <a href="#timeline" class="nav-link"><span class="nav-num">12</span> Escalation Timeline</a>
+  <a href="#drafts" class="nav-link"><span class="nav-num">13</span> Existing Drafts</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Removal Execution Plan</div>
+    <h1>Jon D.<br>Full Enforcement File</h1>
+    <div class="hero-meta">
+      <span class="meta-pill high">⬤ HIGH PRIORITY</span>
+      <span class="meta-pill amber">Active Case</span>
+      <span class="meta-pill"><strong>Jurisdiction:</strong> North Carolina, United States</span>
+      <span class="meta-pill"><strong>Platform:</strong> Tea — Men's Feed</span>
+      <span class="meta-pill"><strong>Prepared:</strong> February 18, 2026</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: CASE SUMMARY -->
+  <section class="section" id="summary">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div>
+        <h2>Case Summary</h2>
+        <p>Who the client is, what was posted, and why it must be removed</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">⚠</div>
+      <div class="banner-text">
+        <strong>https://teaforwomen.onelink.me/Jqip/share?postId=Of39b0dc-44e5-4637-940f-7eac5f70fea6
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card highlight">
+        <h3>Client</h3>
+        <h4>Identity</h4>
+        <p>Jon DeGregorio, 28, Raleigh, NC</p>
+        <h4>Tea Profile Listed As</h4>
+        <p>"Jon, 30 – Kill Devil Hills, NC"</p>
+        <h4>Posted By</h4>
+        <p>Tea user <code>alexwashere</code></p>
+        <h4>Approximate Post Date</h4>
+        <p>April 21, 2025 (inferred from "306d" age marker in E03 screenshot)</p>
+        <h4>Post Flags</h4>
+        <p>1 green / 6 red</p>
+      </div>
+      <div class="card">
+        <h3>The Photograph</h3>
+        <h4>Filename</h4>
+        <p><code>WeddingatDukes.jpg</code></p>
+        <h4>Captured</h4>
+        <p>July 14, 2019 at 18:00 local time — private wedding event</p>
+        <h4>Device</h4>
+        <p>Samsung Galaxy Note 10 (SM-N970U, Software N970USQS5FUE3)</p>
+        <h4>GPS</h4>
+        <p>34.2075°N, 77.7964°W — Wilmington, NC area</p>
+        <h4>EXIF Status</h4>
+        <p>Fully preserved. Authorship, device, timestamp, and GPS all confirmed.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>What the Post Says</h3>
+      <h4>Original Post Text (alexwashere)</h4>
+      <p>Alleges persistent sexual messaging, references a chastity belt and domination preferences, states that the subject treated being ignored as a turn-on, ends with "blocked."</p>
+      <h4>Comment Thread</h4>
+      <table>
+        <thead><tr><th>User</th><th>Allegation</th></tr></thead>
+        <tbody>
+          <tr><td><code>Jade Stone</code></td><td>"Do you believe he's really a therapist??"</td></tr>
+          <tr><td><code>waveshi</code></td><td>Alleges immediate sexual conversation, repeated account recreation, found her on social media — "absolute nightmare"</td></tr>
+          <tr><td><code>espresso martinisx</code></td><td>States he comes into her workplace frequently</td></tr>
+          <tr><td><code>feministragebait</code></td><td>Partially positive: knows him professionally as a PT, says he does not cross lines with clients (supports client's position)</td></tr>
+        </tbody>
+      </table>
+      <h4>Key Point</h4>
+      <p style="font-style:italic; color:var(--text-dim);">No post or comment contains verifiable evidence. All allegations are presented as fact. One commenter actively contradicts the professional fitness narrative.</p>
+    </div>
+
+    <div class="card">
+      <h3>Infrastructure</h3>
+      <table>
+        <thead><tr><th>Layer</th><th>Provider</th><th>Detail</th><th>Abuse Contact</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Frontend / Web App</td>
+            <td>Vercel</td>
+            <td><code>app.teaforwomen.com</code> → CNAME Vercel (AS54113)</td>
+            <td><a href="mailto:abuse@vercel.com" style="color:var(--blue);">abuse@vercel.com</a></td>
+          </tr>
+          <tr>
+            <td>Backend + Media Storage</td>
+            <td>Google Cloud Firebase</td>
+            <td>Project: <code>tea-the-app</code> | Bucket: <code>tea-the-app.appspot.com</code></td>
+            <td><a href="mailto:cloud-abuse@google.com" style="color:var(--blue);">cloud-abuse@google.com</a></td>
+          </tr>
+          <tr>
+            <td>Marketing Site DNS</td>
+            <td>Cloudflare</td>
+            <td><code>teatheapp.com</code> | IP: 104.21.91.142 (AS13335)</td>
+            <td><a href="mailto:abuse@cloudflare.com" style="color:var(--blue);">abuse@cloudflare.com</a></td>
+          </tr>
+          <tr>
+            <td>Marketing Site Host</td>
+            <td>AWS</td>
+            <td><code>www.teaforwomen.com</code> | IP: 75.2.70.75 (AS16509)</td>
+            <td><a href="mailto:abuse@amazonaws.com" style="color:var(--blue);">abuse@amazonaws.com</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EVIDENCE -->
+  <section class="section" id="evidence">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div>
+        <h2>Evidence on File</h2>
+        <p>All files confirmed in the case workspace</p>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>ID</th><th>File</th><th>Description</th><th>Used In</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>E01</code></td>
+          <td><code>WeddingatDukes.jpg</code></td>
+          <td>Original wedding photograph — establishes copyright ownership</td>
+          <td>All notices, formal letter</td>
+        </tr>
+        <tr>
+          <td><code>E02</code></td>
+          <td><code>METADATAOFWEDDINGATDUKES.jpg</code></td>
+          <td>Screenshot of EXIF metadata confirming device, date, GPS</td>
+          <td>All notices, formal letter</td>
+        </tr>
+        <tr>
+          <td><code>E03</code></td>
+          <td>Tea post screenshot compilation</td>
+          <td>Screenshots of post text, flags (1 green / 6 red), and all comments</td>
+          <td>All notices, app store flags</td>
+        </tr>
+        <tr>
+          <td><code>E04</code></td>
+          <td><code>Jon.pdf</code></td>
+          <td>Full text extraction of the post and comment thread</td>
+          <td>Defamation track, escalation</td>
+        </tr>
+        <tr>
+          <td><code>E05</code></td>
+          <td><code>Jon_Degregorio_Case_file.pdf</code></td>
+          <td>Contextual case notes</td>
+          <td>Internal reference</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="banner">
+      <div class="banner-icon">📁</div>
+      <div class="banner-text">
+        <strong>Action before sending anything:</strong> Combine E01, E02, and E03 into a single attachment packet labeled <code style="font-family:var(--mono); font-size:12px; background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:2px;">JonD_Evidence_Packet.zip</code>. Attach this packet to every outgoing notice.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>EXIF Metadata Record (E02)</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Filename</td><td><code>WeddingatDukes.jpg</code></td></tr>
+          <tr><td>File Type</td><td>JPEG | 809 KB</td></tr>
+          <tr><td>Make / Model</td><td>Samsung SM-N970U (Galaxy Note 10)</td></tr>
+          <tr><td>Software</td><td>N970USQS5FUE3</td></tr>
+          <tr><td>DateTime Original</td><td>2019-07-14 14:00:00 (local); GPS stamp 18:00:00 UTC</td></tr>
+          <tr><td>Subsecond Time</td><td>123</td></tr>
+          <tr><td>Exposure / f-stop / ISO</td><td>1/1200 · f/1.5 · ISO 50</td></tr>
+          <tr><td>Focal Length</td><td>4.3 mm</td></tr>
+          <tr><td>Resolution</td><td>1802 × 1802 px (3.2 MP)</td></tr>
+          <tr><td>GPS Position</td><td>34.2075000000°N, 77.7964000000°W</td></tr>
+          <tr><td>GPS Altitude</td><td>3 m above sea level</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LEGAL THEORIES -->
+  <section class="section" id="legal">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div>
+        <h2>Legal Theories</h2>
+        <p>Five independent grounds — use in priority order in all communications</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="theory">
+        <span class="theory-badge primary">PRIMARY</span>
+        <div class="theory-content">
+          <h4>Federal Copyright Infringement — 17 U.S.C. § 106 / DMCA § 512(c)</h4>
+          <p>The EXIF metadata in E02 establishes Jon DeGregorio as the creator and copyright owner of WeddingatDukes.jpg. The photograph was uploaded without authorization by "alexwashere." This is the strongest, fastest path to removal — platforms must act on properly filed DMCA notices to retain safe harbor. No signed copyright registration is required for a § 512(c) takedown notice.</p>
+        </div>
+      </div>
+      <div class="theory">
+        <span class="theory-badge secondary">SECONDARY</span>
+        <div class="theory-content">
+          <h4>Defamation / Libel — North Carolina Common Law</h4>
+          <p>The post and comments contain false statements of fact about Jon's private sexual conduct, presented to a broad audience as established truth, causing measurable reputational harm to a named, identifiable individual. The professional allegations (therapist fitness) are directly contradicted by commenter feministragebait.</p>
+        </div>
+      </div>
+      <div class="theory">
+        <span class="theory-badge tertiary">TERTIARY</span>
+        <div class="theory-content">
+          <h4>Appropriation of Likeness — Renwick v. News & Observer, 310 N.C. 312 (1984)</h4>
+          <p>North Carolina common law recognizes a private right of action when an individual's likeness is used without consent for commercial or reputational gain. Cropping and repurposing a private wedding photograph to publicly identify and damage Jon's reputation falls squarely within this doctrine.</p>
+        </div>
+      </div>
+      <div class="theory">
+        <span class="theory-badge tertiary">TERTIARY</span>
+        <div class="theory-content">
+          <h4>Intrusion Upon Seclusion — Hall v. Post, 323 N.C. 259 (1988)</h4>
+          <p>The extraction of a private individual's likeness from a private wedding event and its repurposing in a public harassment context is highly offensive to a reasonable person — the standard established in Hall v. Post for an actionable intrusion upon seclusion claim.</p>
+        </div>
+      </div>
+      <div class="theory">
+        <span class="theory-badge secondary">STATUTORY</span>
+        <div class="theory-content">
+          <h4>NC Unfair & Deceptive Trade Practices Act — N.C. Gen. Stat. § 75-1.1</h4>
+          <p>The platform's continued hosting of defamatory and infringing content after receiving a valid demand constitutes an unfair or deceptive act in commerce. Violation entitles the plaintiff to treble damages under § 75-16. This is the enforcement hook for the NC Attorney General complaint.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CHECKLIST -->
+  <section class="section" id="checklist">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div>
+        <h2>Step-by-Step Action Checklist</h2>
+        <p>Execute in order. All Day 0 steps should be completed the same day.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px;">Phase 1 — Preparation (Before Sending Anything)</h3>
+    <ul class="checklist" style="margin-bottom:32px;">
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">PREP · Step 1</div>
+          <div class="check-title">Retrieve the Tea Post URL</div>
+          <div class="check-desc">https://teaforwomen.onelink.me/Jqip/share?postId=Of39b0dc-44e5-4637-940f-7eac5f70fea6</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">PREP · Step 2</div>
+          <div class="check-title">Update the Existing DMCA Draft</div>
+          <div class="check-desc">Open <code style="font-family:var(--mono); font-size:11px;">dmca_draft.md</code> in the Drafts folder. Insert the Tea post URL retrieved in Step 1 into the field marked <code style="font-family:var(--mono); font-size:11px;">[Insert Tea URLs]</code>. Save as final version.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">PREP · Step 3</div>
+          <div class="check-title">Assemble the Evidence Packet</div>
+          <div class="check-desc">Combine E01 (WeddingatDukes.jpg), E02 (METADATAOFWEDDINGATDUKES.jpg), and E03 (Tea post screenshots) into a single file labeled <code style="font-family:var(--mono); font-size:11px;">JonD_Evidence_Packet.zip</code>. This packet is attached to every outgoing notice.</div>
+        </div>
+      </li>
+    </ul>
+
+    <h3 style="font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px;">Phase 2 — Day 0 Sends (All Same Day)</h3>
+    <ul class="checklist" style="margin-bottom:32px;">
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track A · Step 4</div>
+          <div class="check-title">Tea In-App Report</div>
+          <div class="check-desc">Open Tea app → navigate to the post → three-dot menu → Report → "Harassment / False Information." Paste the in-app report text from Section 06 below. Submit. Screenshot confirmation if provided.</div>
+          <a class="check-link" href="#inapp">→ Jump to in-app report text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track A · Step 5</div>
+          <div class="check-title">Tea Support Email</div>
+          <div class="check-desc">Send the Tea Support email to <strong>support@teatheapp.com</strong> and <strong>help@teatheapp.com</strong>. Attach JonD_Evidence_Packet.zip. Log the ticket number in Communications Log entry C01.</div>
+          <a class="check-link" href="#support-email">→ Jump to Tea support email text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track B · Step 6</div>
+          <div class="check-title">Formal DMCA / Cease-and-Desist Letter</div>
+          <div class="check-desc">Send to <strong>support@teatheapp.com</strong> and <strong>dev@teatheapp.com</strong>. Subject: "DMCA Takedown Notice & Cease-and-Desist — Jon DeGregorio." Attach evidence packet. Log as Communications Log entry C02.</div>
+          <a class="check-link" href="#formal">→ Jump to formal letter text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track C · Step 7</div>
+          <div class="check-title">Vercel Abuse Report</div>
+          <div class="check-desc">Send to <strong>abuse@vercel.com</strong> and submit via the Vercel abuse form. Attach evidence packet. Log as Communications Log entry C03.</div>
+          <a class="check-link" href="https://vercel.com/abuse" target="_blank">→ Vercel Abuse Form (opens new tab)</a>
+          <br><a class="check-link" href="#vercel">→ Jump to Vercel report text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track C · Step 8</div>
+          <div class="check-title">Google Cloud / Firebase Abuse Report</div>
+          <div class="check-desc">Send to <strong>cloud-abuse@google.com</strong> and submit via Google Cloud's abuse form. Reference Firebase project <code style="font-family:var(--mono); font-size:11px;">tea-the-app</code> and bucket <code style="font-family:var(--mono); font-size:11px;">tea-the-app.appspot.com</code>. Attach evidence packet. Log as Communications Log entry C04.</div>
+          <a class="check-link" href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank">→ Google Cloud Abuse Form (opens new tab)</a>
+          <br><a class="check-link" href="#firebase">→ Jump to Google Cloud report text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track D · Step 9</div>
+          <div class="check-title">Google Play Flag</div>
+          <div class="check-desc">Open Google Play Store → search "Tea for Women" → tap three-dot menu on the listing → Flag as Inappropriate → select "Violates privacy or copyright." Attach/reference evidence if the form allows.</div>
+          <a class="check-link" href="https://play.google.com/store/apps/details?id=com.teatheapp" target="_blank">→ Tea on Google Play</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track D · Step 10</div>
+          <div class="check-title">Apple App Store Flag</div>
+          <div class="check-desc">Open Apple App Store → find Tea app listing → scroll to bottom → "Report a Problem" → "Offensive or Illegal Content." State that the app is being used to host an unauthorized copyrighted image and defamatory content targeting a private individual.</div>
+          <a class="check-link" href="https://reportaproblem.apple.com" target="_blank">→ Apple Report a Problem</a>
+        </div>
+      </li>
+    </ul>
+
+    <h3 style="font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px;">Phase 3 — Follow-Up (If No Response)</h3>
+    <ul class="checklist">
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 7 · Step 11</div>
+          <div class="check-title">Tea Follow-Up Email</div>
+          <div class="check-desc">If no response or removal by Day 7, send a follow-up to support@teatheapp.com referencing your original ticket number from C01. State that Vercel and Google Cloud escalations are already active and that you will proceed to the NC Attorney General if no action is taken by Day 14.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 14 · Step 12</div>
+          <div class="check-title">Send Final Notice Letter</div>
+          <div class="check-desc">If still no removal by Day 14, send the Final Escalation Notice from Section 11 below. This is the last communication before regulatory filing.</div>
+          <a class="check-link" href="#final-notice">→ Jump to Final Notice text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 30 · Step 13</div>
+          <div class="check-title">NC Attorney General Complaint</div>
+          <div class="check-desc">File a consumer protection complaint with the NC Attorney General's office at ncdoj.gov under N.C. Gen. Stat. § 75-1.1 (UDTPA). Attach the original C&D letter, the Final Notice, and the evidence packet.</div>
+          <a class="check-link" href="https://ncdoj.gov/protecting-consumers/consumer-hotline/file-a-complaint/" target="_blank">→ File NC AG Complaint (opens new tab)</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 45 · Step 14</div>
+          <div class="check-title">Copyright Claims Board / Civil Suit Evaluation</div>
+          <div class="check-desc">Evaluate filing with the Copyright Claims Board (CCB) under 17 U.S.C. § 1502 for the copyright track. Evaluate civil suit in NC Superior Court for injunctive relief, actual damages, and treble damages under N.C. Gen. Stat. § 75-16 for the defamation and UDTPA tracks.</div>
+          <a class="check-link" href="https://ccb.gov/claimants/file-a-claim/" target="_blank">→ Copyright Claims Board Filing (opens new tab)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- SECTION 5: CONTACTS -->
+  <section class="section" id="contacts">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div>
+        <h2>Complete Contact Directory</h2>
+        <p>All email addresses, forms, and direct links used in this case</p>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div class="contact-card">
+        <div class="contact-org">Tea Platform</div>
+        <div class="contact-name">Tea Support</div>
+        <a class="contact-email" href="mailto:support@teatheapp.com">support@teatheapp.com</a>
+        <a class="contact-email" href="mailto:help@teatheapp.com">help@teatheapp.com</a>
+        <a class="contact-email" href="mailto:dev@teatheapp.com">dev@teatheapp.com</a>
+        <a class="contact-url" href="https://app.teaforwomen.com" target="_blank">app.teaforwomen.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Frontend Hosting</div>
+        <div class="contact-name">Vercel</div>
+        <a class="contact-email" href="mailto:abuse@vercel.com">abuse@vercel.com</a>
+        <a class="contact-url" href="https://vercel.com/abuse" target="_blank">vercel.com/abuse</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Backend / Media Storage</div>
+        <div class="contact-name">Google Cloud</div>
+        <a class="contact-email" href="mailto:cloud-abuse@google.com">cloud-abuse@google.com</a>
+        <a class="contact-url" href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank">Google Cloud Abuse Form</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">DNS / CDN</div>
+        <div class="contact-name">Cloudflare</div>
+        <a class="contact-email" href="mailto:abuse@cloudflare.com">abuse@cloudflare.com</a>
+        <a class="contact-url" href="https://abuse.cloudflare.com" target="_blank">abuse.cloudflare.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Marketing Site</div>
+        <div class="contact-name">AWS</div>
+        <a class="contact-email" href="mailto:abuse@amazonaws.com">abuse@amazonaws.com</a>
+        <a class="contact-url" href="https://aws.amazon.com/forms/report-abuse" target="_blank">AWS Report Abuse Form</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Domain Registrar</div>
+        <div class="contact-name">Squarespace</div>
+        <a class="contact-email" href="mailto:abuse-complaints@squarespace.com">abuse-complaints@squarespace.com</a>
+        <a class="contact-url" href="https://domains.squarespace.com" target="_blank">domains.squarespace.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">App Store</div>
+        <div class="contact-name">Google Play</div>
+        <a class="contact-url" href="https://play.google.com/store/apps/details?id=com.teatheapp" target="_blank">Flag on Google Play</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">App Store</div>
+        <div class="contact-name">Apple App Store</div>
+        <a class="contact-url" href="https://reportaproblem.apple.com" target="_blank">reportaproblem.apple.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Regulatory</div>
+        <div class="contact-name">NC Attorney General</div>
+        <a class="contact-url" href="https://ncdoj.gov/protecting-consumers/consumer-hotline/file-a-complaint/" target="_blank">File NC AG Complaint</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: IN-APP REPORT -->
+  <section class="section" id="inapp">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div>
+        <h2>Tea In-App Report</h2>
+        <p>Paste this into the Tea "Report" free-text field when flagging the post inside the app</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">📱</div>
+      <div class="banner-text">
+        <strong>How to access the report field:</strong> Open Tea → find the post "Jon, 30 – Kill Devil Hills, NC" → tap three-dot menu (⋮) → Report → select "Harassment / False Information" → paste text below into the comment/description field → Submit.
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">In-App Report Text</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="copy-meta">Tea Report Field</span>
+          <button class="copy-btn" onclick="copyBlock(this, 'inapp-text')">Copy</button>
+        </div>
+      </div>
+      <div class="copy-body" id="inapp-text">I am reporting this post for the following violations of Tea's Terms of Service and applicable law:
+
+1. COPYRIGHT INFRINGEMENT — The photograph used to identify the subject ("Jon, 30 – Kill Devil Hills, NC") is a copyrighted image originally captured on July 14, 2019, on a Samsung Galaxy Note 10 (SM-N970U) at a private wedding event. Full EXIF metadata confirming authorship, device, timestamp, and GPS location is available and has been preserved. This photo was posted without the copyright owner's permission, in violation of 17 U.S.C. § 106 and Tea's own content policies.
+
+2. DEFAMATION — The post contains unverified, defamatory allegations about the subject's private sexual conduct presented as established fact. Multiple comments compound the harm with additional false or unverifiable statements. This is coordinated harassment, not a legitimate safety warning, and violates Tea's policies on toxic discourse and user safety.
+
+3. APPROPRIATION OF LIKENESS — The unauthorized use of the subject's likeness to facilitate public reputational harm violates North Carolina common law (Renwick v. News & Observer, 310 N.C. 312 (1984)) and Tea's platform policies.
+
+Requested action: Immediate removal of the post, all associated comments, and all cached copies of the photograph from Tea's servers and CDN.
+
+Supporting evidence (original photo, EXIF metadata, post screenshots) has been submitted separately to support@teatheapp.com.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: SUPPORT EMAIL -->
+  <section class="section" id="support-email">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div>
+        <h2>Tea Support Email</h2>
+        <p>Send simultaneously with the formal C&D letter on Day 0</p>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Tea Support Email</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'support-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">support@teatheapp.com</span>
+        <span class="to-email">help@teatheapp.com</span>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> DMCA Takedown & Harassment Report — Unauthorized Photo + Defamatory Post — Jon DeGregorio</div>
+      <div class="copy-body" id="support-text">To the Tea Trust & Safety Team,
+
+I am writing on behalf of Jon DeGregorio regarding a post on your platform that requires immediate removal. The post is titled "Jon, 30 – Kill Devil Hills, NC" and was published to the Men's Feed by user "alexwashere."
+
+Post URL: <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=Of39b0dc-44e5-4637-940f-7eac5f70fea6
+</span>
+
+This notice asserts two independent, concurrent grounds for removal:
+
+─────────────────────────────────────────
+GROUND 1 — COPYRIGHT INFRINGEMENT (17 U.S.C. § 512(c))
+─────────────────────────────────────────
+
+The photograph used to visually identify the subject is a copyrighted image titled "WeddingatDukes.jpg," created on July 14, 2019, at approximately 18:00 local time, using a Samsung Galaxy Note 10 (SM-N970U) owned by the copyright holder. The image was captured at a private wedding event and has never been licensed for public use.
+
+Full EXIF metadata — including device make and model, capture date and time, and GPS coordinates (34.2075°N, 77.7964°W) — is preserved and attached (Exhibits E01 and E02). The poster "alexwashere" uploaded a cropped version of this image without authorization, in violation of 17 U.S.C. § 106.
+
+We request removal pursuant to your DMCA obligations under 17 U.S.C. § 512(c).
+
+─────────────────────────────────────────
+GROUND 2 — DEFAMATION, HARASSMENT, AND APPROPRIATION OF LIKENESS
+─────────────────────────────────────────
+
+The post text and comment thread contain false statements of fact about Jon DeGregorio's private sexual conduct, presented as established truth without any corroborating evidence, and directed at a named, identifiable private individual. These statements cause demonstrable reputational harm.
+
+The post and comments violate Tea's published policies on toxic discourse, sexual content, user safety, and harassment. Under North Carolina common law (Renwick v. News & Observer, 310 N.C. 312 (1984)) and the NC Unfair and Deceptive Trade Practices Act (N.C. Gen. Stat. § 75-1.1), the unauthorized commercial use of a private individual's likeness to facilitate harassment constitutes actionable harm.
+
+─────────────────────────────────────────
+REQUESTED ACTION
+─────────────────────────────────────────
+
+1. Immediate removal of the post and all associated comments
+2. Removal of the unauthorized photograph and all cached or stored copies from Tea's servers and CDN infrastructure
+3. Written confirmation of removal within 10 business days
+
+Attachments: JonD_Evidence_Packet.zip (E01 — Original Photo, E02 — Metadata Screenshot, E03 — Post Screenshots)
+
+Good faith statement: I affirm, under penalty of perjury, that the information in this notice is accurate, that the photograph was created by the copyright holder, and that its use on your platform is not authorized by the copyright owner, the law, or fair use.
+
+Sincerely,
+<span class="placeholder">Jon DeGregorio
+</span>
+<span class="placeholder">JONDGREG10@GMAIL.COM
+</span>
+    </div>
+  </section>
+
+  <!-- SECTION 8: FORMAL LETTER -->
+  <section class="section" id="formal">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <div>
+        <h2>Formal DMCA Takedown Notice & Cease-and-Desist</h2>
+        <p>The primary legal demand. Send to support@ and dev@teatheapp.com on Day 0.</p>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Formal C&D / DMCA Letter</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'formal-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">support@teatheapp.com</span>
+        <span class="to-email">dev@teatheapp.com</span>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> DMCA Takedown Notice & Cease-and-Desist — Jon DeGregorio — Unauthorized Copyrighted Image & Defamatory Content</div>
+      <div class="copy-body" id="formal-text">NOTICE OF COPYRIGHT INFRINGEMENT AND CEASE-AND-DESIST DEMAND
+Pursuant to 17 U.S.C. § 512(c) — Digital Millennium Copyright Act
+
+Reference: Jon DeGregorio v. Tea (Tea for Women) — Men's Feed Post
+From: <span class="placeholder">Jon DeGregorio
+</span>
+To: Designated DMCA Agent and Legal Team, Tea Dating Advice, Inc.
+
+══════════════════════════════════════════
+I. IDENTIFICATION OF THE INFRINGED WORK
+══════════════════════════════════════════
+
+The copyrighted work at issue is a JPEG photograph titled "WeddingatDukes.jpg" (the "Work"). The Work was created on July 14, 2019, at approximately 18:00 local time at a private wedding event. It was captured using a Samsung Galaxy Note 10 (Model SM-N970U, Software N970USQS5FUE3). EXIF metadata embedded in the original file confirms the following:
+
+  File Name:          WeddingatDukes.jpg
+  Capture Date/Time:  2019-07-14 14:00:00 local; GPS timestamp 18:00:00 UTC
+  Subsecond Time:     123
+  Device:             Samsung SM-N970U (Galaxy Note 10)
+  Software:           N970USQS5FUE3
+  Exposure:           1/1200 · f/1.5 · ISO 50 · 4.3 mm focal length
+  Resolution:         1802 × 1802 px (3.2 MP)
+  GPS Position:       34.2075000000°N, 77.7964000000°W
+  GPS Altitude:       3 m above sea level
+
+The Work has never been licensed, published, or otherwise authorized for third-party use. Copyright in the Work vests in Jon DeGregorio as its creator and sole owner.
+
+══════════════════════════════════════════
+II. IDENTIFICATION OF THE INFRINGING MATERIAL
+══════════════════════════════════════════
+
+The infringing material consists of a cropped, publicly displayed version of the Work uploaded without authorization to Tea's Men's Feed by user "alexwashere."
+
+  Infringing URL:     <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=Of39b0dc-44e5-4637-940f-7eac5f70fea6
+</span>
+  Post Title:         "Jon, 30 – Kill Devil Hills, NC"
+ Post Date:  April 21, 2025
+  Platform Section:   Men's Feed
+ 
+
+The infringing post attaches the unauthorized image alongside defamatory allegations regarding the subject's private sexual conduct.
+
+══════════════════════════════════════════
+III. LEGAL CLAIMS
+══════════════════════════════════════════
+
+A. FEDERAL COPYRIGHT INFRINGEMENT — 17 U.S.C. § 106
+The reproduction, display, and distribution of the Work on your platform without the copyright holder's authorization constitutes infringement of the exclusive rights enumerated under 17 U.S.C. § 106(1), (4), and (5).
+
+B. DMCA SAFE HARBOR CONDITION — 17 U.S.C. § 512(c)
+Upon receipt of this properly filed notice, Tea's safe harbor protection is conditioned on acting expeditiously to remove or disable access to the infringing material. Failure to act will expose Tea to direct and secondary liability.
+
+C. DEFAMATION / LIBEL — NORTH CAROLINA COMMON LAW
+The post text and associated comment thread contain false statements of fact regarding Jon DeGregorio's private sexual conduct. These statements are published to a broad, anonymous audience as established fact; they are not framed as opinion. They cause material reputational harm to a named, identifiable private individual in his professional and personal life.
+
+D. APPROPRIATION OF LIKENESS — Renwick v. News & Observer, 310 N.C. 312 (1984)
+The unauthorized commercial use of the subject's likeness — extracted from a private wedding photograph and repurposed to identify him in a defamatory context on a commercial platform — violates North Carolina common law.
+
+E. INTRUSION UPON SECLUSION — Hall v. Post, 323 N.C. 259, 372 S.E.2d 711 (1988)
+The extraction of a private individual's likeness from a private wedding event and its repurposing in a public harassment context is highly offensive to a reasonable person under the standard established in Hall v. Post.
+
+F. NC UNFAIR & DECEPTIVE TRADE PRACTICES ACT — N.C. Gen. Stat. § 75-1.1
+The platform's hosting of defamatory and infringing content constitutes an unfair or deceptive act in commerce. Continued non-compliance after this notice creates exposure to treble damages under N.C. Gen. Stat. § 75-16.
+
+══════════════════════════════════════════
+IV. DEMANDS
+══════════════════════════════════════════
+
+We hereby demand that Tea Dating Advice, Inc.:
+
+1. Immediately remove and permanently disable the infringing post, all associated comments, and all copies of the unauthorized photograph from Tea's servers, CDN infrastructure (Vercel, AS54113), and Firebase Storage (tea-the-app.appspot.com);
+
+2. Preserve all server logs, account data associated with user "alexwashere," and any data related to the origin or upload of the Work, for potential litigation purposes;
+
+3. Provide written confirmation of removal to <span class="placeholder">JONDGREG10@GMAIL.COM
+</span> within ten (10) business days of receipt of this notice.
+
+Failure to comply will result in, without limitation:
+  - Escalation to Tea's hosting providers: Vercel (abuse@vercel.com) and Google Cloud Firebase (cloud-abuse@google.com)
+  - Complaint to the NC Attorney General's Consumer Protection Division (ncdoj.gov)
+  - Filing before the Copyright Claims Board (17 U.S.C. § 1502)
+  - Civil proceedings in North Carolina Superior Court seeking injunctive relief, actual damages, and treble damages under N.C. Gen. Stat. § 75-16
+
+══════════════════════════════════════════
+V. STATUTORY AFFIRMATIONS (17 U.S.C. § 512(c)(3))
+══════════════════════════════════════════
+
+I affirm under penalty of perjury under the laws of the United States that:
+  (i)  The information in this notice is accurate;
+  (ii) I am authorized to act on behalf of the copyright owner;
+  (iii) I have a good faith belief that the use of the Work described above is not authorized by the copyright owner, its agent, or the law.
+
+Respectfully submitted,
+
+<span class="placeholder">Jon DeGregorio
+</span>
+<span class="placeholder">JONDGREG10@GMAIL.COM</span>
+
+Attachments:
+  E01 — WeddingatDukes.jpg (Original Copyrighted Photograph)
+  E02 — METADATAOFWEDDINGATDUKES.jpg (EXIF Metadata Screenshot)
+  E03 — Tea Post Screenshot Compilation</div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: VERCEL -->
+  <section class="section" id="vercel">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <div>
+        <h2>Vercel Abuse Report</h2>
+        <p>Send to abuse@vercel.com and submit via vercel.com/abuse on Day 0</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">🔗</div>
+      <div class="banner-text">
+        <strong>Submit via both channels:</strong> Email to <a href="mailto:abuse@vercel.com" style="color:var(--amber);">abuse@vercel.com</a> AND submit the web form at <a href="https://vercel.com/abuse" target="_blank" style="color:var(--amber);">vercel.com/abuse</a>. Attach JonD_Evidence_Packet.zip to the email.
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Vercel Abuse Report</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'vercel-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">abuse@vercel.com</span>
+        <span class="to-label" style="margin-left:8px;">FORM</span>
+        <a href="https://vercel.com/abuse" target="_blank" style="font-family:var(--mono); font-size:11px; color:var(--green);">vercel.com/abuse</a>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> Copyright Infringement & Privacy Abuse — Unauthorized Image Hosted via app.teaforwomen.com (Vercel AS54113)</div>
+      <div class="copy-body" id="vercel-text">To the Vercel Trust & Safety Team,
+
+I am reporting an active copyright infringement and privacy violation involving content served through Vercel infrastructure at app.teaforwomen.com (CNAME → Vercel, ASN AS54113).
+
+──────────────────────────────
+NATURE OF THE VIOLATION
+──────────────────────────────
+
+A cropped version of a copyrighted private photograph has been published without authorization on the Tea for Women platform (app.teaforwomen.com), which is hosted on Vercel. The image is used to publicly identify a private individual ("Jon, 30 – Kill Devil Hills, NC") and accompanies defamatory and harassing statements about that individual's private sexual conduct.
+
+Infringing URL:   <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=Of39b0dc-44e5-4637-940f-7eac5f70fea6
+</span>
+Platform:         Tea (Tea for Women) — Men's Feed
+Hosting Domain:   app.teaforwomen.com (served via Vercel CDN / edge network, AS54113)
+
+──────────────────────────────
+COPYRIGHTED WORK
+──────────────────────────────
+
+  Filename:         WeddingatDukes.jpg
+  Created:          July 14, 2019 at 18:00 local time
+  Device:           Samsung Galaxy Note 10 (SM-N970U)
+  GPS:              34.2075°N, 77.7964°W
+  Copyright Owner:  Jon DeGregorio
+
+EXIF metadata confirming authorship, device, capture date, and GPS location is attached (Exhibit E02).
+
+──────────────────────────────
+PRIOR NOTICE TO PLATFORM OPERATOR
+──────────────────────────────
+
+A DMCA takedown notice and cease-and-desist demand has been simultaneously submitted to the Tea platform operator at support@teatheapp.com and dev@teatheapp.com on <span class="placeholder">2/11/2026</span>. This report to Vercel is submitted concurrently as a hosting provider abuse report.
+
+──────────────────────────────
+REQUESTED ACTION
+──────────────────────────────
+
+We request that Vercel investigate this report and, if the Tea operator does not expeditiously comply with the takedown demand, take appropriate action consistent with Vercel's acceptable use policy and applicable law — including disabling CDN caching and edge delivery of the infringing content at app.teaforwomen.com.
+
+Attachments: JonD_Evidence_Packet.zip (E01, E02, E03)
+
+Regards,
+<span class="placeholder">Jon DeGregorio
+</span>
+<span class="placeholder">JONDGREG10@GMAIL.COM</span>
+    </div>
+  </section>
+
+  <!-- SECTION 10: GOOGLE CLOUD -->
+  <section class="section" id="firebase">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <div>
+        <h2>Google Cloud / Firebase Abuse Report</h2>
+        <p>Send to cloud-abuse@google.com and submit via Google's cloud abuse form on Day 0</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">🔗</div>
+      <div class="banner-text">
+        <strong>Submit via both channels:</strong> Email to <a href="mailto:cloud-abuse@google.com" style="color:var(--amber);">cloud-abuse@google.com</a> AND submit the web form at <a href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank" style="color:var(--amber);">Google Cloud Abuse Form</a>. Reference project ID <code style="font-family:var(--mono); font-size:12px;">tea-the-app</code> and bucket <code style="font-family:var(--mono); font-size:12px;">tea-the-app.appspot.com</code> explicitly.
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Google Cloud / Firebase Abuse Report</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'firebase-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">cloud-abuse@google.com</span>
+        <span class="to-label" style="margin-left:8px;">FORM</span>
+        <a href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank" style="font-family:var(--mono); font-size:11px; color:var(--green);">Google Cloud Abuse Form</a>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> Copyright Infringement & Privacy Violation — Firebase Storage Bucket tea-the-app.appspot.com</div>
+      <div class="copy-body" id="firebase-text">To the Google Cloud Abuse Team,
+
+I am reporting an unauthorized image and associated defamatory content stored in and served from Google Cloud Firebase infrastructure operated by Tea Dating Advice, Inc.
+
+──────────────────────────────
+FIREBASE PROJECT DETAILS
+──────────────────────────────
+
+  Firebase Project ID:  tea-the-app
+  Storage Bucket:       tea-the-app.appspot.com
+  Google App ID:        1:457976296914:android:02fcec89504005d31b840b
+  GCM Sender ID:        457976296914
+
+──────────────────────────────
+NATURE OF THE VIOLATION
+──────────────────────────────
+
+A private individual's copyrighted photograph has been uploaded without authorization to Tea's Firebase Storage and is being served publicly through the Tea for Women platform. The image accompanies defamatory and harassing content directed at the copyright holder.
+
+Infringing URL:   <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=Of39b0dc-44e5-4637-940f-7eac5f70fea6
+</span>
+Platform:         Tea (Tea for Women) — Men's Feed
+
+──────────────────────────────
+COPYRIGHTED WORK
+──────────────────────────────
+
+  Filename:         WeddingatDukes.jpg
+  Created:          July 14, 2019 at 18:00 local time
+  Device:           Samsung Galaxy Note 10 (SM-N970U, N970USQS5FUE3)
+  GPS:              34.2075°N, 77.7964°W
+  Copyright Owner:  Jon DeGregorio
+
+EXIF metadata confirming authorship, device, capture date, and GPS location is attached (Exhibit E02).
+
+──────────────────────────────
+PRIOR CONTACT WITH OPERATOR
+──────────────────────────────
+
+A DMCA takedown notice and cease-and-desist demand has been submitted to the Tea platform operator at support@teatheapp.com and dev@teatheapp.com on <span class="placeholder">[DATE]</span>. This report to Google Cloud is submitted concurrently and independently.
+
+──────────────────────────────
+REQUESTED ACTION
+──────────────────────────────
+
+We request that Google Cloud investigate the Firebase project tea-the-app and storage bucket tea-the-app.appspot.com for storage of the infringing image and, following Google Cloud's abuse resolution procedures, take appropriate action to remove the unauthorized content from Firebase Storage and related CDN caches.
+
+Attachments: JonD_Evidence_Packet.zip (E01, E02, E03)
+
+Regards,
+<span class="placeholder">Jon DeGregorio
+</span>
+<span class="placeholder">JONDGREG10@GMAIL.COM</span>
+    </div>
+  </section>
+
+  <!-- SECTION 11: FINAL NOTICE -->
+  <section class="section" id="final-notice">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <div>
+        <h2>Final Escalation Notice</h2>
+        <p>Send on Day 14 only if Tea has not removed the post and has not responded</p>
+      </div>
+    </div>
+
+    <div class="card danger">
+      <h3 style="color:var(--red);">⚠ Send Only After Day 14 with No Response</h3>
+      <p>This is the final communication before regulatory and legal escalation. Do not send this before Day 14 — exhausting the primary notice period first demonstrates good faith and strengthens your position before the NC AG and any court.</p>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Final Escalation Notice — Day 14</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'final-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">support@teatheapp.com</span>
+        <span class="to-email">dev@teatheapp.com</span>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> FINAL NOTICE — DMCA Takedown & Cease-and-Desist — Jon DeGregorio — Immediate Removal Required</div>
+      <div class="copy-body" id="final-text">FINAL NOTICE BEFORE REGULATORY AND LEGAL ESCALATION
+
+To Tea Dating Advice, Inc. — Legal / Trust & Safety:
+
+On <span class="placeholder">02/10/2026</span>, we submitted a DMCA takedown notice and cease-and-desist demand (copy attached) regarding an unauthorized copyrighted photograph and defamatory content published on your Men's Feed at:
+
+Post URL:  <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=Of39b0dc-44e5-4637-940f-7eac5f70fea6
+</span>
+Post:      "Jon, 30 – Kill Devil Hills, NC" — posted by user "alexwashere"
+
+As of today, <span class="placeholder">[CURRENT DATE]</span>, 16 days have elapsed. The post has not been removed, and we have received no response. Abuse reports have already been submitted to Vercel (abuse@vercel.com) and Google Cloud Firebase (cloud-abuse@google.com).
+
+This is your final opportunity to comply voluntarily.
+
+Unless the post, all associated comments, and all copies of the photograph are permanently removed AND written confirmation is provided to <span class="placeholder">JONDGREG10@GMAIL.COM
+</span> within seven (7) days of this notice, we will proceed — without further notice — with the following:
+
+1. FORMAL COMPLAINT — NC ATTORNEY GENERAL
+   North Carolina Attorney General's Consumer Protection Division
+   Citing violation of N.C. Gen. Stat. § 75-1.1 (Unfair & Deceptive Trade Practices Act)
+   Filing URL: https://ncdoj.gov/protecting-consumers/consumer-hotline/file-a-complaint/
+
+2. COPYRIGHT CLAIMS BOARD FILING
+   Pursuant to 17 U.S.C. § 1502
+   Filing URL: https://ccb.gov/claimants/file-a-claim/
+
+3. CIVIL ACTION IN NC SUPERIOR COURT
+   Claims: Injunctive relief, actual damages, and treble damages under N.C. Gen. Stat. § 75-16
+   Additional claims: Defamation, appropriation of likeness (Renwick v. News & Observer, 310 N.C. 312 (1984)), intrusion upon seclusion (Hall v. Post, 323 N.C. 259 (1988))
+
+4. CONTINUED HOSTING PROVIDER ESCALATION
+   Vercel (abuse@vercel.com) and Google Cloud Firebase (cloud-abuse@google.com) escalations are already active. We will follow up directly with both providers if Tea remains non-responsive.
+
+All correspondence and evidence of receipt of this and prior notices has been preserved.
+
+Sincerely,
+
+<span class="placeholder">Jon DeGregorio
+</span>
+<span class="placeholder">JONDGREG10@GMAIL.COM
+</span>
+
+Attachments:
+  — Original DMCA Notice dated <span class="placeholder">[ORIGINAL DATE]</span>
+  — JonD_Evidence_Packet.zip (E01, E02, E03)</div>
+    </div>
+  </section>
+
+  <!-- SECTION 12: TIMELINE -->
+  <section class="section" id="timeline">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <div>
+        <h2>Escalation Timeline</h2>
+        <p>Full schedule from Day 0 through legal filing</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-day">DAY 0 — LAUNCH DATE</div>
+        <h4>All Simultaneous Sends</h4>
+        <p>Execute all Day 0 steps in Sections 06–10. Complete Communications Log entries C01–C04 with ticket numbers, timestamps, and confirmation numbers after each send.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">Tea in-app report</span>
+          <span class="action-tag">Tea support email</span>
+          <span class="action-tag">Formal C&D letter</span>
+          <span class="action-tag">Vercel abuse report</span>
+          <span class="action-tag">Google Cloud report</span>
+          <span class="action-tag">Google Play flag</span>
+          <span class="action-tag">Apple App Store flag</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-day">DAY 7</div>
+        <h4>Tea Follow-Up Email</h4>
+        <p>If no response or removal: send follow-up referencing original ticket number from C01. Note that Vercel and Google Cloud escalations are active. State that final notice will be sent if no action by Day 14.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">Tea follow-up email</span>
+          <span class="action-tag">Check Vercel / GCP case status</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot urgent"></div>
+        <div class="timeline-day urgent">DAY 14 — ESCALATION TRIGGER</div>
+        <h4>Send Final Notice</h4>
+        <p>Send Final Escalation Notice (Section 11). This is the last voluntary opportunity for Tea to comply before regulatory filing. Follow up directly with Vercel and Google Cloud abuse teams if their cases have not progressed.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">Final notice (Section 11)</span>
+          <span class="action-tag">Vercel follow-up</span>
+          <span class="action-tag">Google Cloud follow-up</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot urgent"></div>
+        <div class="timeline-day urgent">DAY 30 — REGULATORY FILING</div>
+        <h4>NC Attorney General Complaint</h4>
+        <p>File consumer protection complaint at ncdoj.gov under N.C. Gen. Stat. § 75-1.1. Attach the original C&D letter, the Final Notice, and JonD_Evidence_Packet.zip.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">NC AG complaint filed</span>
+          <span class="action-tag">Evidence packet attached</span>
+        </div>
+        <a class="check-link" href="https://ncdoj.gov/protecting-consumers/consumer-hotline/file-a-complaint/" target="_blank">→ NC AG Complaint Portal</a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot urgent"></div>
+        <div class="timeline-day urgent">DAY 45 — LEGAL EVALUATION</div>
+        <h4>Copyright Claims Board + Civil Suit Decision</h4>
+        <p>Evaluate CCB filing (copyright track) at ccb.gov for DMCA claims. Separately evaluate civil suit in NC Superior Court: injunctive relief, actual damages, and treble damages under N.C. Gen. Stat. § 75-16 for the defamation and UDTPA tracks.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">CCB filing evaluation</span>
+          <span class="action-tag">NC Superior Court evaluation</span>
+          <span class="action-tag">Litigation hold confirmed</span>
+        </div>
+        <a class="check-link" href="https://ccb.gov/claimants/file-a-claim/" target="_blank">→ Copyright Claims Board</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 13: DRAFTS -->
+  <section class="section" id="drafts">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <div>
+        <h2>Existing Drafts Status</h2>
+        <p>What exists in the case workspace, what to do with each file</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="draft-row">
+        <span class="draft-status update">UPDATE</span>
+        <span class="draft-name">04 Drafts & Final Letters / dmca_draft.md</span>
+        <span class="draft-action">Insert the Tea post URL from Step 1 into the [Insert Tea URLs] field. The formal letter in Section 08 above supersedes and expands this draft substantially.</span>
+      </div>
+      <div class="draft-row">
+        <span class="draft-status internal">INTERNAL ONLY</span>
+        <span class="draft-name">04 Drafts & Final Letters / internal_argument_notes.md</span>
+        <span class="draft-action">Do not send externally. Use as reference only — legal theory priority order (Copyright → Defamation → Harassment/Privacy) is already reflected in all notices above.</span>
+      </div>
+      <div class="draft-row">
+        <span class="draft-status update">UPDATE AFTER SEND</span>
+        <span class="draft-name">03 Communications Log.md</span>
+        <span class="draft-action">Complete entries C01–C04 with dates, ticket numbers, recipient addresses, and confirmation numbers immediately after each Day 0 send.</span>
+      </div>
+      <div class="draft-row">
+        <span class="draft-status update">UPDATE AFTER REMOVAL</span>
+        <span class="draft-name">05 Outcome & Review.md</span>
+        <span class="draft-action">Update with removal confirmation date, method, and platform response once resolved. Currently pending.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span>CASE · JON-D-001 · PREPARED FEB 18 2026</span>
+  <span>JURISDICTION: NORTH CAROLINA, UNITED STATES</span>
+  <span>STATUS: ACTIVE · HIGH PRIORITY</span>
+</footer>
+
+<script>
+  function copyBlock(btn, id) {
+    const el = document.getElementById(id);
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
