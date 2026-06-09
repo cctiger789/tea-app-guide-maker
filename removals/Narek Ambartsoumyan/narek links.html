@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Narek — Post Links</title>
+<style>
+  body { font-family: monospace; background: #111; color: #eee; padding: 40px; }
+  h2 { color: #ef5350; margin-bottom: 24px; }
+  .card { background: #1e1e1e; border: 1px solid #333; border-radius: 6px; padding: 20px 24px; margin-bottom: 16px; }
+  .label { font-size: 0.75em; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  a { color: #4fc3f7; word-break: break-all; font-size: 0.88em; }
+  a:hover { color: #81d4fa; }
+  .copy-btn { background: #263238; color: #ccc; border: 1px solid #444; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 0.75em; margin-left: 10px; font-family: monospace; }
+  .copy-btn:hover { background: #37474f; color: white; }
+  .copy-btn.copied { background: #2e7d32; color: white; border-color: #2e7d32; }
+</style>
+</head>
+<body>
+
+<h2>🔴 NAREK — Post Links</h2>
+<p style="color:#888;font-size:0.82em;margin-bottom:24px;">Post ID: 3bc2ace1-72a2-4734-89f4-82cd7b8f8c87 &nbsp;|&nbsp; Vercel Case #00996518 — BLOCKED</p>
+
+<div class="card">
+  <div class="label">Web Version URL</div>
+  <a href="https://app.teaforwomen.com/men-feed/3bc2ace1-72a2-4734-89f4-82cd7b8f8c87" target="_blank">https://app.teaforwomen.com/men-feed/3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</a>
+  <button class="copy-btn" onclick="copyText('https://app.teaforwomen.com/men-feed/3bc2ace1-72a2-4734-89f4-82cd7b8f8c87', this)">Copy</button>
+</div>
+
+<div class="card">
+  <div class="label">App Share Link</div>
+  <a href="https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87" target="_blank">https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</a>
+  <button class="copy-btn" onclick="copyText('https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87', this)">Copy</button>
+</div>
+
+<script>
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>

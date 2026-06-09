@@ -1,0 +1,61 @@
+# Image Metadata — IMG_20161018_194600.jpg
+
+File Information:
+Filename: IMG_20161018_194600.jpg
+File Type: JPEG
+MIME Type: image/jpeg
+File Size: 100 KB
+Checksum (MD5): 1a4425125dfe0da93a02cf4fc84c6000
+
+Device Information:
+Make: Google
+Model: Pixel
+Software: HDR+ 1.0.122092159
+
+Date & Time:
+Date Created: 2016-10-18 19:46:00
+Date Modified: 2016-10-18 19:46:00
+DateTime Original: 2016-10-18 19:46:00
+Subsecond Time Original: 245
+
+Camera Settings:
+Exposure Time: 1/60
+F-Number: f/2
+ISO: 320
+Exposure Program: Program AE
+Metering Mode: Center-weighted average
+Focal Length: 4.7 mm
+Focal Length (35mm equivalent): 26 mm
+White Balance: Auto
+Flash: Off (Did not fire)
+
+Image Properties:
+Resolution: 1024 x 1024
+Megapixels: 1.0
+Color Space: Uncalibrated
+Color Components: 3
+Bits Per Sample: 8
+YCbCr Subsampling: 4:4:4
+Encoding Process: Baseline DCT, Huffman coding
+
+GPS Data:
+GPS Latitude: 34° 8' 33.00" N
+GPS Longitude: 118° 15' 18.36" W
+GPS Altitude: 159 m (Above Sea Level)
+GPS Date Stamp: 2016-10-19
+GPS Time Stamp: 02:46:00
+GPS DateTime (UTC): 2016-10-19 02:46:00Z
+
+Additional Technical Data:
+Exif Version: 2.31
+Exif Byte Order: Big-endian (Motorola)
+Scene Capture Type: Standard
+Light Value: 6.2
+Field of View: 69.4°
+Hyperfocal Distance: 2.02 m
+Circle of Confusion: 0.005 mm
+
+Notes:
+Metadata extracted from original image file.
+Data preserved for provenance, integrity verification, and evidentiary support.
+Raw EXIF hex headers and third-party tool disclaimers intentionally omitted.
