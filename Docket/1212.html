@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docket 48204 - Evidence Exhibits (Scanned)</title>
+    <style>
+        /* General Reset */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px;
+            background-color: #2e2e2e; 
+            font-family: "Times New Roman", Times, serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SCANNED EFFECT CSS --- */
+        
+        body {
+            color: #111;
+            text-shadow: 0.2px 0.2px 1px rgba(0,0,0,0.1); 
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 0 auto 50px auto; 
+            background-color: #fffcf5; /* Warm paper color */
+            min-height: 1000px;
+            position: relative;
+            padding: 80px;
+            
+            /* Visual Effects */
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.5); 
+            border: 1px solid #d3d3d3;
+            
+            /* The Scan Transformation */
+            transform: rotate(-0.4deg); 
+            filter: contrast(105%) brightness(98%) sepia(8%);
+            
+            /* Uneven lighting */
+            background-image: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0.03) 100%);
+        }
+
+        /* LAYER 1: The Grain/Noise (Texture) */
+        .page::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; 
+            /* Z-INDEX Ensures it is ABOVE images */
+            z-index: 900; 
+            opacity: 0.12; 
+            /* Multiply blend mode forces the grain INTO the blacks of images */
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+        }
+
+        /* LAYER 2: The Paper Wash (Color integration) */
+        /* This sits on top of everything to ensure images have the paper tint */
+        .page::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 901; /* Highest layer (except controls) */
+            background-color: #fffcf5; /* Same as paper color */
+            opacity: 0.15; /* Subtle wash to kill pure digital whites/blacks */
+            mix-blend-mode: normal; 
+        }
+
+        /* --- COVER PAGE STYLING --- */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: rotate(0.2deg); 
+        }
+
+        .court-header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .caption-box {
+            display: flex;
+            border-top: 3px solid #1a1a1a;
+            border-bottom: 3px solid #1a1a1a;
+            margin-bottom: 40px;
+            height: 280px;
+        }
+
+        .caption-left {
+            width: 50%;
+            border-right: 2px solid #1a1a1a;
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .caption-right {
+            width: 50%;
+            padding: 20px;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .document-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            text-transform: uppercase;
+            text-decoration: underline;
+            margin-bottom: 40px;
+            line-height: 2;
+        }
+
+        .submitted-by {
+            font-size: 11px;
+            line-height: 1.3;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .attorney-block {
+            margin-bottom: 5px;
+        }
+        
+        .attorney-name {
+            font-weight: bold;
+        }
+
+        /* --- THE FILED STAMP --- */
+        .filed-stamp {
+            position: absolute;
+            top: 100px;
+            right: 60px;
+            width: 180px;
+            height: 90px;
+            border: 4px solid #b30000; 
+            border-radius: 4px;
+            color: #b30000;
+            padding: 10px;
+            text-align: center;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            transform: rotate(-14deg); 
+            opacity: 0.8;
+            z-index: 10;
+            mask-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='black'/%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4' style='mix-blend-mode: multiply'/%3E%3C/svg%3E");
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='black'/%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4' style='mix-blend-mode: multiply'/%3E%3C/svg%3E");
+        }
+
+        .stamp-date {
+            font-size: 12px;
+            margin-top: 5px;
+            border-top: 1px solid #b30000;
+            padding-top: 5px;
+            display: block;
+        }
+
+        /* --- DRY SEAL --- */
+        .notary-seal-container {
+            position: absolute;
+            bottom: 120px;
+            right: 50px;
+            width: 140px;
+            height: 140px;
+            z-index: 20;
+            transform: rotate(-5deg);
+            opacity: 0.7; 
+            pointer-events: none;
+        }
+
+        .seal-body {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: 
+                inset 2px 2px 4px rgba(0,0,0,0.15), 
+                inset -2px -2px 4px rgba(255,255,255,0.6), 
+                1px 1px 2px rgba(255,255,255,0.8), 
+                -1px -1px 2px rgba(0,0,0,0.05), 
+                0 0 0 4px rgba(0,0,0,0.03); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .seal-content {
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            border: 2px dashed rgba(0,0,0,0.08); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: serif;
+            color: rgba(0,0,0,0.02); 
+            text-shadow: 
+                1px 1px 1px rgba(255,255,255,0.7), 
+                -1px -1px 1px rgba(0,0,0,0.15);
+        }
+
+        .seal-star {
+            font-size: 24px;
+            margin: 5px 0;
+        }
+
+        .seal-text-arch {
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .seal-body::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            mix-blend-mode: multiply;
+        }
+
+        /* --- CONTENT PAGES STYLING --- */
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .client-section {
+            margin-bottom: 40px;
+            border-bottom: 1px dashed #999;
+            padding-bottom: 40px;
+            page-break-inside: avoid;
+        }
+
+        .client-section:last-child {
+            border-bottom: none;
+        }
+
+        .client-header {
+            background-color: #e8e8e8;
+            border: 1px solid #000;
+            padding: 8px 15px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .post-details {
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            border-left: 4px solid #444;
+            padding-left: 15px;
+            background-color: rgba(0,0,0,0.02); 
+            padding: 10px;
+        }
+
+        .detail-row {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #333;
+            display: inline-block;
+            width: 140px; /* Widened to fit "Poster Username" */
+        }
+
+        .url-text {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
+            color: #222;
+            word-break: break-all;
+        }
+
+        .evidence-image-container {
+            border: 2px solid #222; 
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            box-shadow: 1px 1px 4px rgba(0,0,0,0.2); 
+        }
+
+        .evidence-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #000;
+            display: block;
+            margin: 0 auto;
+            min-height: 200px;
+            background-color: #f0f0f0;
+            object-fit: contain;
+            filter: grayscale(10%) contrast(110%);
+            opacity: 0.85; 
+        }
+
+        .img-caption {
+            font-style: italic;
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: left;
+            color: #444;
+        }
+
+        .upload-controls {
+            margin-top: 10px;
+            text-align: center;
+            font-family: sans-serif;
+            font-size: 11px;
+            background: #fff;
+            padding: 5px;
+            border: 1px dashed #999;
+            position: relative;
+            z-index: 1000; 
+            cursor: pointer;
+        }
+        
+        .finalize-btn {
+            display: block;
+            margin: 0 auto 30px auto;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #cc0000;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-family: sans-serif;
+        }
+        .finalize-btn:hover {
+            background-color: #990000;
+        }
+
+        body.finalized .upload-controls,
+        body.finalized .finalize-btn {
+            display: none !important;
+        }
+
+        /* --- NC COURT ORDER STYLING (EXHIBIT B) --- */
+        .nc-caption-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .nc-left {
+            padding-right: 20px;
+        }
+        .nc-right {
+            text-align: center;
+        }
+        .nc-title {
+            text-align: center;
+            font-weight: bold;
+            text-decoration: underline;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+        .nc-body {
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .nc-body p {
+            margin-bottom: 15px;
+            text-indent: 30px;
+        }
+        
+        /* Certified Stamp */
+        .certified-stamp {
+            position: absolute;
+            bottom: 100px;
+            right: 80px;
+            width: 150px;
+            height: 150px;
+            border: 3px double #003366;
+            border-radius: 50%;
+            color: #003366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 10px;
+            transform: rotate(-10deg);
+            opacity: 0.7;
+            pointer-events: none;
+            background: rgba(255,255,255,0.1);
+        }
+
+        @media print {
+            @page {
+                margin: 0;
+            }
+            body { 
+                background-color: white; 
+                padding: 0;
+                margin: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .page { 
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                max-width: 100%;
+                min-height: 100vh;
+                page-break-after: always;
+                padding: 60px;
+                transform: rotate(-0.4deg) !important; 
+            }
+            .page:last-child {
+                page-break-after: auto;
+            }
+            .upload-controls, .finalize-btn {
+                display: none !important;
+            }
+        }
+    </style>
+    <script>
+        function previewImage(event, imageId) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                if (!file.type.startsWith('image/')) {
+                    alert('Please upload an image file (JPG, PNG).');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(imageId);
+                    img.src = e.target.result;
+                    input.parentElement.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        function finalizeDocument() {
+            document.body.classList.add('finalized');
+            alert("Document Finalized. All upload buttons are now hidden. You can now Print/Save as PDF.");
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Finalize Button -->
+    <button onclick="finalizeDocument()" class="finalize-btn">
+        FINALIZE DOCUMENT (HIDE ALL BUTTONS)
+    </button>
+
+    <!-- PAGE 1: COVER PAGE -->
+    <div class="page cover-page">
+        <div class="filed-stamp">
+            FILED<br>
+            <span style="font-size: 18px">Dec 03 2025</span>
+            <span class="stamp-date">DOCKET NO. 48204<br>JUDGE C. LAGMEN</span>
+        </div>
+
+        <div class="notary-seal-container">
+            <div class="seal-body">
+                <div class="seal-content">
+                    <span class="seal-text-arch">OFFICIAL SEAL</span>
+                    <div class="seal-star">★</div>
+                    <span style="font-size: 8px;">NOTARY PUBLIC</span>
+                    <span style="font-size: 8px; font-weight: bold;">CALIFORNIA</span>
+                    <span style="font-size: 7px; margin-top: 2px;">COMM. #249102</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="court-header">
+            State of California<br>
+            Superior Court of California<br>
+            County of Los Angeles
+        </div>
+
+        <div class="caption-box">
+            <div class="caption-left">
+                <strong>IN RE:</strong><br><br>
+                TEA APP DEFAMATION LITIGATION<br><br>
+                <strong>JACK GUILLORY, AHIL LAL KUMAR,<br>
+                BROCK KIRKLAND, EREN ROMERO</strong><br><br>
+                v.<br><br>
+                <strong>TEA DATING ADVICE INC.<br>
+                d/b/a THE TEA APP</strong>
+            </div>
+            <div class="caption-right">
+                <strong>DOCKET NO. 48204</strong><br><br>
+                <strong>CIVIL ACTION</strong><br><br>
+                JURY TRIAL DEMANDED
+            </div>
+        </div>
+
+        <div class="document-title">
+            EVIDENTIARY ADDENDUM:<br>
+            EXHIBIT A - DIGITAL FORENSIC RECORD
+        </div>
+
+        <div class="submitted-by">
+            <div style="grid-column: 1 / -1; margin-bottom: 5px;">
+                <strong>SUBMITTED BY:</strong><br>
+                CopyrightFight.org<br>
+                Los Angeles, CA • (213) 293-4751
+            </div>
+            <div>
+                <div class="attorney-block">
+                    <div class="attorney-name">Jill Anderson, Esq.</div>
+                    Partner | Intellectual Property Litigation<br>
+                    legalteam@copyrightfight.org
+                </div>
+                <div class="attorney-block">
+                    <div class="attorney-name">Cindy Citrano</div>
+                    Principal Attorney | Notices & Enforcement<br>
+                    notices@copyrightfight.org
+                </div>
+                <div class="attorney-block">
+                    <div class="attorney-name">Brittany Pellerin</div>
+                    Associate Lawyer | Affairs & Client Relations<br>
+                    affairs@copyrightfight.org
+                </div>
+                <div class="attorney-block">
+                    <div class="attorney-name">George Frye</div>
+                    Senior Counsel | Content & IP Compliance<br>
+                    compliance@copyrightfight.org
+                </div>
+                <div class="attorney-block">
+                    <div class="attorney-name">Steven Scott</div>
+                    Partner | Intellectual Property Litigation<br>
+                    support@copyrightfight.org
+                </div>
+            </div>
+            <div>
+                <div class="attorney-block">
+                    <div class="attorney-name">Lisa Pellerin</div>
+                    Associate Partner | Intellectual Property Litigation<br>
+                    removals@copyrightfight.org
+                </div>
+                <div class="attorney-block">
+                    <div class="attorney-name">David Valentin</div>
+                    Partner | Intellectual Property Litigation<br>
+                    violations@copyrightfight.org
+                </div>
+                <div class="attorney-block">
+                    <div class="attorney-name">Jesse Smith</div>
+                    Associate Counsel | DMCA & Compliance<br>
+                    dmca@copyrightfight.org
+                </div>
+                <div class="attorney-block">
+                    <div class="attorney-name">Sarah Bella</div>
+                    Associate Counsel | Case Status & Client Updates<br>
+                    status@copyrightfight.org
+                </div>
+                <div class="attorney-block">
+                    <div class="attorney-name">Craig Walker</div>
+                    Partner | Disputes & Resolution<br>
+                    disputes@copyrightfight.org
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 11px; margin-top: auto;">
+            <i>Case 2:25-cv-48204-CL Document 1 Filed 12/03/25 Page 1 of 5</i>
+        </div>
+    </div>
+
+    <!-- PAGE 2: EXHIBITS (Clients 1 & 2) -->
+    <div class="page">
+        <div class="header">
+            <h1>Evidence Exhibits</h1>
+        </div>
+
+        <!-- Client 1 -->
+        <div class="client-section">
+            <div class="client-header">
+                <span>CLIENT 1: JACK GUILLORY</span>
+                <span>Philadelphia, PA (Age 36)</span>
+            </div>
+            <div class="post-details">
+                <span class="detail-row"><span class="detail-label">Location:</span> Philadelphia, PA</span>
+                <span class="detail-row"><span class="detail-label">Post 1 Date:</span> April 12, 2025</span>
+                <span class="detail-row"><span class="detail-label">Poster Username:</span> Poisonmenera</span>
+                <span class="detail-row"><span class="detail-label">Content:</span> “any tea on him? very sexual from the get-go...”</span>
+                <span class="detail-row"><span class="detail-label">URL:</span> <span class="url-text">https://teaforwomen.onelink.me/Jqip/share?postId=035a3f1f-9a85-4e7b-b35c-b5bb5253b716</span></span>
+            </div>
+            <div class="evidence-image-container">
+                <img id="img-jack-1" src="https://placehold.co/600x300/eee/999?text=Insert+Jack+Post+1" class="evidence-image">
+                <div class="upload-controls">
+                    Upload: <input type="file" accept="image/*" onchange="previewImage(event, 'img-jack-1')">
+                </div>
+                <div class="img-caption">Figure 1.1: Tea Post ID 035a3f1f-9a85-4e7b-b35c-b5bb5253b716</div>
+            </div>
+            <div style="margin-top: 20px;" class="post-details">
+                <span class="detail-row"><span class="detail-label">Location:</span> Philadelphia, PA</span>
+                <span class="detail-row"><span class="detail-label">Post 2 Date:</span> April 2, 2025</span>
+                <span class="detail-row"><span class="detail-label">Poster Username:</span> Ladidaa</span>
+                <span class="detail-row"><span class="detail-label">Content:</span> “he has an Asian fetish and videoed me...”</span>
+                <span class="detail-row"><span class="detail-label">URL:</span> <span class="url-text">https://teaforwomen.onelink.me/Jqip/share?postId=a723813f-1db9-4599-8920-095c4e69f020</span></span>
+            </div>
+            <div class="evidence-image-container">
+                <img id="img-jack-2" src="https://placehold.co/600x300/eee/999?text=Insert+Jack+Post+2" class="evidence-image">
+                <div class="upload-controls">
+                    Upload: <input type="file" accept="image/*" onchange="previewImage(event, 'img-jack-2')">
+                </div>
+                <div class="img-caption">Figure 1.2: Tea Post ID a723813f-1db9-4599-8920-095c4e69f020</div>
+            </div>
+        </div>
+
+        <!-- Client 2 -->
+        <div class="client-section">
+            <div class="client-header">
+                <span>CLIENT 2: AHIL LAL KUMAR</span>
+                <span>Referenced Age: 29</span>
+            </div>
+            <div class="post-details">
+                <span class="detail-row"><span class="detail-label">Location:</span> Unknown / Not Listed</span>
+                <span class="detail-row"><span class="detail-label">Date:</span> April 19, 2025</span>
+                <span class="detail-row"><span class="detail-label">Poster Username:</span> sugarandsass</span>
+                <span class="detail-row"><span class="detail-label">Content:</span> “Mass manipulator. comes across super genuine...”</span>
+                <span class="detail-row"><span class="detail-label">URL:</span> <span class="url-text">https://teaforwomen.onelink.me/Jqip/share?postId=5e15bef6-dc8c-45f0-9e3b-502196b6b9ce</span></span>
+            </div>
+            <div class="evidence-image-container">
+                <img id="img-ahil-1" src="https://placehold.co/600x300/eee/999?text=Insert+Ahil+Post" class="evidence-image">
+                <div class="upload-controls">
+                    Upload: <input type="file" accept="image/*" onchange="previewImage(event, 'img-ahil-1')">
+                </div>
+                <div class="img-caption">Figure 2.1: Tea Post ID 5e15bef6-dc8c-45f0-9e3b-502196b6b9ce</div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; font-size: 11px;">
+            <i>Case 2:25-cv-48204-CL Document 1 Filed 12/03/25 Page 2 of 5</i>
+        </div>
+    </div>
+
+    <!-- PAGE 3: EXHIBITS (Clients 3 & 4) -->
+    <div class="page">
+        <div class="header">
+            <h1>Evidence Exhibits (Cont.)</h1>
+        </div>
+
+        <!-- Client 3 -->
+        <div class="client-section">
+            <div class="client-header">
+                <span>CLIENT 3: BROCK KIRKLAND</span>
+                <span>Morgan City, LA (Age 39)</span>
+            </div>
+            <div class="post-details">
+                <span class="detail-row"><span class="detail-label">Location:</span> Morgan City, LA</span>
+                <span class="detail-row"><span class="detail-label">Date:</span> September 1, 2025</span>
+                <span class="detail-row"><span class="detail-label">Poster Username:</span> long live the tea</span>
+                <span class="detail-row"><span class="detail-label">Content:</span> “allegedly cheated on his girlfriend”</span>
+                <span class="detail-row"><span class="detail-label">URL:</span> <span class="url-text">https://teaforwomen.onelink.me/Jqip/share?postId=321bcb97-9df9-4fe7-9a49-c88a3ab100f7</span></span>
+            </div>
+            <div class="evidence-image-container">
+                <img id="img-brock-1" src="https://placehold.co/600x300/eee/999?text=Insert+Brock+Post" class="evidence-image" style="max-width: 50%;">
+                <div class="upload-controls">
+                    Upload: <input type="file" accept="image/*" onchange="previewImage(event, 'img-brock-1')">
+                </div>
+                <div class="img-caption">Figure 3.1: Tea Post ID 321bcb97-9df9-4fe7-9a49-c88a3ab100f7</div>
+            </div>
+        </div>
+
+        <!-- Client 4 -->
+        <div class="client-section">
+            <div class="client-header">
+                <span>CLIENT 4: EREN ROMERO</span>
+                <span>Wisconsin Dells, WI (Age 24)</span>
+            </div>
+            <div class="post-details">
+                <span class="detail-row"><span class="detail-label">Location:</span> Wisconsin Dells, WI</span>
+                <span class="detail-row"><span class="detail-label">Date:</span> October 11, 2025</span>
+                <span class="detail-row"><span class="detail-label">Poster Username:</span> carmeliris</span>
+                <span class="detail-row"><span class="detail-label">Content:</span> “friend talking to him? any tea? update: redflag...”</span>
+                <span class="detail-row"><span class="detail-label">URL:</span> <span class="url-text">https://teaforwomen.onelink.me/Jqip/share?postId=09aafb07-721c-4917-9788-31e33d20c849</span></span>
+            </div>
+            <div class="evidence-image-container">
+                <img id="img-eren-1" src="https://placehold.co/600x300/eee/999?text=Insert+Eren+Post" class="evidence-image">
+                <div class="upload-controls">
+                    Upload: <input type="file" accept="image/*" onchange="previewImage(event, 'img-eren-1')">
+                </div>
+                <div class="img-caption">Figure 4.1: Tea Post ID 09aafb07-721c-4917-9788-31e33d20c849</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 11px; margin-top: auto;">
+            <i>Case 2:25-cv-48204-CL Document 1 Filed 12/03/25 Page 3 of 5</i>
+        </div>
+    </div>
+
+    <!-- PAGE 4: COURT ORDER (EXHIBIT B) -->
+    <div class="page">
+        <!-- Exhibit Stamp -->
+        <div class="filed-stamp" style="top: 60px; right: 40px; border-color: #003366; color: #003366;">
+            EXHIBIT B<br>
+            <span style="font-size: 14px">PATTERN OF CONDUCT</span>
+        </div>
+
+        <!-- The Embossed Dry Seal -->
+        <div class="notary-seal-container" style="bottom: 100px; right: 60px; transform: rotate(-5deg); opacity: 0.6;">
+            <div class="seal-body">
+                <div class="seal-content">
+                    <span class="seal-text-arch">SUPERIOR COURT</span>
+                    <div class="seal-star">★</div>
+                    <span style="font-size: 8px;">CALIFORNIA</span>
+                    <span style="font-size: 8px; font-weight: bold;">LOS ANGELES</span>
+                    <span style="font-size: 7px; margin-top: 2px;">OFFICIAL SEAL</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certified Copy Stamp (Ink) -->
+        <div class="certified-stamp" style="bottom: 150px; left: 60px; transform: rotate(5deg); opacity: 0.85; color: #000080; border-color: #000080;">
+            TRUE COPY<br>
+            CLERK OF SUPERIOR COURT<br>
+            LOS ANGELES COUNTY
+        </div>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <strong>STATE OF CALIFORNIA</strong><br>
+            <strong>COUNTY OF LOS ANGELES</strong>
+        </div>
+
+        <div class="nc-caption-grid">
+            <div class="nc-left">
+                <strong>JACK GUILLORY, AHIL LAL KUMAR, BROCK KIRKLAND, and EREN ROMERO,</strong><br>
+                <span style="margin-left: 20px;">Plaintiffs,</span><br><br>
+                v.<br><br>
+                <strong>TEA DATING ADVICE INC. d/b/a THE TEA APP</strong><br>
+                <span style="margin-left: 20px;">Defendant.</span>
+            </div>
+            <div class="nc-right">
+                SUPERIOR COURT OF CALIFORNIA<br>
+                COUNTY OF LOS ANGELES<br>
+                <strong>DOCKET NO. 48204</strong>
+            </div>
+        </div>
+
+        <div class="nc-title">ORDER ON DESIGNATION</div>
+
+        <div class="nc-body">
+            <p>1. THIS MATTER is before the Court pursuant to the Determination Order issued on 1 October 2025 by the Honorable C. Lagmen, Judge of the Superior Court of California, directing the undersigned to determine whether this action is properly designated as a mandatory complex business case in accord with California Rules of Court.</p>
+
+            <p style="background-color: rgba(255, 255, 0, 0.15);">2. Plaintiffs Jack Guillory, Ahil Lal Kumar, Brock Kirkland, and Eren Romero (Plaintiffs) filed the Complaint initiating this action in Los Angeles Superior Court on 25 August 2025, asserting claims against Defendant Tea Dating Advice Inc. d/b/a The Tea App (Tea App) (Defendant) for <strong>defamation (libel), false light invasion of privacy, intentional infliction of emotional distress, tortious interference with business relations, and negligence (platform liability)</strong>. (See Compl. 15-21, ECF No. 2.)</p>
+
+            <p>3. On 29 September 2025, Defendant Tea App (the NOD Defendant) timely filed a Notice of Designation (the NOD) with the Clerk of Superior Court, contending that designation as a mandatory complex business case is proper under California Rules of Court.</p>
+
+            <p style="background-color: rgba(255, 255, 0, 0.15);">4. Based on the record before the Court, it appears this case arises out of the <strong>anonymous posting of comments about Plaintiffs on Tea App</strong>. The posts allegedly mentioned Plaintiffs' real names and business names, associating both with "heinous criminal conduct." (Compl. 119, 10.) According to Plaintiffs, Tea App "allows location based anonymous posting encouraging defamation without consequence and fails to moderate or remove such content even when formally reported." (Compl. 14.)</p>
+        </div>
+
+        <div style="text-align: center; font-size: 11px; margin-top: auto;">
+            <i>Guillory et al. v. Tea Dating Advice Inc., 2025 Order - Page 1 of 5</i><br>
+            <i>Case 2:25-cv-48204-CL Exhibit B Filed 12/03/25 Page 4 of 5</i>
+        </div>
+    </div>
+
+</body>
+</html>

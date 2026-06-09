@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cease and Desist Letter · Tea Dating Advice App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f4f8;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+            padding: 2rem 1rem;
+        }
+
+        .document-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* header banner */
+        .letter-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 2rem 2.5rem;
+            border-bottom: 1px solid #e9eef3;
+        }
+
+        .letter-header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .letter-header .doc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(2px);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .doc-badge a {
+            color: #a5f3ff;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #a5f3ff;
+        }
+
+        .doc-badge a:hover {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        .content {
+            padding: 2rem 2.5rem;
+        }
+
+        /* typography */
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1.8rem;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem 0;
+            color: #1e293b;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eef2f6;
+            padding-bottom: 0.5rem;
+        }
+
+        .legal-claim {
+            background: #fafcff;
+            border-left: 3px solid #3b82f6;
+            padding: 1rem 1.25rem;
+            margin: 1.2rem 0;
+            border-radius: 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .legal-claim strong {
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .case-link {
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            background: #f1f5f9;
+            padding: 0.1rem 0.3rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 0.2rem 0;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        ul, .list-styled {
+            margin: 0.8rem 0 1rem 1.6rem;
+        }
+
+        li {
+            margin: 0.4rem 0;
+        }
+
+        .highlight-box {
+            background: #fef9e3;
+            border-left: 4px solid #eab308;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box strong {
+            color: #b45309;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            border: 1px solid #e9edf2;
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .deadline {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            padding: 0.75rem 1.25rem;
+            border-radius: 14px;
+            font-weight: 600;
+            color: #991b1b;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: none;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .footer-note {
+            background: #f1f5f9;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #334155;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 680px) {
+            .content {
+                padding: 1.5rem;
+            }
+            .letter-header {
+                padding: 1.5rem;
+            }
+            .letter-header h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="document-container">
+    <div class="letter-header">
+        <h1>Cease and Desist Letter<br><span style="font-size:1rem; font-weight:normal; color:#cbd5e6;">Tea Dating Advice App · Irvin Reyes</span></h1>
+        <div class="doc-badge">
+            📄 Document ready for review · 
+            <a href="https://www.cetient.com/document/e2a5c61e-46ec-4017-aba8-d69ef50ce804" target="_blank" rel="noopener noreferrer">
+                Cease and Desist Letter - Tea Dating Advice App (Irvin Reyes).docx
+            </a>
+            &nbsp; 🔽 <strong>Click & download</strong>
+        </div>
+        <div class="doc-badge" style="margin-top: 0.4rem; background:transparent; padding-left:0;">
+            ⚖️ <em>Four independent legal claims · 48‑hour deadline · DMCA compliance</em>
+        </div>
+    </div>
+
+    <div class="content">
+        <p><strong>Summary of the Cease and Desist Letter</strong> — The letter is a comprehensive, legally formatted demand that asserts <strong>four independent legal claims</strong> against Tea Dating Advice, Inc., supported by citations to specific federal and California case law and statutes:</p>
+
+        <!-- 1. Copyright & DMCA -->
+        <h2>1. Copyright Infringement &amp; DMCA Takedown Notice (17 U.S.C. § 512(c)(3))</h2>
+        <div class="legal-claim">
+            <p>The letter includes all six statutory elements required for a valid DMCA notification, as interpreted in:</p>
+            <ul>
+                <li><a href="https://www.cetient.com/case/viacom-international-inc-v-youtube-inc-2539271" target="_blank" rel="noopener noreferrer"><strong>Viacom International Inc. v. YouTube, Inc.</strong></a>, 718 F. Supp. 2d 514 (S.D.N.Y. 2010)</li>
+                <li><a href="https://www.cetient.com/case/whaleco-inc-v-shein-technology-llc-10330039" target="_blank" rel="noopener noreferrer"><strong>Whaleco Inc. v. Shein Technology LLC</strong></a> (D.D.C. 2025)</li>
+                <li><a href="https://www.cetient.com/case/perfect-10-inc-v-giganews-inc-8730998" target="_blank" rel="noopener noreferrer"><strong>Perfect 10, Inc. v. Giganews, Inc.</strong></a>, 993 F. Supp. 2d 1192 (C.D. Cal. 2014)</li>
+            </ul>
+            <p>It also validates the copyright assignment from Ruby Reyes by citing <a href="https://www.cetient.com/case/foraste-v-brown-university-2326202" target="_blank" rel="noopener noreferrer"><strong>Foraste v. Brown University</strong></a>, <a href="https://www.cetient.com/case/minden-pictures-inc-v-john-wiley-sons-7305661" target="_blank" rel="noopener noreferrer"><strong>Minden Pictures, Inc. v. John Wiley &amp; Sons</strong></a>, and <a href="https://www.cetient.com/case/drk-photo-v-mcgraw-hill-global-education-holdings-llc-4425477" target="_blank" rel="noopener noreferrer"><strong>DRK Photo v. McGraw‑Hill</strong></a> — establishing that the transfer is valid under 17 U.S.C. § 204(a) and conveys actual ownership rights, not merely a "bare right to sue."</p>
+        </div>
+
+        <!-- 2. Right of Publicity -->
+        <h2>2. California Right of Publicity (Cal. Civ. Code § 3344)</h2>
+        <div class="legal-claim">
+            <p>The letter cites California's statutory right of publicity framework, including the seminal case <a href="https://www.cetient.com/case/eastwood-v-superior-court-2149091" target="_blank" rel="noopener noreferrer"><strong>Eastwood v. Superior Court</strong></a>, 149 Cal. App. 3d 409 (1983), and confirms that:</p>
+            <ul>
+                <li>The claim applies to any person regardless of celebrity status (<a href="https://www.cetient.com/case/christoff-v-nestle-usa-inc-2256330" target="_blank" rel="noopener noreferrer"><strong>Christoff v. Nestle USA, Inc.</strong></a>, 152 Cal. App. 4th 1439 (2007)).</li>
+                <li>It is <strong>not preempted by federal copyright law</strong> because "a human likeness is not copyrightable" (<a href="https://www.cetient.com/case/knb-enterprises-v-matthews-2274455" target="_blank" rel="noopener noreferrer"><strong>KNB ENTERPRISES v. Matthews</strong></a>, 78 Cal. App. 4th 362 (2000)).</li>
+                <li>Damages include actual damages, emotional distress damages, and attorney's fees (<a href="https://www.cetient.com/case/olive-v-general-nutrition-centers-inc-4550140" target="_blank" rel="noopener noreferrer"><strong>Olive v. General Nutrition Centers, Inc.</strong></a>).</li>
+            </ul>
+        </div>
+
+        <!-- 3. False Light Invasion of Privacy -->
+        <h2>3. False Light Invasion of Privacy (California Common Law)</h2>
+        <div class="legal-claim">
+            <p>The letter asserts that publishing the photograph alongside unverified, negative commentary places you in a false light that is "highly offensive to a reasonable person," satisfying the standard under Restatement (Second) of Torts § 652E / <a href="https://digitalcommons.law.utulsa.edu/cgi/viewcontent.cgi?article=1504&context=tlr" target="_blank" rel="noopener noreferrer"><strong>CACI No. 1802</strong></a>.</p>
+        </div>
+
+        <!-- 4. Breach of Terms of Service -->
+        <h2>4. Breach of Tea's Own Terms of Service</h2>
+        <div class="legal-claim">
+            <p>The post violates Tea's own community guidelines prohibiting harassment, doxxing, and unverified personal attacks.</p>
+        </div>
+
+        <!-- Key features section -->
+        <h2>⚡ Key Features of the Letter</h2>
+        <div class="grid-features">
+            <div class="feature-card"><p>⏱️ <strong>48‑hour deadline</strong> for removal, written confirmation, record preservation, and assurance against republication</p></div>
+            <div class="feature-card"><p>📜 <strong>Full DMCA compliance</strong> – all six required elements (signature, identification, location, contact info, good faith & accuracy under penalty of perjury)</p></div>
+            <div class="feature-card"><p>🔗 <strong>Specific URLs provided:</strong><br> <code style="font-size:0.75rem;">https://app.teaforwomen.com/intel-feed/f541b379-4af8-46bf-90a4-886670f2e625</code><br> and the app share link</p></div>
+            <div class="feature-card"><p>📧 <strong>Carbon copies (cc)</strong> to all upstream hosting providers (Vercel, Google Cloud, Cloudflare, AWS, Squarespace)</p></div>
+            <div class="feature-card"><p>⚖️ <strong>Consequences of non‑compliance:</strong> litigation in Santa Clara County Superior Court / NDCA, statutory damages (17 U.S.C. § 504(c)), disgorgement of profits, emotional distress damages, attorney’s fees, and complaint to California Attorney General</p></div>
+            <div class="feature-card"><p>📎 <strong>Three attachments:</strong> (1) signed Copyright Assignment, (2) metadata report for IMG_2086.JPG, (3) screenshots of the infringing post</p></div>
+        </div>
+
+        <div class="highlight-box">
+            <strong>📌 Infringing material location (to be removed):</strong><br>
+            <code>https://app.teaforwomen.com/intel-feed/f541b379-4af8-46bf-90a4-886670f2e625</code><br>
+            <span style="font-size:0.85rem;">+ app share link (referenced in the letter)</span>
+        </div>
+
+        <!-- Recommended next steps -->
+        <h2>📋 Recommended Next Steps</h2>
+        <ul>
+            <li>✅ <strong>Review the letter</strong> for accuracy and personalize any bracketed information.</li>
+            <li>📎 <strong>Attach the three referenced documents</strong> (Copyright Assignment, metadata report, screenshots) before sending.</li>
+            <li>📤 <strong>Send simultaneously via:</strong>
+                <ul>
+                    <li>Email: <code>support@teaforwomen.com</code>, <code>contact@teaforwomen.com</code>, <code>dev@teatheapp.com</code></li>
+                    <li>Takedown portal: <a href="https://takedowns.teatheapp.com/" target="_blank" rel="noopener noreferrer">https://takedowns.teatheapp.com/</a></li>
+                    <li>Freshdesk ticket system (as referenced in the letter)</li>
+                </ul>
+            </li>
+            <li>📁 <strong>Maintain a copy</strong> of every submission with timestamps for your records.</li>
+        </ul>
+
+        <!-- Additional timing / urgency -->
+        <div class="deadline">
+            🚨 48‑HOUR DEADLINE FROM RECEIPT — FAILURE TO COMPLY WILL RESULT IN LEGAL ACTION
+        </div>
+
+        <!-- DMCA & statutory reminders -->
+        <h3>📎 DMCA Takedown – Statutory Elements (already included)</h3>
+        <ul>
+            <li>Physical or electronic signature of the copyright owner.</li>
+            <li>Identification of the copyrighted work claimed to have been infringed.</li>
+            <li>Identification of the material that is claimed to be infringing and information reasonably sufficient to permit the service provider to locate the material.</li>
+            <li>Contact information of the complaining party.</li>
+            <li>A statement that the complaining party has a good faith belief that use of the material in the manner complained of is not authorized by the copyright owner, its agent, or the law.</li>
+            <li>A statement that the information in the notification is accurate, and under penalty of perjury, that the complaining party is authorized to act on behalf of the owner of an exclusive right that is allegedly infringed.</li>
+        </ul>
+
+        <hr>
+
+        <div class="footer-note">
+            <strong>Document prepared for immediate action</strong> — after final review, forward the Cease and Desist letter together with the three exhibits. <br>
+            Keep delivery confirmations (email receipts, portal submission IDs, screenshots). For any questions regarding the case law cited, refer to the original letter attachments.
+        </div>
+
+        <p style="margin-top: 1.8rem; font-size: 0.8rem; color: #5b6e8c; text-align: center; border-top: 1px solid #eef2f8; padding-top: 1rem;">
+            © 2025 — This summary is based on the official cease and desist draft. Always consult legal counsel before sending.
+        </p>
+    </div>
+</div>
+</body>
+</html>

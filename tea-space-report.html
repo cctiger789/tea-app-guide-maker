@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tea App Removal Case Builder Space Report</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-surface-offset: #f3f0ec; --color-border: #d4d1ca; --color-divider: #dcd9d5;
+      --color-text: #28251d; --color-text-muted: #7a7974; --color-text-faint: #bab9b4; --color-text-inverse: #f9f8f4;
+      --color-primary: #01696f; --color-primary-hover: #0c4e54; --color-primary-highlight: #cedcd8; --color-warning: #964219; --color-error: #a12c7b; --color-success: #437a22;
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(40,37,29,.06); --shadow-md: 0 8px 24px rgba(40,37,29,.08); --shadow-lg: 0 18px 48px rgba(40,37,29,.12);
+      --content: 1120px;
+      --font-body: 'Satoshi', Inter, sans-serif;
+      --font-display: 'Boska', Georgia, serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-surface-offset: #1d1c1a; --color-border: #393836; --color-divider: #262523;
+      --color-text: #cdccca; --color-text-muted: #979694; --color-text-faint: #6d6c6a; --color-text-inverse: #2b2a28;
+      --color-primary: #4f98a3; --color-primary-hover: #227f8b; --color-primary-highlight: #313b3b; --color-warning: #bb653b; --color-error: #d163a7; --color-success: #6daa45;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.2); --shadow-md: 0 8px 24px rgba(0,0,0,.3); --shadow-lg: 0 18px 48px rgba(0,0,0,.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-body); font-size: var(--text-base); line-height: 1.65; color: var(--color-text); background: var(--color-bg); }
+    a { color: var(--color-primary); text-decoration: none; }
+    a:hover { color: var(--color-primary-hover); }
+    img, svg { display: block; max-width: 100%; }
+    .container { width: min(calc(100% - 2rem), var(--content)); margin: 0 auto; }
+    .skip-link { position: absolute; left: 1rem; top: -3rem; background: var(--color-primary); color: var(--color-text-inverse); padding: .75rem 1rem; border-radius: var(--radius-md); z-index: 1000; }
+    .skip-link:focus { top: 1rem; }
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--color-bg) 78%, transparent); border-bottom: 1px solid var(--color-divider); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; }
+    .brand { display: flex; align-items: center; gap: .9rem; font-weight: 700; }
+    .brand svg { width: 2.4rem; height: 2.4rem; color: var(--color-primary); }
+    .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--color-text); }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text); }
+    .hero { padding: clamp(4rem, 8vw, 7rem) 0 clamp(2rem, 4vw, 3rem); }
+    .eyebrow { display: inline-flex; gap: .5rem; align-items: center; padding: .45rem .8rem; border-radius: var(--radius-full); background: var(--color-primary-highlight); color: var(--color-primary); font-size: var(--text-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; }
+    h1 { font-size: var(--text-2xl); max-width: 11ch; margin-top: var(--space-5); }
+    h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+    h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+    .lead { max-width: 68ch; color: var(--color-text-muted); margin-top: var(--space-5); }
+    .hero-grid, .grid-2, .grid-3 { display: grid; gap: var(--space-6); }
+    .hero-grid { grid-template-columns: 1.3fr .9fr; align-items: end; margin-top: var(--space-8); }
+    .card { background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: var(--space-6); }
+    .highlight { background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary-highlight) 70%, var(--color-surface)) 0%, var(--color-surface) 100%); }
+    .stat { display: grid; gap: .35rem; }
+    .stat strong { font-size: var(--text-xl); font-family: var(--font-display); }
+    main section { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+    .section-intro { max-width: 70ch; color: var(--color-text-muted); margin-bottom: var(--space-8); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .list { margin: 0; padding-left: 1.1rem; color: var(--color-text-muted); }
+    .list li + li { margin-top: .55rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .pill { padding: .5rem .8rem; border-radius: var(--radius-full); background: var(--color-surface-offset); color: var(--color-text); font-size: var(--text-sm); border: 1px solid var(--color-border); }
+    .folder-tree { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-sm); overflow-x: auto; }
+    .process { counter-reset: step; display: grid; gap: var(--space-4); }
+    .process article { position: relative; padding-left: 4rem; }
+    .process article::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 2.7rem; height: 2.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--color-primary); color: var(--color-text-inverse); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+    th, td { padding: 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-divider); }
+    th { font-size: var(--text-sm); color: var(--color-text-muted); background: var(--color-surface-offset); }
+    tr:last-child td { border-bottom: none; }
+    .note { padding: var(--space-5); border-left: 4px solid var(--color-warning); background: color-mix(in srgb, var(--color-warning) 8%, var(--color-surface)); border-radius: var(--radius-md); }
+    footer { padding: var(--space-12) 0 var(--space-16); color: var(--color-text-muted); }
+    .footer-card { padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; }
+      .nav-links { display: none; }
+      .process article { padding-left: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="Tea App removal case builder report">
+        <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="Case builder logo">
+          <rect x="10" y="10" width="32" height="40" rx="7" stroke="currentColor" stroke-width="3"></rect>
+          <path d="M20 22h12M20 30h12M20 38h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M42 18h8c4.418 0 8 3.582 8 8v8c0 4.418-3.582 8-8 8h-8" stroke="currentColor" stroke-width="3"></path>
+        </svg>
+        <span>Tea App Removal Case Builder Space</span>
+      </div>
+      <nav class="nav-links" aria-label="Section links">
+        <a href="#overview">Overview</a>
+        <a href="#structure">Structure</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#features">Features</a>
+        <a href="#templates">Templates</a>
+      </nav>
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Detailed Report Guide</span>
+          <h1>What this space was, how it worked, and what it was built to produce.</h1>
+          <p class="lead">This workspace functioned as a structured operations environment for Tea App removal matters. Its job was to turn scattered evidence such as screenshots, metadata, URLs, and written notes into a standardized case file, a usable evidence bundle, and draft communications centered on image takedown and related platform complaints.</p>
+          <div class="pill-row" style="margin-top:1.5rem;">
+            <span class="pill">Evidence organization</span>
+            <span class="pill">DMCA drafting</span>
+            <span class="pill">Follow-up tracking</span>
+            <span class="pill">Policy-based escalation</span>
+          </div>
+        </div>
+        <aside class="card highlight" aria-label="At a glance summary">
+          <div class="stat"><span>Primary role</span><strong>Case builder</strong></div>
+          <div class="stat"><span>Main output</span><strong>Standardized removal file set</strong></div>
+          <div class="stat"><span>Core legal theme</span><strong>Unauthorized image and content removal</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="container">
+        <h2>Overview</h2>
+        <p class="section-intro">The space was not a general legal workspace. It was narrowly tailored to Tea App removal cases, especially where a client claimed that a photo, identifying details, or harmful commentary appeared on Tea and needed to be documented and escalated in a repeatable way.</p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Primary purpose</h3>
+            <p>Its purpose was to automate much of the intake and case assembly process. Instead of leaving an operator to manually sort screenshots, rewrite facts, and draft notices from scratch, the space aimed to do most of that structuring work in one standardized workflow.</p>
+          </article>
+          <article class="card">
+            <h3>Case types it supported</h3>
+            <ul class="list">
+              <li>Unauthorized use of client photographs.</li>
+              <li>Posts that identify a person by image, name, age, or location.</li>
+              <li>Threads containing potentially defamatory, harassing, or privacy-invasive statements.</li>
+              <li>Removal campaigns that may require direct platform notice and later escalation.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="structure">
+      <div class="container">
+        <h2>Folder architecture</h2>
+        <p class="section-intro">One of the most important features was its strict folder model. Every matter was supposed to be organized the same way, which reduces confusion, improves internal review, and makes follow-up faster because the operator always knows where each piece of information belongs.</p>
+        <div class="grid-2">
+          <div class="folder-tree">00 - Private Identifiers (Do Not Share).md
+01 - Intake and Facts.md
+02 - Evidence Bundle/
+    metadata.txt
+    tea_post_transcription.txt
+    screenshot_01.jpeg
+    screenshot_02.jpeg
+03 - Communications Log.md
+04 - Drafts and Final Letters/
+    dmca_draft.md
+    internal_argument_notes.md
+    final_dmca_notice.md
+    followup_message.md
+05 - Outcome and Review.md</div>
+          <article class="card">
+            <h3>Why the structure mattered</h3>
+            <p>The structure separated sensitive personal information from the shareable case record, kept evidence in one dedicated bundle, and split drafting materials from final outcome tracking. That design suggests the space was built for repeat operational use rather than one-off note taking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <h2>Operational workflow</h2>
+        <p class="section-intro">The workspace followed a staged removal process. It started with collecting the post and evidence, then moved into drafting, submission, tracking, and escalation if the platform did not remove the material promptly.</p>
+        <div class="process">
+          <article class="card">
+            <h3>Collect and extract</h3>
+            <p>The first step was to ingest screenshots, metadata images, PDFs, URLs, and notes. The system was expected to extract text from those materials, assign evidence IDs such as E01 and E02, and turn messy client material into clean operator-ready language.</p>
+          </article>
+          <article class="card">
+            <h3>Build the evidence bundle</h3>
+            <p>After intake, the evidence was sorted into files such as metadata.txt and tea_post_transcription.txt, while screenshots were preserved in the evidence folder. This made the case readable both as raw evidence and as a concise factual record.</p>
+          </article>
+          <article class="card">
+            <h3>Draft the notices</h3>
+            <p>The next step was drafting a DMCA notice and related internal notes. The DMCA workflow centered on identifying the copyrighted image, listing the Tea URL, and including the standard good-faith and penalty-of-perjury statements expected in a takedown submission.</p>
+          </article>
+          <article class="card">
+            <h3>Track communications</h3>
+            <p>The space also tracked emails, follow-ups, and responses in a communications log. That indicates it was built to manage an ongoing campaign, not just to prepare a single first notice.</p>
+          </article>
+          <article class="card">
+            <h3>Escalate when needed</h3>
+            <p>If the content remained online, the process allowed for a final notice and further escalation. The reference material also pointed to the U.S. Copyright Claims Board as an optional next step in some copyright disputes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2>Key features</h2>
+        <p class="section-intro">The space combined evidence processing, procedural standardization, and drafting support. Its features show that it was meant to remove repetitive manual work from Tea App takedown handling.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Evidence normalization</h3>
+            <p>It rewrote unstructured notes into consistent factual summaries and extracted text from uploaded materials. This is useful when client evidence arrives incomplete, informal, or spread across multiple sources.</p>
+          </article>
+          <article class="card">
+            <h3>Template-driven drafting</h3>
+            <p>It contained reusable templates for DMCA notices, follow-up messages, internal argument notes, and outcome review. That made the workflow easier to repeat across many clients or posts.</p>
+          </article>
+          <article class="card">
+            <h3>Policy framing</h3>
+            <p>It was designed to identify likely platform or policy violations, including copyright, privacy, harassment, and defamation-related concerns, so that the operator could present the strongest removal framing available from the supplied evidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="templates">
+      <div class="container">
+        <h2>Templates and references</h2>
+        <p class="section-intro">The included files make clear that the space was both a production workspace and a reference library. Some files were direct working templates, while others pointed the operator toward official platform links and escalation channels.</p>
+        <table aria-label="Templates and what they did">
+          <thead>
+            <tr>
+              <th>Resource</th>
+              <th>Function</th>
+              <th>Why it mattered</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DMCA template</td>
+              <td>Provided the structure for a takedown notice, including description of the work, infringing URL, good-faith statement, authority statement, and contact block.</td>
+              <td>It reduced the chance of omitting essential elements when sending a copyright complaint.</td>
+            </tr>
+            <tr>
+              <td>Internal argument notes</td>
+              <td>Outlined the factual theory of harm, likely policy issues, and strategic direction such as leading with DMCA and escalating if ignored.</td>
+              <td>It helped convert raw facts into an internal removal strategy.</td>
+            </tr>
+            <tr>
+              <td>Follow-up templates</td>
+              <td>Supplied language for checking in with Tea Support and for escalating to a host or app store.</td>
+              <td>It supported continuity after the first notice rather than treating submission as the end of the case.</td>
+            </tr>
+            <tr>
+              <td>Communications log</td>
+              <td>Captured date, channel, sender, recipient, subject, summary, and response status for each entry.</td>
+              <td>It created a documented timeline of the removal effort.</td>
+            </tr>
+            <tr>
+              <td>Outcome review</td>
+              <td>Recorded final outcome, Tea action, third-party action, time to resolution, obstacles, and future notes.</td>
+              <td>It turned each matter into a reusable learning record for later cases.</td>
+            </tr>
+            <tr>
+              <td>Platform links file</td>
+              <td>Collected official Tea links, the DMCA form, Google Play policy, and Vercel acceptable use policy links.</td>
+              <td>It acted like an operator reference sheet for where to report and what policy sources to cite.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <article class="card">
+          <h2>What it produced</h2>
+          <p>At the end of the workflow, the space was expected to produce a full case folder rather than a simple answer. That means the real deliverable was an organized package containing intake facts, evidence, draft notices, communication records, and a final review state.</p>
+          <ul class="list">
+            <li>A cleaned factual intake record.</li>
+            <li>An evidence bundle with transcribed and summarized material.</li>
+            <li>A DMCA draft and supporting internal notes.</li>
+            <li>A follow-up communication draft.</li>
+            <li>An outcome record once action was complete.</li>
+          </ul>
+        </article>
+        <article class="note">
+          <h3>Important boundary</h3>
+          <p>The workspace was built to organize evidence and draft removal materials, not to give legal advice. Its instructions emphasized using only what the client provided, avoiding invented facts, keeping tone neutral and factual, and isolating real names or sensitive identifiers in the private identifiers file only.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>How to think about it</h2>
+        <p class="section-intro">The easiest way to understand the space is to think of it as a case assembly engine for Tea App removals. It combined intake cleanup, evidence organization, notice drafting, escalation planning, and recordkeeping into one repeatable system so an operator could move from raw client uploads to a ready-to-send removal package with much less manual labor.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-card">
+      <p>This HTML guide is a structural explanation of the workspace based on its bundled reference files and instructions. It is intended as an operational report describing what the space was designed to do, how it was organized, and which outputs it was built to generate.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const btn = document.querySelector('[data-theme-toggle]');
+      const root = document.documentElement;
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      const render = () => {
+        btn.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme');
+        btn.innerHTML = theme === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+      };
+      render();
+      btn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); render(); });
+    })();
+  </script>
+</body>
+</html>

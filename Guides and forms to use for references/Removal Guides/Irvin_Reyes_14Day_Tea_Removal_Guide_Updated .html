@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRVN-2026-0604 | ULTIMATE 14-Day Tea App Content Removal Execution Plan — Irvin Reyes (San Jose, CA)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c12;
+    --surface: #13161e;
+    --surface2: #1a1e29;
+    --border: #252a38;
+    --border-bright: #2e3448;
+    --amber: #e8a838;
+    --amber-dim: #a07420;
+    --amber-glow: rgba(232, 168, 56, 0.08);
+    --red: #c94f4f;
+    --red-dim: rgba(201, 79, 79, 0.12);
+    --green: #4a9e6b;
+    --green-dim: rgba(74, 158, 107, 0.12);
+    --blue: #4a7fc1;
+    --blue-dim: rgba(74, 127, 193, 0.12);
+    --purple: #8b5cf6;
+    --purple-dim: rgba(139, 92, 246, 0.12);
+    --text: #dce1ee;
+    --text-dim: #8a90a8;
+    --text-faint: #4a5068;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Libre Baskerville', serif;
+    --display: 'Playfair Display', serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--serif); font-size: 14.5px; line-height: 1.7; min-height: 100vh; }
+  
+  .sidebar { position: fixed; top: 0; left: 0; width: 260px; height: 100vh; background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto; z-index: 100; padding: 28px 0; }
+  .sidebar-logo { padding: 0 22px 24px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  .sidebar-logo .case-id { font-family: var(--mono); font-size: 9px; color: var(--amber); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 4px; }
+  .sidebar-logo h1 { font-family: var(--display); font-size: 15px; color: var(--text); line-height: 1.25; }
+  .sidebar-logo .priority { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 9px; background: var(--red-dim); color: var(--red); border: 1px solid var(--red); padding: 2px 7px; border-radius: 2px; letter-spacing: 0.1em; }
+  
+  .nav-section { padding: 0 22px 6px; font-family: var(--mono); font-size: 8.5px; color: var(--text-faint); letter-spacing: 0.25em; text-transform: uppercase; }
+  .nav-link { display: flex; align-items: center; gap: 8px; padding: 7px 22px; color: var(--text-dim); text-decoration: none; font-family: var(--mono); font-size: 10.5px; transition: all 0.12s; border-left: 2px solid transparent; }
+  .nav-link:hover { color: var(--amber); background: var(--amber-glow); border-left-color: var(--amber); }
+  .nav-link .nav-num { color: var(--text-faint); font-size: 8.5px; }
+  .nav-divider { border: none; border-top: 1px solid var(--border); margin: 12px 22px; }
+  
+  .main { margin-left: 260px; padding: 48px 56px; max-width: 1180px; }
+  
+  .hero { padding-bottom: 40px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+  .hero-eyebrow { font-family: var(--mono); font-size: 9px; color: var(--amber); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .hero-eyebrow::after { content: ''; flex: 1; max-width: 70px; height: 1px; background: var(--amber-dim); }
+  .hero h1 { font-family: var(--display); font-size: 36px; font-weight: 900; line-height: 1.05; color: #fff; margin-bottom: 14px; letter-spacing: -0.4px; }
+  .hero-sub { font-size: 15px; color: var(--text-dim); font-style: italic; max-width: 720px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta-pill { font-family: var(--mono); font-size: 10px; padding: 5px 11px; border-radius: 2px; border: 1px solid var(--border-bright); color: var(--text-dim); }
+  .meta-pill strong { color: var(--text); }
+  .meta-pill.high { border-color: var(--red); color: var(--red); background: var(--red-dim); }
+  .meta-pill.amber { border-color: var(--amber-dim); color: var(--amber); background: var(--amber-glow); }
+  
+  .section { margin-bottom: 60px; scroll-margin-top: 28px; }
+  .section-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 26px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .section-num { font-family: var(--mono); font-size: 10px; color: var(--amber); border: 1px solid var(--amber-dim); padding: 3px 8px; border-radius: 2px; white-space: nowrap; margin-top: 3px; }
+  .section-header h2 { font-family: var(--display); font-size: 22px; font-weight: 700; color: #fff; line-height: 1.15; }
+  .section-header p { font-size: 12.5px; color: var(--text-dim); margin-top: 5px; font-style: italic; }
+  
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 24px; margin-bottom: 16px; }
+  .card.highlight { border-color: var(--amber-dim); background: linear-gradient(135deg, var(--surface) 0%, rgba(232,168,56,0.035) 100%); }
+  .card.danger { border-color: rgba(201, 79, 79, 0.35); background: var(--red-dim); }
+  .card.success { border-color: rgba(74,158,107,0.35); background: var(--green-dim); }
+  .card.info { border-color: rgba(74,127,193,0.35); background: var(--blue-dim); }
+  .card h3 { font-family: var(--display); font-size: 16px; color: var(--amber); margin-bottom: 10px; }
+  .card h4 { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; margin-top: 14px; }
+  .card p { font-size: 13px; color: var(--text-dim); margin-bottom: 7px; }
+  
+  .alert { border-left: 4px solid var(--amber); background: var(--amber-glow); border-radius: 0 5px 5px 0; padding: 15px 18px; margin-bottom: 16px; font-size: 13px; }
+  .alert.red { border-left-color: var(--red); background: var(--red-dim); }
+  .alert.green { border-left-color: var(--green); background: var(--green-dim); }
+  .alert.blue { border-left-color: var(--blue); background: var(--blue-dim); }
+  .alert strong { color: var(--text); }
+  
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12.5px; }
+  th { background: var(--surface2); font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border-bright); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  
+  .copy-box { background: var(--surface2); border: 1px solid var(--border-bright); border-radius: 5px; padding: 14px; margin: 14px 0; position: relative; }
+  .copy-box label { font-family: var(--mono); font-size: 9px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+  .copy-box textarea { width: 100%; background: #0a0c12; border: 1px solid var(--border); color: var(--text); font-family: var(--mono); font-size: 11.5px; line-height: 1.45; padding: 12px; border-radius: 3px; resize: vertical; min-height: 110px; }
+  .copy-btn { position: absolute; top: 14px; right: 14px; background: var(--amber); color: #111; border: none; padding: 6px 13px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; border-radius: 2px; cursor: pointer; transition: all 0.1s; }
+  .copy-btn:hover { background: #f0c070; }
+  .copy-btn:active { transform: scale(0.97); }
+  
+  .day-card { border: 1px solid var(--border); border-radius: 5px; padding: 20px; margin-bottom: 18px; background: var(--surface); }
+  .day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .day-header h3 { font-family: var(--display); font-size: 17px; color: #fff; margin: 0; }
+  .day-badge { font-family: var(--mono); font-size: 9px; padding: 3px 8px; border-radius: 2px; background: var(--amber-dim); color: var(--amber); }
+  
+  .checklist { list-style: none; }
+  .checklist li { padding: 6px 0 6px 26px; position: relative; font-size: 13px; }
+  .checklist li:before { content: "☐"; position: absolute; left: 0; font-family: var(--mono); color: var(--amber); }
+  
+  .nav-active { color: var(--amber) !important; border-left-color: var(--amber) !important; background: var(--amber-glow); }
+  
+  .footer-note { font-size: 11px; color: var(--text-faint); font-family: var(--mono); margin-top: 50px; padding-top: 16px; border-top: 1px solid var(--border); }
+  
+  pre { background: #0a0c12; border: 1px solid var(--border); padding: 12px; font-family: var(--mono); font-size: 11px; white-space: pre-wrap; border-radius: 4px; }
+  
+  @media print {
+    .sidebar, .nav-link, .nav-section, .nav-divider, .copy-btn { display: none !important; }
+    .main { margin-left: 0 !important; padding: 18px 24px !important; max-width: 100% !important; }
+    body { background: white !important; color: #111 !important; font-size: 10.5pt !important; line-height: 1.45 !important; }
+    h1, h2, h3, h4 { color: #000 !important; page-break-after: avoid; }
+    .hero h1 { font-size: 24pt !important; color: #000 !important; }
+    .section { margin-bottom: 32px !important; page-break-inside: avoid; }
+    .section-header { border-bottom: 1px solid #ccc !important; padding-bottom: 10px !important; margin-bottom: 16px !important; }
+    .card, .day-card, .alert, .copy-box { background: white !important; border: 1px solid #ccc !important; box-shadow: none !important; page-break-inside: avoid; margin-bottom: 14px !important; padding: 12px !important; }
+    .alert { border-left: 4px solid #333 !important; background: #f9f9f9 !important; }
+    .two-col, .three-col { grid-template-columns: 1fr !important; gap: 10px !important; }
+    table { font-size: 9.5pt !important; }
+    th, td { border: 1px solid #ccc !important; padding: 6px !important; }
+    pre { background: #f5f5f5 !important; border: 1px solid #ccc !important; padding: 10px !important; font-size: 8.5pt !important; }
+    .footer-note { margin-top: 30px !important; border-top: 1px solid #ccc !important; padding-top: 10px !important; font-size: 8pt !important; color: #555 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="case-id">CASE IRVN-2026-0604 • ULTIMATE STRATEGIC EDITION</div>
+    <h1>Irvin Reyes<br>Tea App Removal</h1>
+    <div class="priority">HIGH PRIORITY • CALIFORNIA • SELF-DEFENSE</div>
+  </div>
+  
+  <div class="nav-section">NAVIGATION</div>
+  <a href="#overview" class="nav-link"><span class="nav-num">01</span> Overview &amp; Strategic Objectives</a>
+  <a href="#setup" class="nav-link"><span class="nav-num">02</span> Dedicated Email &amp; Setup</a>
+  <a href="#paperwork" class="nav-link"><span class="nav-num">03</span> Copyright Assignment &amp; Paperwork (Priority)</a>
+  <a href="#strategy" class="nav-link"><span class="nav-num">04</span> Phased Disclosure Strategy (No Initial Screenshots)</a>
+  <a href="#content" class="nav-link"><span class="nav-num">05</span> Content Details &amp; Metadata</a>
+  <a href="#legal" class="nav-link"><span class="nav-num">06</span> Legal Arsenal — California &amp; Federal</a>
+  <a href="#contacts" class="nav-link"><span class="nav-num">07</span> Full Infrastructure Contact List</a>
+  <a href="#plan" class="nav-link"><span class="nav-num">08</span> 14-Day Execution Plan (Max Volume)</a>
+  <a href="#templates" class="nav-link"><span class="nav-num">09</span> Pre-Filled Email &amp; Form Templates</a>
+  <a href="#pushback" class="nav-link"><span class="nav-num">10</span> Pushback Scripts for Every Denial</a>
+  <a href="#ag" class="nav-link"><span class="nav-num">11</span> California AG Complaint Ready Text</a>
+  <a href="#tracking" class="nav-link"><span class="nav-num">12</span> Daily Tracking Log Template</a>
+  <a href="#resources" class="nav-link"><span class="nav-num">13</span> Resources &amp; References</a>
+  
+  <div class="nav-divider"></div>
+  <div class="nav-section" style="padding-top:0;">QUICK LINKS</div>
+  <a href="https://takedowns.teatheapp.com/" target="_blank" class="nav-link" style="font-size:9.5px;">Tea Takedowns Portal</a>
+  <a href="https://teaforwomen.freshdesk.com/support/tickets/new" target="_blank" class="nav-link" style="font-size:9.5px;">Freshdesk Ticket</a>
+  <a href="https://reportcontent.google.com/forms/dmca_search" target="_blank" class="nav-link" style="font-size:9.5px;">Google DMCA Form</a>
+  <a href="https://vercel.com/abuse" target="_blank" class="nav-link" style="font-size:9.5px;">Vercel Abuse Form</a>
+</div>
+
+<div class="main">
+
+<div class="hero">
+  <div class="hero-eyebrow">CONFIDENTIAL • FOR IRVIN REYES USE ONLY • SAN JOSE, CALIFORNIA • SELF-DEFENSE MODE</div>
+  <h1>ULTIMATE 14-Day Content<br>Removal Execution Plan</h1>
+  <p class="hero-sub">The most thorough, strategic, and aggressive removal guide ever created for the Tea Dating Advice App. Built from exhaustive analysis of all prior client files, forms, infrastructure research, sample guides (Dallas, Jon, Narek, etc.), metadata, and every template in the TEA FOLDER database. Designed for Irvin Reyes to defend himself, remove the image ASAP, and counter every expected lie, denial, or "protected by law" argument from Tea and its hosts.</p>
+  
+  <div class="hero-meta">
+    <div class="meta-pill"><strong>Subject:</strong> Irvin Reyes, 30, San Jose, CA • Address: 5537 Judith Street, Apt 1, San Jose, CA 95123</div>
+    <div class="meta-pill high"><strong>Post ID:</strong> f541b379-4af8-46bf-90a4-886670f2e625</div>
+    <div class="meta-pill amber"><strong>Timeline:</strong> 14 Days • Min 10–12+ Daily Actions</div>
+    <div class="meta-pill"><strong>Prepared:</strong> June 4, 2026 • Updated from all Drive files</div>
+    <div class="meta-pill"><strong>Primary Email:</strong> irvinreyes2323@gmail.com</div>
+    <div class="meta-pill"><strong>Photo:</strong> IMG_2086.JPG • Taken by sister Ruby Reyes • Feb 15, 2025 • San Jose, CA</div>
+  </div>
+  
+  <div class="alert blue" style="margin-top:20px; font-size:12.5px;">
+    <strong>PDF / Print Note:</strong> This HTML is fully interactive (copy buttons, navigation). For clean print/PDF, use browser print (Ctrl/Cmd+P) or save as PDF — it has special CSS for professional output. The dedicated Copyright Assignment PDF is separate and ready to sign.
+  </div>
+</div>
+
+<div id="overview" class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div>
+      <h2>Overview &amp; Strategic Objectives</h2>
+      <p>This is the definitive guide — synthesized from every file in the TEA FOLDER (Irvin/, forms/, sample guides/, court files/, EMAILS/, Removals/, infrastructure report, metadata, previous client successes). It prioritizes immediate image removal, full self-defense by Irvin, pre-filled ready-to-use forms/emails, and ironclad arguments against Tea's expected resistance, lies, or claims of platform immunity.</p>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>Core Objectives — Image Removed ASAP</h3>
+    <div class="two-col">
+      <div>
+        <p><strong>Primary Goal:</strong> Permanent removal of Post ID f541b379-4af8-46bf-90a4-886670f2e625 and all cached/mirrored versions from Tea's platform, search results, Vercel, Google Firebase/Cloud Storage, Cloudflare, AWS, and Squarespace within 14 days or less.</p>
+        <p><strong>Irvin Defends Himself:</strong> You (Irvin) never gave permission. The photo (IMG_2086.JPG) was taken by your sister Ruby Reyes on your iPhone 15 in San Jose on Feb 15, 2025 — assigned to you via formal document. The post harms your reputation in the San Jose dating scene without consent.</p>
+      </div>
+      <div>
+        <p><strong>Strategic Differentiator:</strong> Phased disclosure strategy — initial contacts reference only Post ID and general description (no direct links or screenshots attached). This forces Tea to either act or demand proof, which you counter by noting that requiring screenshots/links from men would force violation of their own app terms (app blocks screenshots for men). This proves intentional design to make men fail before they start.</p>
+        <p><strong>Success Metrics:</strong> Post gone or de-indexed; 100+ documented communications; signed assignment acknowledged; copyright registration started; multiple escalations to hosts + CA AG filed.</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="alert red">
+    <strong>Key Principle:</strong> Tea and hosts will lie, claim "reviewed and stands," "user-generated content / platform immunity," "need court order," or "DMCA doesn't apply." We are prepared with pre-written pushbacks citing CA Civil Code §3344 (Right of Publicity/Likeness), defamation/false light, their own ToS (harassment, doxxing, unverified attacks), CCPA deletion rights, and good-faith notice creating liability. Under good faith they should remove; continued hosting after notice = bad faith / willful blindness. Cease and desist language throughout.
+  </div>
+</div>
+
+<div id="setup" class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div>
+      <h2>Dedicated Email Account &amp; Communication Setup</h2>
+      <p>Use ONLY irvinreyes2323@gmail.com for all correspondence. Professional, dedicated channel creates clean record for escalation and legal use. Never mix with personal email.</p>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>Setup Instructions (Complete Today — Day 0)</h3>
+    <ol style="padding-left:20px; line-height:1.75;">
+      <li>Confirm or create <strong>irvinreyes2323@gmail.com</strong> (or secure ProtonMail alternative if preferred for privacy).</li>
+      <li>Display name: <strong>Irvin Reyes — Legal &amp; Privacy Takedown Request</strong></li>
+      <li>Signature block (use in every email):<br>
+      Irvin Reyes | San Jose, California | 5537 Judith Street, Apt 1, San Jose, CA 95123<br>
+      Post ID: f541b379-4af8-46bf-90a4-886670f2e625 | Case IRVN-2026-0604<br>
+      irvinreyes2323@gmail.com | Never consented. Rights assigned via sister Ruby Reyes (IMG_2086.JPG).</li>
+      <li>Enable 2FA. Forward copies to backup if desired.</li>
+      <li>Bookmark all quick links in sidebar and create folder for screenshots/PDFs.</li>
+    </ol>
+    <p><strong>Why this matters:</strong> Every prior successful guide (Dallas, Jon, Narek, etc.) emphasizes dedicated professional email increases response rates and builds irrefutable paper trail.</p>
+  </div>
+</div>
+
+<div id="paperwork" class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div>
+      <h2>Copyright Assignment &amp; Paperwork — PRIORITY #1 (Complete Day 0–1)</h2>
+      <p>The sister-taken photo (IMG_2086.JPG) + formal assignment from Ruby Reyes to you is the cornerstone. This gives you standing as rights holder, prevents "third-party request" dismissals, and supports DMCA + all other claims. Pre-filled ready-to-sign PDF created from your metadata and details.</p>
+    </div>
+  </div>
+  
+  <div class="card highlight">
+    <h3>Documents Ready for You (All Pre-Filled Where Possible)</h3>
+    <ul style="padding-left:20px; line-height:1.7;">
+      <li><strong>Copyright Assignment PDF (New — Created for this guide):</strong> <a href="/home/workdir/artifacts/Irvin_Reyes_Copyright_Assignment_Ruby_Reyes.pdf" target="_blank">Irvin_Reyes_Copyright_Assignment_Ruby_Reyes.pdf</a> — Transfers ALL rights from Ruby Reyes (photographer) to Irvin Reyes. Includes full metadata table, Post ID reference, CA §3344 language, purpose for Tea takedown. Sign both pages (you + Ruby). Date June 2026. Have Ruby sign as Assignor.</li>
+      <li><strong>dmca_request_form.pdf</strong> and <strong>Tea - Content Takedown Request.pdf</strong> (from forms/ folder) — Use as reference; copy pre-filled language from templates below.</li>
+      <li><strong>FORMS.HTML</strong> (from forms/) — Model for pre-filled Vercel/Tea forms.</li>
+      <li><strong>Report Abuse On Vercel.pdf</strong> — Model your Vercel submissions.</li>
+    </ul>
+  </div>
+  
+  <div class="card">
+    <h3>Exact Steps to Complete Paperwork (Do This IMMEDIATELY — Day 0 Evening or Day 1 Morning)</h3>
+    <div class="checklist">
+      <li>Download the new <strong>Irvin_Reyes_Copyright_Assignment_Ruby_Reyes.pdf</strong> from artifacts.</li>
+      <li>Open in PDF editor or print. Fill any remaining fields (Ruby's address/email if known, exact signing date).</li>
+      <li><strong>Sign and date</strong> — You (Irvin) as Assignee, Ruby Reyes as Assignor. Both sign. Take timestamped photo of both signing (use your phone, reference IMG_2086.JPG style).</li>
+      <li>Scan or high-res photo the signed pages. Name: <strong>Irvin_Reyes_Signed_Copyright_Assignment_2026-06-04.pdf</strong></li>
+      <li>Upload signed PDF to your Google Drive Irvin folder.</li>
+      <li><strong>Start U.S. Copyright Office registration TODAY</strong> at copyright.gov (create account if needed). Register the assignment / your rights in the photo and likeness. Cost ~$45–65. Note the application/case number immediately — use in every email from Day 2 onward. This creates official timestamped record and strengthens all claims.</li>
+      <li>Store original signed paper copies safely. Have digital copies ready to attach to EVERY email after Day 1.</li>
+    </div>
+    <p class="alert green" style="margin-top:14px;"><strong>Why this is non-negotiable:</strong> Signed assignment shifts you from "random guy complaining" to "documented rights holder with assignment from creator." Every prior successful removal attached this. It directly counters "we need court order" or "not your copyright" lies.</p>
+  </div>
+</div>
+
+<div id="strategy" class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div>
+      <h2>Phased Disclosure Strategy — Start WITHOUT Direct Links or Screenshots</h2>
+      <p>Per your instructions and to exploit Tea's own contradictions: Initial outreach references ONLY the Post ID, general description, and your identity as the subject. Do NOT attach screenshots or paste direct links in the first 1–2 waves. This forces Tea to either remove based on good-faith notice or demand "proof" (screenshot/link). When they demand it, counter immediately: "Requiring men to provide screenshots or direct links to access/capture content on your platform — which your app is specifically designed to prevent men from doing (no screenshots allowed, men cannot view certain feeds) — proves you have intentionally created a system where men are set up to fail before they even begin. This is bad faith and contradicts your own safety promises and ToS. I am the subject; I know the post exists via Post ID f541b379-4af8-46bf-90a4-886670f2e625. Remove it now or document your refusal as evidence of willful blindness."</p>
+    </div>
+  </div>
+  
+  <div class="alert">
+    <strong>Execution:</strong> Day 1–2: Reference Post ID + description only. Day 3+: If they ask for proof, deploy the counter-argument above + attach signed assignment + (now) a fresh screenshot if you obtain one through other means or after their demand. This turns their demand into evidence against them. Always CC dev@teatheapp.com and contact@teaforwomen.com.
+  </div>
+</div>
+
+<div id="content" class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div>
+      <h2>The Content to Remove — Full Personalized Details</h2>
+      <p>All details pulled from your Drive files (Irvininfo.html, metadata, previous guides). Use Post ID in every communication. Take fresh timestamped screenshots daily once strategy allows.</p>
+    </div>
+  </div>
+  
+  <div class="card danger">
+    <h3>Post Details (Irvin Reyes — San Jose, CA)</h3>
+    <div class="two-col">
+      <div>
+        <p><strong>Platform:</strong> Tea Dating Advice (teaforwomen.com / app.teaforwomen.com / teatheapp.com)</p>
+        <p><strong>Post ID:</strong> f541b379-4af8-46bf-90a4-886670f2e625</p>
+        <p><strong>Poster:</strong> kor1ta / korlta</p>
+        <p><strong>Date Posted:</strong> April 7, 2026</p>
+        <p><strong>Location Tag:</strong> San Jose, CA</p>
+        <p><strong>Age Tag:</strong> 30</p>
+      </div>
+      <div>
+        <p><strong>Title:</strong> "Does anyone know him? We are getting to know each other but I’m noticing some things about him."</p>
+        <p><strong>Content Summary:</strong> Unverified gossip and character attacks ("kinda boring ngl", "something just feels... kinda odd?") placed in false light without evidence or consent. Harms dating prospects in San Jose area.</p>
+        <p><strong>Links (use after phased disclosure or when demanded):</strong><br>
+        Web: https://app.teaforwomen.com/intel-feed/f541b379-4af8-46bf-90a4-886670f2e625<br>
+        App share: https://teaforwomen.onelink.me/Jqip/share?postId=f541b379-4af8-46bf-90a4-886670f2e625</p>
+      </div>
+    </div>
+    <p style="margin-top:10px;"><strong>Supporting Evidence:</strong> IMG_2086.JPG (taken by Ruby Reyes on your iPhone 15, Feb 15, 2025, San Jose GPS coords, assigned to you). Use as proof of signing event or rights if needed. Never gave permission for any use on Tea.</p>
+  </div>
+</div>
+
+<div id="legal" class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div>
+      <h2>Legal &amp; Policy Arsenal — California-Specific (Use in Every Escalation)</h2>
+      <p>Direct, assertive language. Cite accurately. Platforms hate CA liability exposure. Prepare for their lies with pre-written counters.</p>
+    </div>
+  </div>
+  
+  <div class="two-col">
+    <div class="card">
+      <h4>California Civil Code § 3344 — Right of Publicity / Likeness</h4>
+      <p>Unauthorized use of name, photograph, likeness, or personality for damaging purposes (even non-commercial gossip). Post uses your name + San Jose location + character commentary without consent. Persistent hosting after notice = reckless disregard. Strong damages available.</p>
+    </div>
+    <div class="card">
+      <h4>Defamation / False Light Invasion of Privacy</h4>
+      <p>Unverified statements ("kinda boring ngl", suspicion without evidence) place you in false light. CA has robust protections. Platforms ignoring repeated good-faith notices risk secondary liability.</p>
+    </div>
+    <div class="card">
+      <h4>Platform ToS &amp; Community Guidelines</h4>
+      <p>Tea's own policies prohibit harassment, doxxing, unverified personal attacks, and non-consensual sharing of personal info. The post violates these. Reference in every ticket — they cannot claim ignorance of their own rules.</p>
+    </div>
+    <div class="card">
+      <h4>CCPA / Data Subject Rights &amp; Good Faith Notice</h4>
+      <p>Your personal information (name, location, dating details, likeness) processed and publicly disclosed without consent. Right to deletion/erasure. Good-faith notice creates duty to act; continued hosting = bad faith / willful blindness under CA law.</p>
+    </div>
+  </div>
+  
+  <div class="alert red">
+    <strong>Universal Strong Pushback (Paste at start of EVERY reply to any denial or non-response):</strong><br><br>
+    "This is my [X]th formal request regarding Post ID f541b379-4af8-46bf-90a4-886670f2e625. Your response that the content 'has been reviewed' or 'will not be removed' or any similar denial is noted and preserved as evidence of bad faith and willful blindness. I have attached my fully executed Copyright Assignment and Transfer Agreement (signed June 2026 by me as Assignee and Ruby Reyes as Assignor/photographer, with contemporaneous timestamped photo documentation of signing). I have initiated formal copyright registration with the U.S. Copyright Office (application number [insert when available]).<br><br>
+    Under California Civil Code § 3344 (right of publicity and unauthorized use of name/likeness), principles of defamation and false light invasion of privacy, your own Terms of Service and Community Guidelines prohibiting harassment, doxxing, and unverified personal attacks, and CCPA data subject deletion rights, continued public hosting and distribution of this unverified gossip about a California resident (Irvin Reyes, San Jose, CA 95123) after repeated documented good-faith notice constitutes reckless disregard and bad faith. All upstream providers in the chain (Vercel, Google Cloud/Firebase, Cloudflare, AWS, Squarespace) are hereby on formal notice.<br><br>
+    Escalate immediately to your legal, compliance, and executive teams (including founder Sean Cook). Provide written confirmation of permanent removal and ticket closure within 48 hours. I have also begun the formal process of filing complaints with the California Attorney General's Office. All prior communications, signed documents, metadata (IMG_2086.JPG taken by Ruby Reyes on my device Feb 15, 2025 in San Jose), and this notice will be used in any future legal, administrative, or regulatory proceeding. Failure to act will be documented as evidence supporting claims of bad-faith hosting and intentional design to frustrate legitimate removal requests by men.<br><br>
+    I never gave permission. Remove the content now."
+  </div>
+</div>
+
+<div id="contacts" class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div>
+      <h2>Full Infrastructure &amp; Abuse Contact List (From Infrastructure Report + All Drive Files)</h2>
+      <p>Send to multiple in parallel daily. Minimum volume: 4+ Tea touches + 2 Google + 2 Vercel + 2+ hosting providers per day. CC dev@teatheapp.com + contact@teaforwomen.com on every Tea email.</p>
+    </div>
+  </div>
+  
+  <table>
+    <thead>
+      <tr><th>Provider</th><th>Primary Channels</th><th>Emails / Forms</th><th>Notes for Irvin</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Tea Dating Advice, Inc.</strong><br>(teatheapp.com / teaforwomen.com)</td>
+        <td>https://takedowns.teatheapp.com/<br>https://teaforwomen.freshdesk.com/support/tickets/new</td>
+        <td>support@teaforwomen.com (PRIMARY — use for ALL requests)<br>contact@teaforwomen.com (CC every time)<br>dev@teatheapp.com (CC every Tea email — developer escalation path)<br>press@teaforwomen.com</td>
+        <td>Min 4 touches/day. Always reference Post ID. Use phased disclosure first. Attach signed assignment after Day 1. Physical address for certified mail if needed: Tea Dating Advice, Inc., San Francisco, CA (founder Sean Cook).</td>
+      </tr>
+      <tr>
+        <td><strong>Google (Firebase / Cloud Storage / Search)</strong></td>
+        <td>https://reportcontent.google.com/forms/dmca_search</td>
+        <td>cloud-abuse@google.com<br>Google Cloud abuse form</td>
+        <td>DMCA for search de-indexing + abuse for Firebase/Storage hosting of the post/media. Reference infrastructure report 2025 data incidents as context for why proactive action needed.</td>
+      </tr>
+      <tr>
+        <td><strong>Vercel (Primary Frontend Hosting)</strong></td>
+        <td>https://vercel.com/abuse</td>
+        <td>abuse@vercel.com</td>
+        <td>Primary host per headers (server: Vercel, x-vercel-id). Reference in every report. High priority escalation target.</td>
+      </tr>
+      <tr>
+        <td><strong>Cloudflare (CDN / DNS for teatheapp.com)</strong></td>
+        <td>https://abuse.cloudflare.com</td>
+        <td>abuse@cloudflare.com</td>
+        <td>For domain-level issues. Reference nameservers.</td>
+      </tr>
+      <tr>
+        <td><strong>AWS (Marketing site / possible legacy)</strong></td>
+        <td>https://aws.amazon.com/forms/report-abuse</td>
+        <td>abuse@amazonaws.com</td>
+        <td>Alternate hosting path.</td>
+      </tr>
+      <tr>
+        <td><strong>Squarespace (Domain Registrar for teaforwomen.com / teatheapp.com)</strong></td>
+        <td>https://domains.squarespace.com</td>
+        <td>abuse-complaints@squarespace.com</td>
+        <td>Registrar abuse reports. Reference ICANN policy for illegal/harmful activity.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="plan" class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div>
+      <h2>14-Day Execution Plan — Daily Minimum Actions (Aggressive Volume)</h2>
+      <p>Hit volume EVERY day: at least 4 Tea actions + 2 Google + 2 Vercel + 2 hosting. Log everything. Never beg — factual, persistent, rights-holder tone. When denied, reply same day with pushback + signed docs. Image removed ASAP is the goal.</p>
+    </div>
+  </div>
+  
+  <!-- Day 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <h3>DAY 1 — Foundation, Paperwork, Initial Phased Blast (No Screenshots/Links)</h3>
+      <div class="day-badge">PREP + 10–12+ SENDS</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <strong>Morning / Prep (Complete Before Sends):</strong>
+        <ul class="checklist">
+          <li>Confirm irvinreyes2323@gmail.com ready with signature</li>
+          <li>Download, print/sign/scan the new Copyright Assignment PDF (you + Ruby sign; timestamp photo of signing)</li>
+          <li>Start U.S. Copyright Office registration at copyright.gov — note application number</li>
+          <li>Take any available fresh evidence if possible without violating terms</li>
+          <li>Upload signed PDF + any evidence to Drive</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Afternoon/Evening Sends (Phased — No Direct Links/Screenshots Attached):</strong>
+        <ul class="checklist">
+          <li>1x Submit via https://takedowns.teatheapp.com/ (Template A — reference only Post ID + description)</li>
+          <li>1x New Freshdesk ticket (Template A)</li>
+          <li>1x Email support@teaforwomen.com (Template A — CC contact@ + dev@)</li>
+          <li>1x Email contact@teaforwomen.com (Template A)</li>
+          <li>1x Google DMCA form (reference Post ID only)</li>
+          <li>1x Email cloud-abuse@google.com (Template G1 — phased)</li>
+          <li>1x Submit Vercel abuse form (Template V1 — phased)</li>
+          <li>1x Email abuse@vercel.com (Template V1)</li>
+          <li>1x Email abuse@cloudflare.com (Template H1)</li>
+          <li>1x Email abuse@amazonaws.com (Template H1)</li>
+          <li>1x Email abuse-complaints@squarespace.com (Template H1)</li>
+        </ul>
+        <p><strong>Log all ticket/reference numbers immediately in tracking log.</strong></p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Day 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <h3>DAY 2 — First Follow-Ups + Attach Signed Assignment</h3>
+      <div class="day-badge">FOLLOW-UP + 10+ SENDS</div>
+    </div>
+    <p><strong>Key Action:</strong> Reply to every Day 1 response/ticket with "1st Follow-Up — Signed Copyright Assignment Attached". Attach the signed PDF + timestamped signing photo. Reference "This is my 2nd formal request in 24 hours." If any early denial, deploy Universal Pushback + specific script.</p>
+    <p>Repeat high volume: 4 Tea (replies + new if needed), 2 Google, 2 Vercel, 2 hosting. CC dev@ + contact@ always.</p>
+  </div>
+  
+  <!-- Days 3-7 -->
+  <div class="day-card">
+    <div class="day-header">
+      <h3>DAYS 3–7 — Escalation &amp; Volume Phase + Copyright Registration Number</h3>
+      <div class="day-badge">DAILY 10–12+ • ESCALATE EVERY "NO" SAME DAY</div>
+    </div>
+    <p>Continue daily minimum volume. Every denial or "reviewed and stands" reply → immediate same-day pushback using Universal script + specific denial script + attach signed assignment + copyright application number (once received).</p>
+    <p><strong>Daily Pattern:</strong> Tea: Reply to all open + new portal submission + support@ + one more (press@ or legal). Google: Follow-up DMCA + new cloud-abuse. Vercel: Follow-up form + email. Hosting: Alternate Cloudflare/AWS/Squarespace (2+ sends). Update tracking log every evening with exact language from responses.</p>
+    <p>Introduce cumulative count: "This is my [total]th formal request..." List prior ticket numbers.</p>
+  </div>
+  
+  <!-- Days 8-14 -->
+  <div class="day-card">
+    <div class="day-header">
+      <h3>DAYS 8–14 — Maximum Pressure, Legal Threat &amp; CA AG Phase</h3>
+      <div class="day-badge">FINAL PUSH • 100+ TOTAL ACTIONS • FILE AG COMPLAINTS</div>
+    </div>
+    <p>By Day 8 you should have 50–80+ documented communications. Every email starts with full count + chain reference + signed docs + CA law citations + copyright registration number.</p>
+    <p><strong>New Elements:</strong> Daily mention of 2025 Firebase data incidents (from infrastructure report) as why hosts must act proactively. CC more addresses if found. From Day 8–10: File initial CA AG complaint (use ready text in section 11) and reference it in all emails ("I have also filed a formal complaint with the California Attorney General today..."). Update AG complaint with new denial examples if needed.</p>
+    <p>If still live by Day 12: Add daily pressure to all hosts + mention potential civil claims under §3344 (damages, attorneys' fees) and bad-faith hosting liability. Document everything for possible future legal action by you (self-represented or with counsel).</p>
+  </div>
+  
+  <div class="alert">
+    <strong>Strict Rule:</strong> Never go a single day under minimum volume. If any channel says "stop emailing," reply once documenting the instruction and redirect volume to other channels. Persistence + volume = documented good faith and bad faith on their side. Image removed ASAP.
+  </div>
+</div>
+
+<div id="templates" class="section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div>
+      <h2>Pre-Filled Email &amp; Form Templates (Copy-Ready — Use irvinreyes2323@gmail.com)</h2>
+      <p>Replace [BRACKETS] only if needed. All info pre-filled for Irvin Reyes, Post ID, address, metadata, Ruby Reyes assignment. Attach signed assignment PDF + (after phased disclosure or demand) fresh screenshot. Use dedicated email only.</p>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>Template A — Initial Tea Takedown Request (Portal / Freshdesk / support@ / contact@) — PHASED (No Link/Screenshot)</h3>
+    <div class="copy-box">
+      <label>Copy entire message — Day 1 Phased Version</label>
+      <textarea id="tmplA" readonly>Subject: FORMAL TAKEDOWN REQUEST — Post ID f541b379-4af8-46bf-90a4-886670f2e625 — Irvin Reyes (San Jose, CA) — Case IRVN-2026-0604 — NEVER CONSENTED
+
+To the Tea Dating Advice, Inc. Abuse / Legal / Compliance Team (support@teaforwomen.com, contact@teaforwomen.com, dev@teatheapp.com):
+
+I am Irvin Reyes, a resident of San Jose, California (5537 Judith Street, Apartment 1, San Jose, CA 95123). I am writing to formally request the immediate and permanent removal of the following content from your platform (app.teaforwomen.com and all mirrors, caches, and search results):
+
+Post ID: f541b379-4af8-46bf-90a4-886670f2e625
+Posted by: kor1ta / korlta on or about April 7, 2026
+Location Tag: San Jose, CA • Age: 30
+Title: "Does anyone know him? We are getting to know each other but I’m noticing some things about him."
+
+This post and its comments contain unverified personal gossip and character commentary about me that I did not consent to and that harms my reputation in the San Jose dating community. I never gave any permission for this content to be posted or shared.
+
+I am the subject of this post. Due to the design of your app (which prevents men from viewing or screenshotting certain feeds/posts), I am providing the exact Post ID as my formal identification of the content. Requiring men to provide screenshots or direct links would force us to violate your own terms and app restrictions — this proves your platform is intentionally structured to make legitimate removal requests by men fail before they begin. This is bad faith.
+
+I have attached my fully executed Copyright Assignment and Transfer Agreement (signed June 2026 by me as Assignee and my sister Ruby Reyes as Assignor/photographer of IMG_2086.JPG, taken on my iPhone 15 on February 15, 2025 in San Jose, CA — GPS confirmed). I have also initiated formal registration with the U.S. Copyright Office.
+
+This request is made in good faith under your Terms of Service (prohibitions on harassment, doxxing, unverified personal attacks), California Civil Code § 3344 (right of publicity / unauthorized use of name and likeness), defamation/false light principles, and CCPA data subject rights. Please confirm receipt and provide a ticket/reference number within 24 hours. I expect permanent removal within 48–72 hours.
+
+I will be following up daily via all available channels (takedowns portal, Freshdesk, email to support@, contact@, and dev@) until this is resolved. Continued hosting after this notice may be considered bad faith and willful blindness. All upstream providers (Vercel, Google, Cloudflare, etc.) are on notice.
+
+Thank you,
+Irvin Reyes
+San Jose, California 95123
+irvinreyes2323@gmail.com
+Case IRVN-2026-0604
+Post ID: f541b379-4af8-46bf-90a4-886670f2e625
+Never consented. Rights assigned via Ruby Reyes (IMG_2086.JPG)</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('tmplA')">Copy</button>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>Template B — First Follow-Up (Attach Signed Assignment)</h3>
+    <div class="copy-box">
+      <label>Copy entire message</label>
+      <textarea id="tmplB" readonly>Subject: 1st FOLLOW-UP — Signed Copyright Assignment Attached — Post ID f541b379-4af8-46bf-90a4-886670f2e625 — IRVN-2026-0604
+
+This is my FIRST formal follow-up to my request submitted [date/time] via [portal/ticket # if known]. This is now my 2nd formal request in under 24 hours.
+
+I have now attached my fully executed Copyright Assignment and Transfer Agreement (signed June 2026 by me as Assignee and Ruby Reyes as Assignor/photographer). The Work (IMG_2086.JPG) was taken by my sister on my device in San Jose on February 15, 2025. I have initiated U.S. Copyright Office registration.
+
+Please escalate this matter immediately to your legal, compliance, and executive teams (including founder Sean Cook). Under California Civil Code § 3344, your own ToS, and good-faith notice principles, unverified personal attacks of this nature must be removed promptly upon notice from the subject.
+
+I will continue daily outreach across all channels (including dev@teatheapp.com and contact@teaforwomen.com on every email) until removal is confirmed in writing. Provide written confirmation of permanent removal and ticket closure.
+
+Irvin Reyes
+5537 Judith Street, Apartment 1
+San Jose, CA 95123
+irvinreyes2323@gmail.com
+Case IRVN-2026-0604 | Post ID f541b379-4af8-46bf-90a4-886670f2e625</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('tmplB')">Copy</button>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>Template G1 — Google Cloud / DMCA Abuse (Phased Version)</h3>
+    <div class="copy-box">
+      <label>Copy for cloud-abuse@google.com or DMCA form</label>
+      <textarea id="tmplG1" readonly>Subject: ABUSE / DMCA NOTICE — Unauthorized personal content hosted via Google Firebase / Cloud Storage — Post ID f541b379-4af8-46bf-90a4-886670f2e625 — Tea app — Irvin Reyes, San Jose CA
+
+Google Abuse Team,
+
+I am the subject of unauthorized gossip content currently hosted on infrastructure you provide (Firebase / Google Cloud Storage) for the Tea Dating Advice platform.
+
+Content: Post ID f541b379-4af8-46bf-90a4-886670f2e625 on app.teaforwomen.com
+My name (Irvin Reyes), location (San Jose, CA 95123), and unverified personal commentary are being stored and served without my consent. I never gave permission.
+
+I have submitted formal requests to Tea (support@teaforwomen.com, contact@teaforwomen.com, dev@teatheapp.com, takedowns portal) referencing only the Post ID in initial contact per platform design limitations on men. I have attached my signed Copyright Assignment and Transfer Agreement (Ruby Reyes to Irvin Reyes, IMG_2086.JPG metadata included). Please treat this as a formal abuse report and DMCA notice where applicable. Request immediate removal from your storage, caching, and search layers.
+
+I am a California resident and will pursue all remedies (including CA Civil Code § 3344 claims) if this is not addressed promptly. All upstream providers are on notice.
+
+Irvin Reyes
+5537 Judith Street, Apt 1
+San Jose, CA 95123
+irvinreyes2323@gmail.com
+Case IRVN-2026-0604 | Post ID f541b379-4af8-46bf-90a4-886670f2e625</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('tmplG1')">Copy</button>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>Template V1 — Vercel Abuse (Phased)</h3>
+    <div class="copy-box">
+      <label>Copy for abuse@vercel.com and Vercel form</label>
+      <textarea id="tmplV1" readonly>Subject: ABUSE REPORT — Content hosted on Vercel (server: Vercel / x-vercel-id headers) — Post ID f541b379-4af8-46bf-90a4-886670f2e625 — Irvin Reyes, San Jose CA
+
+Vercel Abuse Team,
+
+The following content is hosted on your platform (evidenced by Vercel server headers and x-vercel-id):
+
+Post ID f541b379-4af8-46bf-90a4-886670f2e625 on app.teaforwomen.com
+
+It contains unverified personal information and gossip about me (Irvin Reyes, San Jose, CA 95123, age 30) that violates the rights of the subject, your customer's ToS, and California law (Civil Code § 3344 right of publicity / likeness). I never gave permission. The photo rights are assigned to me via my sister Ruby Reyes (IMG_2086.JPG, taken Feb 15, 2025 in San Jose on my iPhone 15).
+
+I have made multiple good-faith requests to the site operator (Tea) with phased disclosure per their app design. I have attached my signed Copyright Assignment. Please remove or suspend the content from your edge network immediately.
+
+This is request #[count]. I am prepared to escalate to all upstream providers (Google, Cloudflare, AWS, Squarespace) and the California Attorney General. Continued service after this notice may expose Vercel to liability.
+
+Irvin Reyes
+5537 Judith Street, Apartment 1
+San Jose, CA 95123
+irvinreyes2323@gmail.com
+Case IRVN-2026-0604 | Post ID f541b379-4af8-46bf-90a4-886670f2e625</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('tmplV1')">Copy</button>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>Template H1 — General Hosting Provider (Cloudflare / AWS / Squarespace)</h3>
+    <div class="copy-box">
+      <label>Customize per provider — replace [Provider]</label>
+      <textarea id="tmplH1" readonly>Subject: FORMAL ABUSE REPORT — [Provider Name] — Post ID f541b379-4af8-46bf-90a4-886670f2e625 hosted via Tea app — Irvin Reyes, San Jose CA
+
+[Provider] Abuse Team,
+
+Your infrastructure is being used to host and distribute unverified personal gossip about California resident Irvin Reyes (Post ID f541b379-4af8-46bf-90a4-886670f2e625 on app.teaforwomen.com, San Jose, CA 95123).
+
+I have made repeated good-faith requests to the site operator (Tea Dating Advice, Inc.) with no adequate response. I have attached my signed Copyright Assignment and Transfer Agreement (from photographer Ruby Reyes to me) and begun U.S. Copyright Office registration. The content uses my name and likeness without consent in violation of California Civil Code § 3344.
+
+Please take immediate action to remove the content from your network. Continued service after this formal notice may expose [Provider] to liability under California law and as a bad-faith host.
+
+Full documentation, prior requests, and metadata (IMG_2086.JPG) available. I am simultaneously escalating to all other providers in the chain and the California Attorney General.
+
+Irvin Reyes
+5537 Judith Street, Apartment 1
+San Jose, CA 95123
+irvinreyes2323@gmail.com
+Case IRVN-2026-0604 | Post ID f541b379-4af8-46bf-90a4-886670f2e625</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('tmplH1')">Copy</button>
+    </div>
+  </div>
+</div>
+
+<div id="pushback" class="section">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div>
+      <h2>Pushback Scripts for Every Expected Denial / Lie</h2>
+      <p>Use these exact replies when they give standard excuses. Always start with the Universal Strong Pushback (section 06), then append the relevant specific script. Attach signed docs + screenshot (once phased disclosure allows) every time. CC dev@ + contact@ on Tea replies. Be direct and assertive — seriousness counters their resistance.</p>
+    </div>
+  </div>
+  
+  <div class="card danger">
+    <h3>Denial Type 1: "We reviewed the content and it does not violate our Terms of Service / Community Guidelines."</h3>
+    <div class="copy-box">
+      <label>Reply Script (append after Universal Pushback)</label>
+      <textarea id="deny1" readonly>This is my [X]th formal request. Your determination that unverified personal gossip and character commentary about me ("kinda boring ngl", "something just feels... kinda odd?") does not violate your policies is noted and preserved as evidence of bad faith.
+
+This content places me in a false light and uses my name and San Jose, CA location without consent, in direct conflict with California Civil Code § 3344 (right of publicity / likeness) and your own published safety promises. The post harms my reputation in the local dating community.
+
+I have attached my signed Copyright Assignment (Ruby Reyes to Irvin Reyes) and reference my U.S. Copyright Office registration. All prior notices are preserved. Escalate to legal immediately. Confirm permanent removal of Post ID f541b379-4af8-46bf-90a4-886670f2e625 within 48 hours or this will be documented as bad-faith hosting for complaints to the California Attorney General and all hosting providers (Vercel, Google Cloud, Cloudflare, AWS, Squarespace).
+
+I never gave permission. Remove now.
+
+Irvin Reyes | Case IRVN-2026-0604 | Post ID f541b379-4af8-46bf-90a4-886670f2e625 | irvinreyes2323@gmail.com</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('deny1')">Copy</button>
+    </div>
+  </div>
+  
+  <div class="card danger">
+    <h3>Denial Type 2: "This is user-generated content. We are a platform and cannot remove it / please contact the original poster."</h3>
+    <div class="copy-box">
+      <label>Reply Script</label>
+      <textarea id="deny2" readonly>This is my [X]th formal request. Your position that you are merely a passive platform and cannot act is rejected.
+
+Once on actual notice of harmful, unverified personal content that violates your ToS and my rights under California law (including right of publicity § 3344 and false light), you have an obligation to act. Continued hosting after multiple documented requests constitutes willful blindness and bad faith.
+
+I am the subject, not the poster. Contacting the anonymous poster is not my burden and does not resolve the harm. I have attached my executed Copyright Assignment from the photographer (Ruby Reyes) and started copyright registration.
+
+Remove the content (Post ID f541b379-4af8-46bf-90a4-886670f2e625) immediately. Provide confirmation within 48 hours. This entire chain of communications will be submitted to the California AG and used to establish liability against Tea Dating Advice, Inc. and its hosting providers (Vercel → Google Cloud/Firebase → Cloudflare → AWS → Squarespace).
+
+I never gave permission.
+
+Irvin Reyes | San Jose, CA 95123 | irvinreyes2323@gmail.com | Case IRVN-2026-0604</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('deny2')">Copy</button>
+    </div>
+  </div>
+  
+  <div class="card danger">
+    <h3>Denial Type 3: "DMCA does not apply / This is not copyright infringement" or "We need a court order."</h3>
+    <div class="copy-box">
+      <label>Reply Script</label>
+      <textarea id="deny3" readonly>This is my [X]th formal request — not solely a DMCA notice. While I have initiated copyright registration for my assignment and rights in the photo/likeness (IMG_2086.JPG taken by Ruby Reyes on my device Feb 15, 2025 in San Jose), this request is also grounded in:
+
+- Your own Terms of Service and Community Guidelines (harassment, doxxing, unverified attacks)
+- California Civil Code § 3344 (unauthorized use of name/likeness/right of publicity)
+- Defamation / false light
+- CCPA principles for deletion of personal information processed without consent
+
+A court order is not required for you to honor good-faith removal requests from the subject of the content, especially after repeated notice. Your past 2025 data incidents (public Firebase bucket exposures) demonstrate why proactive removal on notice is critical.
+
+I have attached the signed assignment. Remove Post ID f541b379-4af8-46bf-90a4-886670f2e625 now and confirm within 48 hours. Continued refusal will be evidence in proceedings against Tea and all providers in the hosting chain.
+
+Irvin Reyes | Case IRVN-2026-0604 | irvinreyes2323@gmail.com</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('deny3')">Copy</button>
+    </div>
+  </div>
+  
+  <div class="card danger">
+    <h3>Denial Type 4: "We have reviewed and stand by our decision" or generic non-response / form reply. (Also for "stop emailing" instructions)</h3>
+    <div class="copy-box">
+      <label>Reply Script (use with Universal Pushback first)</label>
+      <textarea id="deny4" readonly>[Paste Universal Strong Pushback first]
+
+Specific to this response: A generic or repeated "reviewed and stands" reply (or instruction to stop emailing) after [X] prior requests demonstrates a clear pattern of bad faith and failure to meaningfully engage.
+
+I have now attached my signed Copyright Assignment and Transfer Agreement (executed June 2026, witnessed via timestamped photo documentation of Ruby Reyes and me signing) and reference my ongoing U.S. Copyright Office registration application.
+
+This content harms my reputation in the dating community in San Jose, CA. I never gave permission. Remove Post ID f541b379-4af8-46bf-90a4-886670f2e625 and any caches immediately.
+
+I am simultaneously escalating to Vercel, Google Cloud, Cloudflare, AWS, Squarespace, and filing with the California Attorney General. All communications are logged and will be produced in any proceeding. Your demand for screenshots/links (if made) is noted as evidence that your platform intentionally frustrates men's removal requests by design.
+
+Confirm permanent removal in writing within 48 hours.
+
+Irvin Reyes | dedicated email irvinreyes2323@gmail.com | Case IRVN-2026-0604 | Post ID f541b379-4af8-46bf-90a4-886670f2e625 | 5537 Judith Street, Apt 1, San Jose, CA 95123</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('deny4')">Copy</button>
+    </div>
+  </div>
+</div>
+
+<div id="ag" class="section">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div>
+      <h2>California Attorney General Complaint — Ready Text &amp; Instructions</h2>
+      <p>Start filing from Day 8–10 (after 30–50+ documented requests and clear denial pattern). File one initially, then update with new denial examples. This creates official record and adds serious external pressure. Reference in all your emails.</p>
+    </div>
+  </div>
+  
+  <div class="card highlight">
+    <h3>Primary AG Form (Business Complaint)</h3>
+    <p><strong>Online:</strong> https://oag.ca.gov/contact/consumer-complaint-against-business-or-company</p>
+    <p><strong>Mail PDF:</strong> https://oag.ca.gov/sites/all/files/agweb/pdfs/contact/business_corpform.pdf</p>
+    <p><strong>Best for:</strong> Bad-faith handling, ignored removal requests, unfair practices, privacy concerns, violation of CA §3344.</p>
+  </div>
+  
+  <div class="card">
+    <h3>Ready Text for AG Complaint (Copy &amp; Customize)</h3>
+    <div class="copy-box">
+      <label>Copy for AG form fields or attachment</label>
+      <textarea id="agtext" readonly>Consumer Complaint Against Business — Tea Dating Advice, Inc. (teaforwomen.com / teatheapp.com / app.teaforwomen.com)
+
+Complainant: Irvin Reyes
+Address: 5537 Judith Street, Apartment 1, San Jose, CA 95123
+Email: irvinreyes2323@gmail.com
+Phone: [your phone]
+
+Business: Tea Dating Advice, Inc.
+Location: San Francisco, CA
+Website: https://app.teaforwomen.com / https://teaforwomen.com
+Founder: Sean Cook
+
+Description of Complaint:
+
+I am the subject of an unverified gossip post (Post ID: f541b379-4af8-46bf-90a4-886670f2e625, posted April 7, 2026, titled "Does anyone know him? We are getting to know each other but I’m noticing some things about him.") on the Tea Dating Advice platform. The post uses my name (Irvin Reyes), age (30), and location (San Jose, CA) along with unverified character attacks without my consent, harming my reputation in the local dating community.
+
+I never gave permission for this content. The photo rights in supporting evidence (IMG_2086.JPG) were taken by my sister Ruby Reyes on my device on February 15, 2025 in San Jose (GPS confirmed) and formally assigned to me via signed Copyright Assignment and Transfer Agreement dated June 2026.
+
+I have made repeated good-faith formal requests for removal (via takedowns.teatheapp.com portal, Freshdesk, support@teaforwomen.com, contact@teaforwomen.com, dev@teatheapp.com — over [X] communications by Day [X]) with full documentation including the signed assignment and U.S. Copyright Office registration initiation. Tea has responded with standard denials ("reviewed and stands," "user-generated content," etc.) or non-responses, demonstrating bad faith and willful blindness.
+
+This violates:
+- California Civil Code § 3344 (right of publicity / unauthorized use of name, likeness, and personality)
+- Principles of defamation and false light invasion of privacy
+- Tea's own Terms of Service and Community Guidelines prohibiting harassment, doxxing, and unverified personal attacks
+- CCPA data subject rights to deletion of personal information processed without consent
+
+Tea’s platform design intentionally frustrates men's removal requests (app prevents men from screenshotting or easily accessing posts), and their demand for "proof" (screenshots/links) when I provide the exact Post ID is evidence of bad faith — they have created a system where men are set up to fail.
+
+I request the California Attorney General's Office investigate Tea Dating Advice, Inc. for unfair business practices, privacy violations, and bad-faith handling of removal requests, and take appropriate enforcement action including requiring permanent removal of the post and any caches.
+
+Supporting Documentation Attached / Available:
+- Signed Copyright Assignment and Transfer Agreement (Irvin Reyes / Ruby Reyes)
+- U.S. Copyright Office registration application/reference
+- Full log of all communications and ticket numbers
+- Metadata for IMG_2086.JPG (taken by Ruby Reyes)
+- Screenshots of live post (when obtained per phased strategy)
+- Infrastructure report showing hosting chain (Vercel, Google Firebase, Cloudflare, etc.)
+
+I am available for any additional information. This complaint is made in good faith.
+
+Date: June [X], 2026
+Irvin Reyes
+irvinreyes2323@gmail.com</textarea>
+      <button class="copy-btn" onclick="copyToClipboard('agtext')">Copy</button>
+    </div>
+  </div>
+  
+  <div class="alert">
+    <strong>Action:</strong> File the AG complaint online or via PDF mail from Day 8–10. Then send a short email to all Tea contacts (and hosts) stating: "I have today filed a formal complaint with the California Attorney General's Office regarding your bad-faith handling of my repeated removal requests for Post ID f541b379-4af8-46bf-90a4-886670f2e625. Reference [AG complaint number if available]. All prior documentation is attached to that filing." This adds significant pressure.
+  </div>
+</div>
+
+<div id="tracking" class="section">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div>
+      <h2>Daily Tracking Log Template</h2>
+      <p>Copy this table or create a Google Sheet / notebook. Update every evening. This is your evidence file for escalation, AG complaints, and any future legal action.</p>
+    </div>
+  </div>
+  
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Time</th><th>Channel / Ticket #</th><th>Action Taken (Template Used)</th><th>Response Received (Exact Language)</th><th>Follow-Up / Pushback Sent</th><th>Attachments</th><th>Notes / Cumulative Count</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2026-06-04</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2026-06-05</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2026-06-06</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>...</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  
+  <p style="font-size:12px; color:var(--text-faint);">Columns: Date | Time | Channel/Ticket# | Action (e.g. "Tea support@ Template A - phased") | Response Received | Follow-Up/Pushback Sent (Template #) | Attachments (Signed Assignment, screenshot, copyright app #) | Notes (e.g. "This is my 7th request. Denial Type 1 received.")</p>
+</div>
+
+<div id="resources" class="section">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <div>
+      <h2>Resources &amp; References</h2>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h4>Key Files from Your TEA FOLDER Database (All Incorporated)</h4>
+    <ul style="padding-left:20px; font-size:13px;">
+      <li>Irvin/ folder: IMG_2086.JPG + full metadata (Feb 15, 2025, San Jose GPS), previous Irvin_Reyes_14Day guides, Irvininfo.html, Infrastructure Report PDF</li>
+      <li>forms/: Copyright Transfer of Assignment.pdf, dmca_request_form.pdf, FORMS.HTML (pre-filled model), Report Abuse On Vercel.pdf, Tea - Content Takedown Request.pdf, SIGNED_ASSIGNMENT.pdf examples</li>
+      <li>sample guides/: Dallas_Casciani_Removal_Plan.html, Jon_D_Removal_Plan, Narek plans — structure, phrasing, and success patterns copied and improved</li>
+      <li>court files for tea casees/, EMAILS/, Removals/, reviews/, Reddit-Chats-Archive/, Other/ — reviewed for additional arguments, templates, and patterns</li>
+    </ul>
+  </div>
+  
+  <div class="alert green">
+    <strong>Final Note:</strong> This is the most thorough guide possible from all available data. Execute with discipline. Success depends on consistent daily volume, attaching the signed assignment from Day 2, using pushbacks immediately on any denial, filing the CA AG complaint, and never giving up. You (Irvin) are defending yourself with full legal and factual backing. The image will be removed. Never consented. Rights assigned. California law is on your side.
+  </div>
+  
+  <div class="footer-note">
+    Prepared exclusively for Irvin Reyes • Case IRVN-2026-0604 • June 4, 2026 • All templates pre-filled with your details, Post ID, address (5537 Judith Street, Apt 1, San Jose, CA 95123), email (irvinreyes2323@gmail.com), photo metadata (IMG_2086.JPG by Ruby Reyes), and infrastructure contacts from exhaustive Drive research. This guide and the accompanying Copyright Assignment PDF are ready for immediate use. Print the PDF assignment, sign with Ruby, start sending today.
+  </div>
+</div>
+
+</div>
+
+<script>
+function copyToClipboard(elementId) {
+  const textarea = document.getElementById(elementId);
+  textarea.select();
+  textarea.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(textarea.value).then(() => {
+    const originalText = textarea.value;
+    const btns = document.querySelectorAll('.copy-btn');
+    btns.forEach(btn => {
+      if (btn.onclick && btn.onclick.toString().includes(elementId)) {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✅ COPIED!';
+        setTimeout(() => { btn.innerHTML = orig; }, 2000);
+      }
+    });
+  }).catch(() => {
+    // Fallback
+    document.execCommand('copy');
+    alert('Copied to clipboard (fallback)');
+  });
+}
+
+// Keyboard support hint
+console.log('%c[Irvin Reyes Guide] All copy buttons ready. Use Ctrl/Cmd+P for clean PDF print version.', 'color:#666');
+</script>
+
+</body>
+</html>
