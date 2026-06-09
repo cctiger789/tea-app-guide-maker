@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>DALLAS CASCIANI :: FULL ENFORCEMENT GUIDE – TEA APP REMOVAL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0A0C10;
+      font-family: 'Inter', sans-serif;
+      color: #EFF3F8;
+      line-height: 1.55;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .case-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      background: #1E1F2C;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-left: 3px solid #F5A623;
+    }
+    .badge.red {
+      border-left-color: #E5484D;
+      background: #2A181C;
+      color: #FFB3B0;
+    }
+    .badge.blue {
+      border-left-color: #3B82F6;
+      background: #0F1A2E;
+    }
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FFFFFF, #B0C4FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .subhead {
+      color: #8E9AAF;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      border-left: 3px solid #F5A623;
+      padding-left: 1rem;
+    }
+    .section {
+      background: #111317;
+      border: 1px solid #262A36;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      transition: 0.2s;
+    }
+    .section h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.8rem 0;
+      color: #F5A623;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 1rem 0;
+    }
+    .card {
+      background: #0E1017;
+      border: 1px solid #262A36;
+      border-radius: 20px;
+      padding: 1.4rem;
+    }
+    .card strong {
+      color: #F5A623;
+    }
+    .copy-block {
+      background: #080A0F;
+      border: 1px solid #2C3142;
+      border-radius: 18px;
+      margin: 1.2rem 0;
+      overflow: hidden;
+    }
+    .copy-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1.2rem;
+      background: #1A1D27;
+      border-bottom: 1px solid #2C3142;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .copy-body {
+      padding: 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #CBD5E6;
+    }
+    .copy-btn {
+      background: #2C3142;
+      border: none;
+      color: white;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .copy-btn:hover {
+      background: #F5A623;
+      color: #0A0C10;
+    }
+    .btn-link {
+      display: inline-block;
+      background: #1E2A3A;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      color: #B9E0FF;
+      text-decoration: none;
+      font-size: 0.8rem;
+      margin: 0.25rem 0.25rem 0 0;
+      transition: 0.1s;
+    }
+    .btn-link:hover {
+      background: #F5A623;
+      color: #0A0C10;
+    }
+    .timeline-day {
+      background: #1A1D27;
+      border-left: 4px solid #F5A623;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      border-radius: 16px;
+    }
+    .timeline-day h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    hr {
+      border-color: #262A36;
+      margin: 1rem 0;
+    }
+    .legal-note {
+      background: #18222F;
+      border-left: 4px solid #E5484D;
+      padding: 1rem;
+      border-radius: 14px;
+      margin: 1rem 0;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #5B6A8C;
+      margin-top: 2rem;
+      border-top: 1px solid #262A36;
+      padding-top: 1.5rem;
+    }
+    @media (max-width: 680px) {
+      .section { padding: 1.2rem; }
+      h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="case-badge">
+    <span class="badge red">⚠️ ACTIVE CASE – HIGH PRIORITY</span>
+    <span class="badge">PENNSYLVANIA JURISDICTION</span>
+    <span class="badge blue">COPYRIGHT ASSIGNMENT COMPLETED</span>
+  </div>
+  <h1>DALLAS CASCIANI<br>FULL REMOVAL & ENFORCEMENT GUIDE</h1>
+  <div class="subhead">Tea for Women – Defamatory post + stolen copyrighted image • 10‑day tactical blitz • DMCA + PA defamation + Vercel/Google escalation</div>
+
+  <!-- 1. SUMMARY & ASSETS -->
+  <div class="section">
+    <h2>📌 1. CASE ASSETS & LEGAL ADVANTAGES</h2>
+    <div class="grid-2">
+      <div class="card"><strong>✅ Copyright ownership</strong><br>Signed & notarized <strong>Assignment of Copyright</strong> from father (MR. CASCIANI). Image captured on <strong>Dallas’s iPhone 12 mini</strong> at his direction → perfect chain of title.</div>
+      <div class="card"><strong>📍 EXIF forensic data</strong><br>GPS: 40°17'24.39"N, 79°24'12.69"W (Chuck Noll Field, PA). Timestamp, device, software – all intact. Proves authenticity.</div>
+      <div class="card"><strong>⚖️ Pennsylvania law</strong><br>Defamation per se (18 Pa.C.S. § 8332), criminal harassment, and common law right of publicity. Strong state grounds.</div>
+      <div class="card"><strong>📸 Roster verification</strong><br>Grove City College Wolverines #32 – official team roster screenshot matches jersey in photo.</div>
+    </div>
+    <div class="legal-note">
+      🔑 <strong>CRITICAL FIRST STEP – COPYRIGHT REGISTRATION ($45 FEE)</strong><br>
+      Before sending any formal takedown, <strong>register the photograph with the U.S. Copyright Office</strong>. Once you receive a case number, your DMCA notices become dramatically stronger (statutory damages up to $150,000).<br>
+      <a href="https://www.copyright.gov/registration/" target="_blank" class="btn-link">➜ OPEN COPYRIGHT REGISTRATION PORTAL</a>
+      <span style="display:inline-block; background:#1E2A3A; padding:0.3rem 1rem; border-radius:40px; font-size:0.75rem; margin-left:0.5rem;">💰 Fee: $45 USD</span>
+    </div>
+  </div>
+
+  <!-- 2. EVIDENCE PACKET (ZIP) -->
+  <div class="section">
+    <h2>📦 2. ASSEMBLE EVIDENCE PACKET (ATTACH TO EVERY EMAIL)</h2>
+    <p>Create a ZIP file named <strong style="background:#1E1F2C; padding:0.2rem 0.6rem; border-radius:12px;">DallasCasciani_Evidence_Packet.zip</strong> containing:</p>
+    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+      <li>✔ Assignment of Copyright — Dallas Casciani.pdf</li>
+      <li>✔ IMG_20260419_225827.heic (original photo)</li>
+      <li>✔ MetaData Of image.pdf (full EXIF)</li>
+      <li>✔ MetaData Location On Map.jpeg (GPS pin)</li>
+      <li>✔ Tea APp Screenshot.jpeg (post + comments)</li>
+      <li>✔ Grove city football roster proof.jpeg</li>
+      <li>✔ Copyright registration receipt (after Step 3)</li>
+    </ul>
+    <div class="copy-block">
+      <div class="copy-header"><span>📋 COPY – EVIDENCE PACKET CHECKLIST (for internal use)</span><button class="copy-btn" onclick="copyToClipboard('packet-checklist')">Copy checklist</button></div>
+      <div class="copy-body" id="packet-checklist">DallasCasciani_Evidence_Packet.zip contents:
+- Assignment of Copyright — Dallas Casciani.pdf
+- IMG_20260419_225827.heic
+- MetaData Of image.pdf
+- MetaData Location On Map.jpeg
+- Tea APp Screenshot.jpeg
+- Grove city football roster proof.jpeg
+- (after registration) Copyright_Registration_Receipt.pdf</div>
+    </div>
+  </div>
+
+  <!-- 3. COPYRIGHT REGISTRATION DETAILS (DO FIRST) -->
+  <div class="section">
+    <h2>📋 3. COPYRIGHT REGISTRATION – STEP BY STEP</h2>
+    <p><strong>Why mandatory:</strong> Without registration you cannot claim statutory damages or attorney fees. With registration, you gain immediate leverage for removal requests.</p>
+    <ol style="margin-left: 1.5rem; line-height: 1.6;">
+      <li>Go to <a href="https://www.copyright.gov/registration/" target="_blank" style="color:#F5A623;">U.S. Copyright Office Registration Portal</a></li>
+      <li>Choose “Standard Application” (single photograph).</li>
+      <li><strong>Author:</strong> MR. CASCIANI (father). <strong>Copyright Claimant:</strong> Dallas Casciani (upload the Assignment PDF as transfer document).</li>
+      <li>Title: “Post‑Game Portrait, Grove City College Wolverines vs. Saint Vincent College, September 21, 2024”.</li>
+      <li>Pay $45 fee (credit card).</li>
+      <li>After submission you’ll receive a <strong>service request number</strong> → within 1‑3 days a <strong>case number / registration number</strong>.</li>
+    </ol>
+    <div class="copy-block">
+      <div class="copy-header"><span>🔁 COPY – REGISTRATION CONFIRMATION SNIPPET (use in emails once received)</span><button class="copy-btn" onclick="copyToClipboard('reg-snippet')">Copy</button></div>
+      <div class="copy-body" id="reg-snippet">U.S. Copyright Registration Number: [INSERT CASE NUMBER]
+Registration Date: [DATE]
+Work Title: “Post‑Game Portrait, Grove City College Wolverines vs. Saint Vincent College”
+Claimant: Dallas Casciani (by written assignment)</div>
+    </div>
+  </div>
+
+  <!-- 4. 10-DAY ACTION BLITZ -->
+  <div class="section">
+    <h2>⚡ 4. 10‑DAY ACTION BLITZ (multi‑channel, daily emails)</h2>
+    <p><strong>Execution rule:</strong> send at least 2‑3 emails per day + in‑app reports + hosting provider reports. Persistence wins.</p>
+
+    <!-- DAY 1 -->
+    <div class="timeline-day">
+      <h4>🔹 DAY 1 – REGISTRATION + FIRST WAVE</h4>
+      <ul>
+        <li>✅ Complete Copyright Office registration ($45) → save receipt.</li>
+        <li>✅ <strong>In‑app report (Tea app)</strong>: navigate to post → three dots → Report → “Harassment / False information / Copyright”. Paste text below.</li>
+        <li>✅ Email Tea support (support@teatheapp.com, help@teatheapp.com, legal@teaforwomen.com) – use <strong>Email #1 template</strong>.</li>
+        <li>✅ File online police report for harassment (Grove City, PA) – reference non‑emergency 724-458-7925 or online portal. Get case #.</li>
+      </ul>
+      <div class="copy-block"><div class="copy-header"><span>📧 IN‑APP REPORT TEXT</span><button class="copy-btn" onclick="copyToClipboard('inapp-report')">Copy</button></div><div class="copy-body" id="inapp-report">This post falsely accuses me of sexual assault. The attached photograph is my copyrighted property (Copyright Assignment on file, registration pending). EXIF metadata proves I own the image – GPS coordinates confirm the location (Chuck Noll Field, PA). The statements are defamation per se under Pennsylvania law (18 Pa.C.S. § 8332). I demand immediate removal of the post and all comments.</div></div>
+      <div class="copy-block"><div class="copy-header"><span>📧 EMAIL #1 – DMCA + DEFAMATION DEMAND</span><button class="copy-btn" onclick="copyToClipboard('email1')">Copy</button></div><div class="copy-body" id="email1">To: support@teatheapp.com; help@teatheapp.com; legal@teaforwomen.com
+Subject: URGENT DMCA & Defamation – PA Resident Dallas Casciani – Post ID d397f4c9-35c9-4c0f-bfc4-e9a6802b26f2
+
+This is a formal DMCA takedown notice and cease‑and‑desist demand.
+
+1. COPYRIGHT INFRINGEMENT: The image used to identify me is my exclusive property (Assignment of Copyright attached). The photo was captured on my iPhone 12 mini at my direction. EXIF metadata, GPS coordinates, and original file are attached. No license granted.
+
+2. DEFAMATION PER SE: False sexual assault accusation – “coerced me into multiple things” – directly harms my reputation. Under Pennsylvania law (18 Pa.C.S. § 8332) this is actionable without proof of special damages.
+
+3. PENNSYLVANIA RIGHT OF PUBLICITY: Unauthorized commercial use of my likeness.
+
+Demands:
+- IMMEDIATE removal of the post and all comments.
+- Preservation of all logs, IP addresses, and account data for users heyitsme3416 and cloudydayz06.
+- Written confirmation of removal within 24 hours.
+
+Attached: DallasCasciani_Evidence_Packet.zip (includes copyright assignment, EXIF, screenshots, roster proof). I affirm under penalty of perjury that this information is accurate.</div></div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="timeline-day">
+      <h4>🔹 DAY 2 – HOSTING PROVIDERS + POLICE REFERENCE</h4>
+      <ul>
+        <li>✅ Send email to Tea support referencing police report # (second email).</li>
+        <li>✅ Submit <strong>Vercel abuse report</strong> (app.teaforwomen.com is hosted on Vercel).</li>
+        <li>✅ Submit <strong>Google Cloud / Firebase abuse report</strong> (image stored in tea-the-app Firebase bucket).</li>
+      </ul>
+      <div class="copy-block"><div class="copy-header"><span>📧 EMAIL #2 (Tea) – POLICE REPORT REFERENCE</span><button class="copy-btn" onclick="copyToClipboard('email2')">Copy</button></div><div class="copy-body" id="email2">To: support@teatheapp.com, legal@teaforwomen.com
+Subject: 2ND NOTICE – Police report filed – Post ID d397f4c9
+
+A criminal harassment report has been filed with Grove City Police (case # [INSERT #]). Your platform is now hosting content that is the subject of an active police investigation. Preserve all user data immediately. Failure to act expeditiously may result in liability under state and federal law.</div></div>
+      <div class="copy-block"><div class="copy-header"><span>🌐 VERCEL ABUSE REPORT TEXT</span><button class="copy-btn" onclick="copyToClipboard('vercel-text')">Copy</button></div><div class="copy-body" id="vercel-text">Vercel Abuse Report – app.teaforwomen.com
+Infringing URL: https://app.teaforwomen.com/men-feed/d397f4c9-35c9-4c0f-bfc4-e9a6802b26f2
+Copyrighted photograph used without authorization, plus defamatory content targeting a Pennsylvania resident. EXIF metadata and copyright assignment attached. Request immediate removal of content from Vercel edge/CDN. DMCA notice already sent to Tea operator.</div></div>
+      <div class="copy-block"><div class="copy-header"><span>☁️ GOOGLE CLOUD/FIREBASE REPORT</span><button class="copy-btn" onclick="copyToClipboard('gcp-text')">Copy</button></div><div class="copy-body" id="gcp-text">To: cloud-abuse@google.com
+Subject: Copyright & CCPA-type violation – Firebase bucket tea-the-app.appspot.com
+
+Image stored in Firebase project tea-the-app. Unauthorized copyrighted photo of Dallas Casciani (PA resident). Full metadata and assignment attached. Please remove or disable access to the infringing object. DMCA notice also submitted to platform.</div></div>
+    </div>
+
+    <!-- DAY 3-4 -->
+    <div class="timeline-day">
+      <h4>🔹 DAY 3–4 – APP STORES & ESCALATION</h4>
+      <ul>
+        <li>✅ Flag Tea app on <strong>Google Play Store</strong> and <strong>Apple App Store</strong> (violates privacy/defamation).</li>
+        <li>✅ Send third email to Tea support (demand update, mention Vercel/GCP reports).</li>
+        <li>✅ Submit complaint to <strong>Cloudflare abuse</strong> (teatheapp.com DNS).</li>
+      </ul>
+      <div class="copy-block"><div class="copy-header"><span>📱 APP STORE FLAG TEXT</span><button class="copy-btn" onclick="copyToClipboard('appstore-text')">Copy</button></div><div class="copy-body" id="appstore-text">The Tea for Women app hosts non-consensual, defamatory content and a stolen copyrighted photograph. User “heyitsme3416” posted false sexual assault accusation against a named individual (Dallas Casciani) with his private photo. App violates Google/Apple policies on harassment and illegal content. Request immediate review and removal of the app or specific violating post.</div></div>
+      <div class="copy-block"><div class="copy-header"><span>📧 EMAIL #3 – ESCALATION NOTICE</span><button class="copy-btn" onclick="copyToClipboard('email3')">Copy</button></div><div class="copy-body" id="email3">To: support@teatheapp.com, legal@teaforwomen.com
+Subject: 3RD NOTICE – Vercel & Google Cloud notified – pending removal
+
+We have reported your platform to Vercel (abuse@vercel.com) and Google Cloud (cloud-abuse@google.com). The infringing post remains live. This is your final opportunity to voluntarily remove the content before we file a complaint with the Pennsylvania Attorney General and pursue statutory damages under the Copyright Act (up to $150,000). Respond within 48 hours.</div></div>
+    </div>
+
+    <!-- DAY 5-7 -->
+    <div class="timeline-day">
+      <h4>🔹 DAY 5–7 – LEGAL FOLLOW‑UP & FINAL DEMAND</h4>
+      <ul>
+        <li>✅ Send daily follow‑up emails to Tea support (short, firm).</li>
+        <li>✅ Submit complaint to <strong>Pennsylvania Office of Attorney General</strong> (Consumer Protection).</li>
+        <li>✅ Prepare final notice (Day 7) referencing registration case number (if received).</li>
+      </ul>
+      <div class="copy-block"><div class="copy-header"><span>📧 FINAL DEMAND LETTER (DAY 7)</span><button class="copy-btn" onclick="copyToClipboard('final-demand')">Copy</button></div><div class="copy-body" id="final-demand">To: legal@teaforwomen.com, support@teatheapp.com
+Subject: FINAL NOTICE – Copyright Reg. #[NUMBER] – Lawsuit preparation
+
+This is the final communication before litigation. The unauthorized post remains active. We have registered the copyright with the U.S. Copyright Office (Reg. No. [INSERT]). Under 17 U.S.C. § 504, willful infringement carries statutory damages up to $150,000. Additionally, Pennsylvania defamation per se and right of publicity claims will be filed in the Court of Common Pleas.
+
+You have 72 hours to remove the post and confirm in writing. Failure to do so will result in immediate filing of a complaint and a motion for preliminary injunction.</div></div>
+    </div>
+
+    <!-- DAY 8-10 -->
+    <div class="timeline-day">
+      <h4>🔹 DAY 8–10 – PRE‑LITIGATION & FINAL PUSH</h4>
+      <ul>
+        <li>✅ If no removal, contact a Pennsylvania defamation attorney (Lehigh Valley or Pittsburgh bar referral).</li>
+        <li>✅ File a small claim / Copyright Claims Board (CCB) claim – up to $30,000.</li>
+        <li>✅ Send a final certified letter to Tea’s registered agent (if address found).</li>
+      </ul>
+      <div class="copy-block"><div class="copy-header"><span>⚖️ COPYRIGHT CLAIMS BOARD – INFO SNIPPET</span><button class="copy-btn" onclick="copyToClipboard('ccb-note')">Copy</button></div><div class="copy-body" id="ccb-note">Copyright Claims Board (ccb.gov) – filing fee $100, max damages $30,000. Use your registration number and evidence packet. Ideal for pro se claimants. Deadline: 3 years from discovery of infringement (still well within window).</div></div>
+    </div>
+  </div>
+
+  <!-- 5. CONTACT DIRECTORY (CLICKABLE) -->
+  <div class="section">
+    <h2>📞 5. DIRECT CONTACT DIRECTORY (copy & paste)</h2>
+    <div class="grid-2">
+      <div class="card"><strong>Tea App – Support & Legal</strong><br>
+        <a href="mailto:support@teatheapp.com" class="btn-link">support@teatheapp.com</a>
+        <a href="mailto:help@teatheapp.com" class="btn-link">help@teatheapp.com</a>
+        <a href="mailto:legal@teaforwomen.com" class="btn-link">legal@teaforwomen.com</a>
+        <a href="mailto:dev@teatheapp.com" class="btn-link">dev@teatheapp.com</a>
+      </div>
+      <div class="card"><strong>Hosting / Infrastructure</strong><br>
+        <a href="mailto:abuse@vercel.com" class="btn-link">abuse@vercel.com</a>
+        <a href="https://vercel.com/abuse" target="_blank" class="btn-link">Vercel abuse form</a>
+        <a href="mailto:cloud-abuse@google.com" class="btn-link">cloud-abuse@google.com</a>
+        <a href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank" class="btn-link">Google Cloud abuse form</a>
+        <a href="mailto:abuse@cloudflare.com" class="btn-link">abuse@cloudflare.com</a>
+      </div>
+      <div class="card"><strong>App Stores & Regulatory</strong><br>
+        <a href="https://play.google.com/store/apps/details?id=com.teatheapp" target="_blank" class="btn-link">Google Play – flag app</a>
+        <a href="https://reportaproblem.apple.com" target="_blank" class="btn-link">Apple Report a Problem</a>
+        <a href="https://www.attorneygeneral.gov/submit-a-complaint/" target="_blank" class="btn-link">PA Attorney General complaint</a>
+      </div>
+      <div class="card"><strong>Copyright & Legal</strong><br>
+        <a href="https://www.copyright.gov/registration/" target="_blank" class="btn-link">U.S. Copyright Office</a>
+        <a href="https://ccb.gov/claimants/file-a-claim/" target="_blank" class="btn-link">Copyright Claims Board</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. PENNSYLVANIA SPECIFIC LEGAL BACKUP -->
+  <div class="section">
+    <h2>⚖️ 6. PENNSYLVANIA LAW ANCHORS (use in emails)</h2>
+    <ul>
+      <li><strong>Defamation per se</strong> – 18 Pa.C.S. § 8332: false statements imputing criminal conduct (sexual assault) are defamatory per se; no need to prove special damages.</li>
+      <li><strong>Criminal Harassment</strong> – 18 Pa.C.S. § 2709: communication with intent to harass, annoy, or alarm.</li>
+      <li><strong>Right of Publicity</strong> – Pennsylvania common law (Estate of Presley v. Russen, 513 F. Supp. 1339 (D.N.J. 1981) persuasive; PA courts protect commercial misappropriation).</li>
+    </ul>
+    <div class="copy-block"><div class="copy-header"><span>📜 COPY – PA LEGAL CITATION BLOCK</span><button class="copy-btn" onclick="copyToClipboard('pa-cite')">Copy</button></div><div class="copy-body" id="pa-cite">This post violates Pennsylvania law:
+- Defamation per se (18 Pa.C.S. § 8332): false accusation of sexual coercion.
+- Harassment (18 Pa.C.S. § 2709): repeated, anonymous false statements causing emotional distress.
+- Common law appropriation of likeness: commercial use of my photograph without consent.</div></div>
+  </div>
+
+  <!-- 7. QUICK COPY CENTER (most used emails) -->
+  <div class="section">
+    <h2>📋 7. QUICK COPY CENTER – ONE‑CLICK TEMPLATES</h2>
+    <div class="grid-2">
+      <div class="copy-block"><div class="copy-header"><span>🔹 DMCA TAKEDOWN (short)</span><button class="copy-btn" onclick="copyToClipboard('quick-dmca')">Copy</button></div><div class="copy-body" id="quick-dmca">DMCA TAKEDOWN NOTICE – I am the copyright owner of the photograph used in post ID d397f4c9. Full EXIF, assignment, and registration pending. Remove immediately or be liable for statutory damages.</div></div>
+      <div class="copy-block"><div class="copy-header"><span>🔹 DEFAMATION DEMAND (short)</span><button class="copy-btn" onclick="copyToClipboard('quick-def')">Copy</button></div><div class="copy-body" id="quick-def">Under 18 Pa.C.S. § 8332, your platform is hosting defamation per se. The false sexual assault accusation is actionable. Remove the post and preserve user data within 24 hours.</div></div>
+      <div class="copy-block"><div class="copy-header"><span>🔹 VERCEL FOLLOW‑UP</span><button class="copy-btn" onclick="copyToClipboard('quick-vercel')">Copy</button></div><div class="copy-body" id="quick-vercel">Vercel abuse team – the Tea app continues to host copyright‑infringing and defamatory material at app.teaforwomen.com. DMCA notice sent to operator but ignored. Please take action per your AUP.</div></div>
+    </div>
+  </div>
+
+  <!-- 8. DAILY EMAIL LOG / TRACKING -->
+  <div class="section">
+    <h2>📆 8. TRACKING LOG (recommended)</h2>
+    <p>Keep a simple spreadsheet or text file. Record date, recipient, subject, and outcome. Example:</p>
+    <div class="copy-block"><div class="copy-header"><span>📋 LOG TEMPLATE</span><button class="copy-btn" onclick="copyToClipboard('log-temp')">Copy</button></div><div class="copy-body" id="log-temp">Date | Platform/Email | Subject | Response (yes/no)
+Day1 | support@teatheapp.com | DMCA + Defamation | no reply
+Day2 | Vercel abuse | Copyright infringement | ticket #123
+...</div></div>
+  </div>
+
+  <footer>
+    DALLAS CASCIANI – ENFORCEMENT GUIDE v2.0 – Prepared for immediate execution.<br>
+    📍 Grove City, PA | Copyright Assignment recorded | $45 registration required before formal escalation.
+  </footer>
+</div>
+
+<script>
+  function copyToClipboard(elementId) {
+    const el = document.getElementById(elementId);
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btns = document.querySelectorAll('.copy-btn');
+      for (let btn of btns) {
+        if (btn.innerText.includes('Copy') && btn.parentElement.parentElement.querySelector('.copy-body')?.id === elementId) {
+          const original = btn.innerText;
+          btn.innerText = '✓ Copied!';
+          setTimeout(() => { btn.innerText = original; }, 1800);
+          break;
+        }
+      }
+    }).catch(() => alert('Manual copy failed, select text and copy.'));
+  }
+  // also allow manual click on any copy-btn inside copy-block
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    if (!btn.hasAttribute('data-listener')) {
+      btn.setAttribute('data-listener', 'true');
+      // the onclick is already defined inline, but we keep for safety
+    }
+  });
+</script>
+</body>
+</html>

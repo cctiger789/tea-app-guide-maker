@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Removal Execution Plan — Narek A.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e29;
+    --border: #252a38;
+    --border-bright: #2e3448;
+    --gold: #c8965a;
+    --gold-dim: #7d5a2e;
+    --gold-glow: rgba(200, 150, 90, 0.08);
+    --red: #c94f4f;
+    --red-dim: rgba(201, 79, 79, 0.12);
+    --green: #4a9e6b;
+    --green-dim: rgba(74, 158, 107, 0.12);
+    --blue: #5a9fd4;
+    --blue-dim: rgba(90, 159, 212, 0.12);
+    --teal: #4a9ea0;
+    --teal-dim: rgba(74, 158, 160, 0.12);
+    --text: #dce1ee;
+    --text-dim: #8a90a8;
+    --text-faint: #4a5068;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Libre Baskerville', serif;
+    --display: 'Playfair Display', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 244px;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 32px 0;
+  }
+
+  .sidebar-logo {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .sidebar-logo .case-id {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-logo h1 {
+    font-family: var(--display);
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .sidebar-logo .priority {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--red-dim);
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  .sidebar-logo .jurisdiction {
+    display: inline-block;
+    margin-top: 6px;
+    margin-left: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--teal-dim);
+    color: var(--teal);
+    border: 1px solid rgba(74,158,160,0.4);
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-section {
+    padding: 0 24px 8px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-faint);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 24px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-link:hover {
+    color: var(--gold);
+    background: var(--gold-glow);
+    border-left-color: var(--gold);
+  }
+
+  .nav-link .nav-num { color: var(--text-faint); font-size: 9px; }
+  .nav-divider { border: none; border-top: 1px solid var(--border); margin: 16px 24px; }
+
+  /* MAIN */
+  .main {
+    margin-left: 244px;
+    padding: 60px 64px;
+    max-width: 1100px;
+  }
+
+  /* HERO */
+  .hero {
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .meta-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+  }
+
+  .meta-pill strong { color: var(--text); }
+  .meta-pill.high { border-color: var(--red); color: var(--red); background: var(--red-dim); }
+  .meta-pill.gold { border-color: var(--gold-dim); color: var(--gold); background: var(--gold-glow); }
+  .meta-pill.teal { border-color: rgba(74,158,160,0.4); color: var(--teal); background: var(--teal-dim); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .section-header h2 {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .section-header p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .card.highlight {
+    border-color: var(--gold-dim);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(200, 150, 90, 0.04) 100%);
+  }
+
+  .card.danger {
+    border-color: rgba(201, 79, 79, 0.4);
+    background: var(--red-dim);
+  }
+
+  .card.ca-special {
+    border-color: rgba(74,158,160,0.4);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(74,158,160,0.04) 100%);
+  }
+
+  .card h3 {
+    font-family: var(--display);
+    font-size: 17px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .card h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    margin-top: 18px;
+  }
+
+  .card h4:first-child { margin-top: 0; }
+
+  /* GRID */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13.5px; }
+  th {
+    background: var(--surface2);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-bright);
+  }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+  td code { font-family: var(--mono); font-size: 12px; background: var(--surface2); padding: 2px 6px; border-radius: 3px; color: var(--gold); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.15s;
+  }
+
+  .checklist li:hover { border-color: var(--border-bright); }
+
+  .checklist li .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-bright);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .checklist li.done .check-box { background: var(--green); border-color: var(--green); }
+  .checklist li.done .check-box::after { content: '✓'; position: absolute; top: -2px; left: 2px; font-size: 12px; color: #fff; }
+
+  .checklist li .check-content { flex: 1; }
+  .check-step { font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 4px; }
+  .check-title { font-weight: 700; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+  .check-desc { font-size: 13px; color: var(--text-dim); font-style: italic; }
+  .check-link {
+    display: inline-block; margin-top: 6px;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--blue); text-decoration: none;
+    border-bottom: 1px solid rgba(90,159,212,0.3);
+    transition: color 0.15s;
+  }
+  .check-link:hover { color: #90c8f0; }
+
+  /* COPY BLOCKS */
+  .copy-block {
+    background: #0a0c11;
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .copy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .copy-label { font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; }
+  .copy-meta { font-family: var(--mono); font-size: 10px; color: var(--text-faint); }
+
+  .copy-btn {
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 5px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+  }
+
+  .copy-btn:hover { background: var(--gold-glow); border-color: var(--gold-dim); color: var(--gold); }
+  .copy-btn.copied { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+
+  .copy-to-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .to-label { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.1em; }
+  .to-email { font-family: var(--mono); font-size: 11px; color: var(--blue); background: var(--blue-dim); padding: 3px 10px; border-radius: 2px; }
+
+  .subject-row {
+    padding: 8px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .subject-row strong { color: var(--text); }
+
+  .copy-body {
+    padding: 24px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #b8c0d8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .copy-body .placeholder {
+    background: rgba(200, 150, 90, 0.2);
+    color: var(--gold);
+    padding: 0 4px;
+    border-radius: 2px;
+  }
+
+  /* LEGAL THEORIES */
+  .theory { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .theory:last-child { border-bottom: none; }
+
+  .theory-badge {
+    font-family: var(--mono); font-size: 10px;
+    padding: 4px 10px; border-radius: 2px;
+    white-space: nowrap; height: fit-content; margin-top: 2px;
+  }
+  .theory-badge.primary { background: rgba(200,150,90,0.15); color: var(--gold); border: 1px solid var(--gold-dim); }
+  .theory-badge.secondary { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(90,159,212,0.3); }
+  .theory-badge.tertiary { background: var(--green-dim); color: var(--green); border: 1px solid rgba(74,158,107,0.3); }
+  .theory-badge.ca { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(74,158,160,0.4); }
+
+  .theory-content h4 { color: var(--text); font-size: 14px; margin-bottom: 5px; }
+  .theory-content p { font-size: 13px; color: var(--text-dim); font-style: italic; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 40px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--red));
+  }
+
+  .timeline-item { position: relative; margin-bottom: 28px; }
+
+  .timeline-dot {
+    position: absolute; left: -34px; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+  }
+
+  .timeline-dot.urgent { border-color: var(--red); }
+
+  .timeline-day { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-bottom: 6px; letter-spacing: 0.1em; }
+  .timeline-day.urgent { color: var(--red); }
+
+  .timeline-item h4 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+  .timeline-item p { font-size: 13px; color: var(--text-dim); font-style: italic; }
+
+  .timeline-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .action-tag {
+    font-family: var(--mono); font-size: 10px;
+    padding: 3px 10px; border-radius: 2px;
+    background: var(--surface2); border: 1px solid var(--border-bright); color: var(--text-dim);
+  }
+
+  /* CONTACTS */
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 20px; transition: border-color 0.15s;
+  }
+  .contact-card:hover { border-color: var(--border-bright); }
+  .contact-org { font-family: var(--mono); font-size: 9px; color: var(--text-faint); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px; }
+  .contact-name { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+  .contact-email { font-family: var(--mono); font-size: 11px; color: var(--blue); display: block; margin-bottom: 6px; text-decoration: none; }
+  .contact-url { font-family: var(--mono); font-size: 11px; color: var(--green); display: block; word-break: break-all; text-decoration: none; }
+  .contact-email:hover, .contact-url:hover { text-decoration: underline; }
+
+  /* DRAFT TABLE */
+  .draft-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 13.5px;
+  }
+  .draft-row:last-child { border-bottom: none; }
+
+  .draft-status {
+    font-family: var(--mono); font-size: 10px;
+    padding: 3px 10px; border-radius: 2px; white-space: nowrap;
+  }
+  .draft-status.update { background: rgba(200,150,90,0.12); color: var(--gold); border: 1px solid var(--gold-dim); }
+  .draft-status.internal { background: var(--surface2); color: var(--text-faint); border: 1px solid var(--border); }
+  .draft-status.new { background: var(--green-dim); color: var(--green); border: 1px solid rgba(74,158,107,0.3); }
+
+  .draft-name { font-family: var(--mono); font-size: 12px; color: var(--text); flex: 1; min-width: 0; }
+  .draft-action { font-size: 13px; color: var(--text-dim); font-style: italic; }
+
+  /* BANNER */
+  .banner {
+    background: var(--gold-glow); border: 1px solid var(--gold-dim);
+    border-radius: 6px; padding: 16px 22px; margin-bottom: 28px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .banner.ca { background: var(--teal-dim); border-color: rgba(74,158,160,0.4); }
+
+  .banner-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .banner-text { font-size: 13.5px; color: var(--text); }
+  .banner-text strong { color: var(--gold); }
+  .banner.ca .banner-text strong { color: var(--teal); }
+
+  /* COMMENT THREAD */
+  .comment-thread { display: flex; flex-direction: column; gap: 8px; }
+  .comment {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 12px 16px;
+  }
+  .comment.reply { margin-left: 28px; border-left: 2px solid var(--border-bright); }
+  .comment-user { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-bottom: 4px; }
+  .comment-user span { color: var(--text-faint); margin-left: 8px; font-size: 10px; }
+  .comment-text { font-size: 13px; color: var(--text-dim); font-style: italic; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 80px; padding: 32px 64px;
+    border-top: 1px solid var(--border); margin-left: 244px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.1em;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
+  @media (max-width: 1000px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 40px 24px; }
+    footer { margin-left: 0; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="case-id">CASE · NAREK-001</div>
+    <h1>Narek A.<br>Removal Plan</h1>
+    <span class="priority">⬤ HIGH PRIORITY</span>
+    <span class="jurisdiction">CALIFORNIA</span>
+  </div>
+
+  <div class="nav-section">Overview</div>
+  <a href="#summary" class="nav-link"><span class="nav-num">01</span> Case Summary</a>
+  <a href="#evidence" class="nav-link"><span class="nav-num">02</span> Evidence on File</a>
+  <a href="#legal" class="nav-link"><span class="nav-num">03</span> Legal Theories</a>
+
+  <hr class="nav-divider">
+  <div class="nav-section">Action Plan</div>
+  <a href="#checklist" class="nav-link"><span class="nav-num">04</span> Step-by-Step Checklist</a>
+  <a href="#contacts" class="nav-link"><span class="nav-num">05</span> Contact Directory</a>
+
+  <hr class="nav-divider">
+  <div class="nav-section">Copy-Paste Notices</div>
+  <a href="#inapp" class="nav-link"><span class="nav-num">06</span> Tea In-App Report</a>
+  <a href="#support-email" class="nav-link"><span class="nav-num">07</span> Tea Support Email</a>
+  <a href="#ccpa" class="nav-link"><span class="nav-num">08</span> CCPA Deletion Request</a>
+  <a href="#formal" class="nav-link"><span class="nav-num">09</span> Formal C&D / DMCA Letter</a>
+  <a href="#vercel" class="nav-link"><span class="nav-num">10</span> Vercel Abuse Report</a>
+  <a href="#firebase" class="nav-link"><span class="nav-num">11</span> Google Cloud Report</a>
+  <a href="#final-notice" class="nav-link"><span class="nav-num">12</span> Final Escalation Notice</a>
+
+  <hr class="nav-divider">
+  <div class="nav-section">Timeline & Files</div>
+  <a href="#timeline" class="nav-link"><span class="nav-num">13</span> Escalation Timeline</a>
+  <a href="#drafts" class="nav-link"><span class="nav-num">14</span> Existing Drafts</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Removal Execution Plan</div>
+    <h1>Narek A.<br>Full Enforcement File</h1>
+    <div class="hero-meta">
+      <span class="meta-pill high">⬤ HIGH PRIORITY</span>
+      <span class="meta-pill gold">Active Case</span>
+      <span class="meta-pill teal">California Jurisdiction</span>
+      <span class="meta-pill"><strong>Platform:</strong> Tea — Men's Feed</span>
+      <span class="meta-pill"><strong>Opened:</strong> February 14, 2026</span>
+      <span class="meta-pill"><strong>Prepared:</strong> February 18, 2026</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: CASE SUMMARY -->
+  <section class="section" id="summary">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div>
+        <h2>Case Summary</h2>
+        <p>Who the client is, what was posted, and why it must be removed</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">⚠</div>
+      <div class="banner-text">
+        <strong>Critical first step:</strong> https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card highlight">
+        <h3>Client</h3>
+        <h4>Name</h4>
+        <p>Narek Ambartsoumyan</p>
+        <h4>Age Listed on Post</h4>
+        <p>35</p>
+        <h4>Location Listed on Post</h4>
+        <p>Burbank, California</p>
+        <h4>Case Opened</h4>
+        <p>February 14, 2026</p>
+        <h4>Case Priority</h4>
+        <p>HIGH — Active</p>
+      </div>
+      <div class="card">
+        <h3>The Post</h3>
+        <h4>Platform</h4>
+        <p>Tea (Tea for Women) — Men's Feed</p>
+        <h4>Subject Listed As</h4>
+        <p>"Narek" — Burbank, California</p>
+        <h4>Approximate Post Date</h4>
+        <p>~August 2025 (comments marked "6 months" as of February 2026)</p>
+        <h4>Screenshot Evidence</h4>
+        <p>4 screenshots on file (screenshots 1–4 in evidence bundle)</p>
+        <h4>Photo Used</h4>
+        <p><code>IMG_20161018_194600.jpg</code> — owned by client, posted without authorization</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Post & Comment Thread</h3>
+      <p style="font-size:13px; color:var(--text-dim); font-style:italic; margin-bottom:20px;">All allegations are presented as fact. No verifiable evidence accompanies any claim. Multiple users corroborate each other in a pile-on pattern.</p>
+      <div class="comment-thread">
+        <div class="comment">
+          <div class="comment-user">xoxoggirl11 <span>6 months</span></div>
+          <div class="comment-text">"He was the biggest narcissist I ever dated. I legit needed therapy after we broke up."</div>
+        </div>
+        <div class="comment">
+          <div class="comment-user">brownskinbeauti96 <span>6 months</span></div>
+          <div class="comment-text">"Omg I dated him. So possessive and clingy."</div>
+        </div>
+        <div class="comment">
+          <div class="comment-user">Berrysweet2628 <span>6 months</span></div>
+          <div class="comment-text">"Met him during Covid. Never went out with him, but was extremely clingy and possessive."</div>
+        </div>
+        <div class="comment">
+          <div class="comment-user">loveisblindamorees <span>6 months</span></div>
+          <div class="comment-text">"I dated him for months! He's a professional at love bombing! Just a narcissist, controlling and clingy. I also needed therapy after I broke up with him because I was emotionally drained."</div>
+        </div>
+        <div class="comment">
+          <div class="comment-user">loveisblindamorees <span>6 months</span></div>
+          <div class="comment-text">"I just wanna say don't do it… you see the red flags with his actions but he's very good at love bombing… we dated for months last year [and] beginning of this year. He drained me emotionally until I couldn't take it anymore. He's 100% a player."</div>
+        </div>
+        <div class="comment reply">
+          <div class="comment-user">loveisblindamorees <span>reply</span></div>
+          <div class="comment-text">"He's an expert. You set your limits but then he sweet talks and you are back at it. I blocked him many times [and] he will text me from other numbers. Makes all this effort… makes you think he truly loves you."</div>
+        </div>
+        <div class="comment">
+          <div class="comment-user">Ariesbabe11 <span>6 months — multiple replies</span></div>
+          <div class="comment-text">Confirms she recently restarted contact with Narek, shares that he called from a different number after being blocked, and ultimately states she cut him off based on the comments.</div>
+        </div>
+      </div>
+      <p style="margin-top:16px; font-size:13px; color:var(--text-dim); font-style:italic;">Note: Commenter "mama28283" and "lachismosagdl" are referenced in replies but their top-level comments are not captured in the transcription — indicates the full comment thread may be longer than what is preserved in E04.</p>
+    </div>
+
+    <div class="card">
+      <h3>Infrastructure</h3>
+      <table>
+        <thead><tr><th>Layer</th><th>Provider</th><th>Detail</th><th>Abuse Contact</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Frontend / Web App</td>
+            <td>Vercel</td>
+            <td><code>app.teaforwomen.com</code> → CNAME Vercel (AS54113)</td>
+            <td><a href="mailto:abuse@vercel.com" style="color:var(--blue);">abuse@vercel.com</a></td>
+          </tr>
+          <tr>
+            <td>Backend + Media Storage</td>
+            <td>Google Cloud Firebase</td>
+            <td>Project: <code>tea-the-app</code> | Bucket: <code>tea-the-app.appspot.com</code></td>
+            <td><a href="mailto:cloud-abuse@google.com" style="color:var(--blue);">cloud-abuse@google.com</a></td>
+          </tr>
+          <tr>
+            <td>Marketing Site DNS</td>
+            <td>Cloudflare</td>
+            <td><code>teatheapp.com</code> | IP: 104.21.91.142 (AS13335)</td>
+            <td><a href="mailto:abuse@cloudflare.com" style="color:var(--blue);">abuse@cloudflare.com</a></td>
+          </tr>
+          <tr>
+            <td>Marketing Site</td>
+            <td>AWS</td>
+            <td><code>www.teaforwomen.com</code> | IP: 75.2.70.75 (AS16509)</td>
+            <td><a href="mailto:abuse@amazonaws.com" style="color:var(--blue);">abuse@amazonaws.com</a></td>
+          </tr>
+          <tr>
+            <td>CCPA Privacy Contact</td>
+            <td>Tea (Direct)</td>
+            <td>Tea's own privacy policy designates a CCPA contact</td>
+            <td><a href="mailto:accounthelp@teaforwomen.com" style="color:var(--blue);">accounthelp@teaforwomen.com</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EVIDENCE -->
+  <section class="section" id="evidence">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div>
+        <h2>Evidence on File</h2>
+        <p>All confirmed files in the Narek case workspace</p>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>ID</th><th>Filename</th><th>Description</th><th>Used In</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>E01</code></td>
+          <td><code>IMG_20161018_194600.jpg</code></td>
+          <td>Original photograph — Google Pixel, October 18, 2016. Establishes copyright ownership.</td>
+          <td>All notices, formal letter</td>
+        </tr>
+        <tr>
+          <td><code>E02</code></td>
+          <td><code>metadata.txt</code></td>
+          <td>Full EXIF metadata record confirming device, date, GPS, MD5 checksum</td>
+          <td>All notices, formal letter</td>
+        </tr>
+        <tr>
+          <td><code>E03</code></td>
+          <td><code>screenshot of tea app post 1.png</code></td>
+          <td>Tea post screenshot — page 1</td>
+          <td>All notices, app store flags</td>
+        </tr>
+        <tr>
+          <td><code>E03b</code></td>
+          <td><code>screenshot of tea app post 2.png</code></td>
+          <td>Tea post screenshot — page 2</td>
+          <td>All notices</td>
+        </tr>
+        <tr>
+          <td><code>E03c</code></td>
+          <td><code>screenshot of tea app post 3.png</code></td>
+          <td>Tea post screenshot — page 3</td>
+          <td>All notices</td>
+        </tr>
+        <tr>
+          <td><code>E03d</code></td>
+          <td><code>screenshot of tea app post 4.png</code></td>
+          <td>Tea post screenshot — page 4</td>
+          <td>All notices</td>
+        </tr>
+        <tr>
+          <td><code>E04</code></td>
+          <td><code>tea_post_transcription.txt</code></td>
+          <td>Full text transcription of post and comment thread</td>
+          <td>Defamation track, escalation</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="banner">
+      <div class="banner-icon">📁</div>
+      <div class="banner-text">
+        <strong>Before sending anything:</strong> Combine E01, E02, and all four screenshot files (E03–E03d) into a single packet labeled <code style="font-family:var(--mono); font-size:12px; background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:2px;">NarekA_Evidence_Packet.zip</code>. Attach this to every outgoing notice.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>EXIF Metadata Record (E02)</h3>
+      <table>
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Filename</td><td><code>IMG_20161018_194600.jpg</code></td></tr>
+          <tr><td>File Type</td><td>JPEG | 100 KB</td></tr>
+          <tr><td>MD5 Checksum</td><td><code>1a4425125dfe0da93a02cf4fc84c6000</code></td></tr>
+          <tr><td>Make / Model</td><td>Google Pixel</td></tr>
+          <tr><td>Software</td><td>HDR+ 1.0.122092159</td></tr>
+          <tr><td>DateTime Original</td><td>2016-10-18 19:46:00</td></tr>
+          <tr><td>Subsecond Time</td><td>245</td></tr>
+          <tr><td>Exposure / f-stop / ISO</td><td>1/60 · f/2 · ISO 320</td></tr>
+          <tr><td>Focal Length</td><td>4.7 mm (26 mm 35mm equiv.)</td></tr>
+          <tr><td>Resolution</td><td>1024 × 1024 px (1.0 MP)</td></tr>
+          <tr><td>GPS Position</td><td>34° 8' 33.00" N, 118° 15' 18.36" W</td></tr>
+          <tr><td>GPS Altitude</td><td>159 m above sea level</td></tr>
+          <tr><td>GPS DateTime (UTC)</td><td>2016-10-19 02:46:00Z</td></tr>
+          <tr><td>Encoding</td><td>Baseline DCT, Huffman coding</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px; color:var(--text-dim); font-style:italic; margin-top:10px;">GPS coordinates resolve to the Los Angeles area — consistent with Burbank, CA. This corroborates client's stated location and strengthens California jurisdiction.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LEGAL THEORIES -->
+  <section class="section" id="legal">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div>
+        <h2>Legal Theories</h2>
+        <p>Five grounds — California jurisdiction adds CCPA and right of publicity as powerful additional levers</p>
+      </div>
+    </div>
+
+    <div class="banner ca">
+      <div class="banner-icon">⚖</div>
+      <div class="banner-text">
+        <strong>California advantage:</strong> Unlike most other states, California provides the CCPA's statutory deletion right (Cal. Civ. Code § 1798.105) and a codified Right of Publicity (Cal. Civ. Code § 3344) — both of which apply directly here. Tea's own published privacy policy explicitly acknowledges CCPA rights and designates <strong>accounthelp@teaforwomen.com</strong> as the CCPA contact. This means a CCPA demand can run concurrently and independently of the DMCA track.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="theory">
+        <span class="theory-badge primary">PRIMARY</span>
+        <div class="theory-content">
+          <h4>Federal Copyright Infringement — 17 U.S.C. § 106 / DMCA § 512(c)</h4>
+          <p>The EXIF metadata in E02 — device (Google Pixel), capture date (October 18, 2016), GPS coordinates (34°8'33"N, 118°15'18"W), and MD5 checksum (1a4425125dfe0da93a02cf4fc84c6000) — establishes Narek Ambartsoumyan as the creator and copyright owner of IMG_20161018_194600.jpg. The photograph was posted on Tea without authorization. A properly filed DMCA § 512(c) notice is the fastest path to platform removal — platforms must act expeditiously or lose safe harbor protection.</p>
+        </div>
+      </div>
+      <div class="theory">
+        <span class="theory-badge ca">CA STATUTORY</span>
+        <div class="theory-content">
+          <h4>CCPA Right to Delete — Cal. Civ. Code § 1798.105 + § 1798.140(a)</h4>
+          <p>The photograph constitutes "visual personal information" under Cal. Civ. Code § 1798.140(a). As a California resident, Narek has a statutory right to demand deletion of this personal information. Tea's own privacy policy confirms CCPA coverage and designates accounthelp@teaforwomen.com as the CCPA contact. The platform is obligated to respond within 45 days. Failure to comply gives rise to a private right of action and an AG complaint. This runs independently of and simultaneously with the DMCA track.</p>
+        </div>
+      </div>
+      <div class="theory">
+        <span class="theory-badge ca">CA STATUTORY</span>
+        <div class="theory-content">
+          <h4>Right of Publicity — Cal. Civ. Code § 3344</h4>
+          <p>California's Right of Publicity statute prohibits the unauthorized use of any person's name, voice, signature, photograph, or likeness for purposes of advertising or commercial advantage without prior consent. The Tea platform operates commercially and uses the uploaded photograph to drive engagement and ad revenue. Non-consensual use of Narek's likeness on a for-profit platform is actionable under § 3344. Statutory damages and injunctive relief are available.</p>
+        </div>
+      </div>
+      <div class="theory">
+        <span class="theory-badge secondary">SECONDARY</span>
+        <div class="theory-content">
+          <h4>Defamation / Libel — California Common Law</h4>
+          <p>The post and comment thread contain false statements of fact about Narek's character and interpersonal conduct — specifically allegations of narcissism, persistent harassment (texting from new numbers after being blocked), emotional abuse, and predatory behavior — presented to a public anonymous audience as established truth. These statements are not framed as opinion. They cause material reputational harm to an identifiable private individual. California recognizes both defamation per se (statements injurious to reputation on their face) and defamation per quod.</p>
+        </div>
+      </div>
+      <div class="theory">
+        <span class="theory-badge tertiary">TERTIARY</span>
+        <div class="theory-content">
+          <h4>California Unfair Competition Law — Cal. Bus. & Prof. Code § 17200</h4>
+          <p>Hosting defamatory and infringing content while operating a commercial platform constitutes an "unlawful, unfair, or fraudulent business act or practice" under the UCL. After notice, continued hosting creates further UCL exposure. This statute provides injunctive relief and restitution and is a strong basis for an escalation letter to the California AG (oag.ca.gov).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CHECKLIST -->
+  <section class="section" id="checklist">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div>
+        <h2>Step-by-Step Action Checklist</h2>
+        <p>Execute in order. All Day 0 steps are sent the same day. Click any box to mark complete.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px;">Phase 1 — Preparation (Before Sending Anything)</h3>
+    <ul class="checklist" style="margin-bottom:32px;">
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">PREP · Step 1</div>
+          <div class="check-title">Retrieve the Tea Post URL</div>
+          <div class="check-desc">https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">PREP · Step 2</div>
+          <div class="check-title">Update the Existing DMCA Draft</div>
+          <div class="check-desc">Open <code style="font-family:var(--mono); font-size:11px;">04 Drafts & Final Letters / dmca_draft.md</code>. The existing draft is bare-bones ("Original photograph owned by client / Unauthorized use on Tea platform / DMCA takedown requested"). The formal letter in Section 09 of this plan supersedes it entirely. You may archive the old draft. Insert the Tea post URL into the formal letter template.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">PREP · Step 3</div>
+          <div class="check-title">Assemble the Evidence Packet</div>
+          <div class="check-desc">Combine E01 (IMG_20161018_194600.jpg), E02 (metadata.txt), and all four screenshots (E03–E03d) into a single file: <code style="font-family:var(--mono); font-size:11px;">NarekA_Evidence_Packet.zip</code>. This packet is attached to every outgoing notice.</div>
+        </div>
+      </li>
+    </ul>
+
+    <h3 style="font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px;">Phase 2 — Day 0 Sends (All Same Day)</h3>
+    <ul class="checklist" style="margin-bottom:32px;">
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track A · Step 4</div>
+          <div class="check-title">Tea In-App Report</div>
+          <div class="check-desc">Open Tea app → navigate to the post about "Narek" → three-dot menu (⋮) → Report → "Harassment / False Information." Paste the in-app report text from Section 06 below. Submit and screenshot the confirmation screen if one appears.</div>
+          <a class="check-link" href="#inapp">→ Jump to in-app report text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track A · Step 5</div>
+          <div class="check-title">Tea Support Email</div>
+          <div class="check-desc">Send to <strong>support@teatheapp.com</strong> and <strong>help@teatheapp.com</strong>. Attach NarekA_Evidence_Packet.zip. Log the response ticket number in the Communications Log immediately upon receipt.</div>
+          <a class="check-link" href="#support-email">→ Jump to Tea support email text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track B · Step 6</div>
+          <div class="check-title">CCPA Deletion & Cease-Sale Request (California-Specific)</div>
+          <div class="check-desc">Send the CCPA demand to Tea's designated privacy contact: <strong>accounthelp@teaforwomen.com</strong>. This is Tea's own published CCPA contact address from their privacy policy. Attach evidence packet. This is an independent statutory obligation — it runs alongside the DMCA track and has its own 45-day compliance deadline.</div>
+          <a class="check-link" href="#ccpa">→ Jump to CCPA request text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track C · Step 7</div>
+          <div class="check-title">Formal DMCA / Cease-and-Desist Letter</div>
+          <div class="check-desc">Send to <strong>support@teatheapp.com</strong> and <strong>dev@teatheapp.com</strong>. Subject: "DMCA Takedown Notice & Cease-and-Desist — Narek Ambartsoumyan." Attach evidence packet.</div>
+          <a class="check-link" href="#formal">→ Jump to formal C&D letter text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track D · Step 8</div>
+          <div class="check-title">Vercel Abuse Report</div>
+          <div class="check-desc">Email <strong>abuse@vercel.com</strong> and submit via the Vercel web form. Attach evidence packet. Vercel hosts the Tea frontend at app.teaforwomen.com and serves the infringing content via its CDN edge network.</div>
+          <a class="check-link" href="https://vercel.com/abuse" target="_blank">→ Vercel Abuse Form (opens new tab)</a>
+          <br><a class="check-link" href="#vercel">→ Jump to Vercel report text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track D · Step 9</div>
+          <div class="check-title">Google Cloud / Firebase Abuse Report</div>
+          <div class="check-desc">Email <strong>cloud-abuse@google.com</strong> and submit via Google's cloud abuse form. Reference Firebase project <code style="font-family:var(--mono); font-size:11px;">tea-the-app</code> and bucket <code style="font-family:var(--mono); font-size:11px;">tea-the-app.appspot.com</code>. The photograph is stored in Firebase Storage.</div>
+          <a class="check-link" href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank">→ Google Cloud Abuse Form (opens new tab)</a>
+          <br><a class="check-link" href="#firebase">→ Jump to Google Cloud report text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track E · Step 10</div>
+          <div class="check-title">Google Play Flag</div>
+          <div class="check-desc">Google Play Store → search "Tea for Women" → tap three-dot menu → Flag as Inappropriate → "Violates privacy or copyright." State that the app hosts an unauthorized copyrighted photograph and defamatory content targeting a California resident.</div>
+          <a class="check-link" href="https://play.google.com/store/apps/details?id=com.teatheapp" target="_blank">→ Tea on Google Play</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 0 · Track E · Step 11</div>
+          <div class="check-title">Apple App Store Flag</div>
+          <div class="check-desc">Apple App Store → Tea listing → scroll to bottom → "Report a Problem" → "Offensive or Illegal Content." Reference the unauthorized photo and California law violations.</div>
+          <a class="check-link" href="https://reportaproblem.apple.com" target="_blank">→ Apple Report a Problem</a>
+        </div>
+      </li>
+    </ul>
+
+    <h3 style="font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px;">Phase 3 — Follow-Up and Escalation</h3>
+    <ul class="checklist">
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 7 · Step 12</div>
+          <div class="check-title">Tea Follow-Up Email</div>
+          <div class="check-desc">If no response or removal by Day 7, send a follow-up to support@teatheapp.com referencing your original ticket number. Note that CCPA, Vercel, and Google Cloud escalations are already active. State that if no action is taken by Day 14, a Final Notice will be sent and an AG complaint filed.</div>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 14 · Step 13</div>
+          <div class="check-title">Send Final Escalation Notice</div>
+          <div class="check-desc">If the post remains up by Day 14, send the Final Escalation Notice (Section 12). This is the last pre-litigation communication. Follow up directly with Vercel and Google Cloud if their cases have not progressed.</div>
+          <a class="check-link" href="#final-notice">→ Jump to Final Notice text</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 45 · Step 14</div>
+          <div class="check-title">CCPA Deadline — File CA AG Complaint if No Response</div>
+          <div class="check-desc">The CCPA gives Tea 45 days to respond to the deletion request (Step 6). If Day 45 passes with no response or a denial, file a complaint with the California Attorney General's Consumer Privacy Office at oag.ca.gov. Also file with the California Privacy Protection Agency (CPPA) at cppa.ca.gov. Attach all correspondence and the evidence packet.</div>
+          <a class="check-link" href="https://oag.ca.gov/privacy/complaint" target="_blank">→ CA AG Consumer Privacy Complaint (opens new tab)</a>
+          <br><a class="check-link" href="https://cppa.ca.gov/" target="_blank">→ California Privacy Protection Agency (opens new tab)</a>
+        </div>
+      </li>
+      <li>
+        <div class="check-box" onclick="this.parentElement.classList.toggle('done')"></div>
+        <div class="check-content">
+          <div class="check-step">DAY 52 · Step 15</div>
+          <div class="check-title">Copyright Claims Board / Civil Suit Evaluation</div>
+          <div class="check-desc">Evaluate CCB filing at ccb.gov for the copyright track (17 U.S.C. § 1502). Separately evaluate civil suit in California Superior Court for: defamation, Cal. Civ. Code § 3344 (right of publicity, statutory damages), Cal. Bus. & Prof. Code § 17200 (UCL). Seek injunctive relief and actual and statutory damages.</div>
+          <a class="check-link" href="https://ccb.gov/claimants/file-a-claim/" target="_blank">→ Copyright Claims Board Filing (opens new tab)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- SECTION 5: CONTACTS -->
+  <section class="section" id="contacts">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div>
+        <h2>Complete Contact Directory</h2>
+        <p>Every email address, form, and portal used in this case</p>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div class="contact-card">
+        <div class="contact-org">Tea Platform — Support</div>
+        <div class="contact-name">Tea App</div>
+        <a class="contact-email" href="mailto:support@teatheapp.com">support@teatheapp.com</a>
+        <a class="contact-email" href="mailto:help@teatheapp.com">help@teatheapp.com</a>
+        <a class="contact-email" href="mailto:dev@teatheapp.com">dev@teatheapp.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Tea Platform — CCPA / Privacy</div>
+        <div class="contact-name">Tea CCPA Contact</div>
+        <a class="contact-email" href="mailto:accounthelp@teaforwomen.com">accounthelp@teaforwomen.com</a>
+        <a class="contact-url" href="https://www.teaforwomen.com/privacy" target="_blank">Tea Privacy Policy</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Frontend Hosting</div>
+        <div class="contact-name">Vercel</div>
+        <a class="contact-email" href="mailto:abuse@vercel.com">abuse@vercel.com</a>
+        <a class="contact-url" href="https://vercel.com/abuse" target="_blank">vercel.com/abuse</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Backend / Media Storage</div>
+        <div class="contact-name">Google Cloud</div>
+        <a class="contact-email" href="mailto:cloud-abuse@google.com">cloud-abuse@google.com</a>
+        <a class="contact-url" href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank">Google Cloud Abuse Form</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">DNS / CDN</div>
+        <div class="contact-name">Cloudflare</div>
+        <a class="contact-email" href="mailto:abuse@cloudflare.com">abuse@cloudflare.com</a>
+        <a class="contact-url" href="https://abuse.cloudflare.com" target="_blank">abuse.cloudflare.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Marketing Site</div>
+        <div class="contact-name">AWS</div>
+        <a class="contact-email" href="mailto:abuse@amazonaws.com">abuse@amazonaws.com</a>
+        <a class="contact-url" href="https://aws.amazon.com/forms/report-abuse" target="_blank">AWS Report Abuse</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Domain Registrar</div>
+        <div class="contact-name">Squarespace</div>
+        <a class="contact-email" href="mailto:abuse-complaints@squarespace.com">abuse-complaints@squarespace.com</a>
+        <a class="contact-url" href="https://domains.squarespace.com" target="_blank">domains.squarespace.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Regulatory — California</div>
+        <div class="contact-name">CA Attorney General</div>
+        <a class="contact-url" href="https://oag.ca.gov/privacy/complaint" target="_blank">AG Privacy Complaint Portal</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Regulatory — California</div>
+        <div class="contact-name">CA Privacy Protection Agency</div>
+        <a class="contact-url" href="https://cppa.ca.gov/" target="_blank">cppa.ca.gov</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">App Store</div>
+        <div class="contact-name">Google Play</div>
+        <a class="contact-url" href="https://play.google.com/store/apps/details?id=com.teatheapp" target="_blank">Tea on Google Play</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">App Store</div>
+        <div class="contact-name">Apple App Store</div>
+        <a class="contact-url" href="https://reportaproblem.apple.com" target="_blank">reportaproblem.apple.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-org">Copyright</div>
+        <div class="contact-name">Copyright Claims Board</div>
+        <a class="contact-url" href="https://ccb.gov/claimants/file-a-claim/" target="_blank">ccb.gov — File a Claim</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: IN-APP REPORT -->
+  <section class="section" id="inapp">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div>
+        <h2>Tea In-App Report</h2>
+        <p>Paste into the Tea "Report" free-text field when flagging the post inside the app</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">📱</div>
+      <div class="banner-text">
+        <strong>How to access the report field:</strong> Open Tea → find the post listing "Narek" in Burbank, CA → tap three-dot menu (⋮) → Report → "Harassment / False Information" → paste the text below into the description field → Submit.
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Tea In-App Report Text</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'inapp-text')">Copy</button>
+      </div>
+      <div class="copy-body" id="inapp-text">I am reporting this post for the following violations of Tea's Terms of Service and applicable law:
+
+1. COPYRIGHT INFRINGEMENT — The photograph used to identify the subject in this post is a copyrighted image (filename: IMG_20161018_194600.jpg) originally captured on October 18, 2016, on a Google Pixel device using HDR+ software. Full EXIF metadata confirming authorship, device, capture timestamp, GPS coordinates, and an MD5 checksum (1a4425125dfe0da93a02cf4fc84c6000) is preserved. This photograph was posted on Tea without the copyright owner's authorization, in violation of 17 U.S.C. § 106 and Tea's content policies.
+
+2. DEFAMATION AND COORDINATED HARASSMENT — The post and its comment thread contain unverified, false allegations about the subject's personal conduct and character — including narcissism, emotional abuse, persistent harassment by phone, and other behavioral claims — presented to a public audience as established fact with no evidence. Multiple commenters amplify these claims in a clear pile-on pattern. This is coordinated harassment, not a legitimate safety warning, and violates Tea's policies on toxic discourse and user safety.
+
+3. CALIFORNIA RIGHT OF PUBLICITY — The unauthorized use of the subject's likeness on a commercial platform without consent violates California Civil Code § 3344 and Tea's own policies.
+
+4. CCPA VIOLATION — Under Cal. Civ. Code § 1798.140(a), the photograph constitutes personal information. The subject, as a California resident, has the right to have this image deleted under Cal. Civ. Code § 1798.105.
+
+Requested action: Immediate removal of this post, all associated comments, and all cached copies of the photograph from Tea's servers and CDN.
+
+Supporting evidence (original photo, EXIF metadata, and post screenshots) has been submitted separately to support@teatheapp.com and accounthelp@teaforwomen.com.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: SUPPORT EMAIL -->
+  <section class="section" id="support-email">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div>
+        <h2>Tea Support Email</h2>
+        <p>Send simultaneously with the CCPA request and formal C&D on Day 0</p>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Tea Support Email</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'support-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">support@teatheapp.com</span>
+        <span class="to-email">help@teatheapp.com</span>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> DMCA Takedown & Harassment Report — Unauthorized Photo + Defamatory Post — Narek Ambartsoumyan — California Resident</div>
+      <div class="copy-body" id="support-text">To the Tea Trust & Safety Team,
+
+I am writing on behalf of Narek Ambartsoumyan, a California resident, regarding a post on your platform that requires immediate removal. The post identifies the subject as "Narek" located in Burbank, California and appears in the Men's Feed.
+
+Post URL: <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</span>
+
+This notice asserts three independent, concurrent grounds for removal:
+
+─────────────────────────────────────────
+GROUND 1 — COPYRIGHT INFRINGEMENT (17 U.S.C. § 512(c))
+─────────────────────────────────────────
+
+The photograph used to visually identify the subject is a copyrighted image titled "IMG_20161018_194600.jpg," created on October 18, 2016 at 19:46:00 local time, using a Google Pixel device running HDR+ software v1.0.122092159. The image was captured in the Los Angeles area (GPS: 34°8'33"N, 118°15'18"W).
+
+Full EXIF metadata — including device make and model, capture date and time, GPS coordinates, and MD5 checksum (1a4425125dfe0da93a02cf4fc84c6000) — is preserved and attached (Exhibits E01 and E02). The photograph was uploaded to Tea without authorization, in violation of 17 U.S.C. § 106.
+
+We request removal pursuant to your DMCA obligations under 17 U.S.C. § 512(c).
+
+─────────────────────────────────────────
+GROUND 2 — CCPA DELETION REQUEST (Cal. Civ. Code § 1798.105)
+─────────────────────────────────────────
+
+A separate, concurrent CCPA deletion request has been submitted today to accounthelp@teaforwomen.com, as designated in Tea's published privacy policy. Under Cal. Civ. Code § 1798.140(a), the photograph constitutes visual personal information. Pursuant to Cal. Civ. Code § 1798.105, the subject demands immediate deletion of this image and all stored copies from Tea's servers, CDN, and backup systems. Under the CCPA, Tea has 45 days to respond.
+
+─────────────────────────────────────────
+GROUND 3 — DEFAMATION, HARASSMENT, AND RIGHT OF PUBLICITY
+─────────────────────────────────────────
+
+The post's comment thread contains false statements of fact about Narek Ambartsoumyan's character and conduct — including allegations of narcissism, emotional abuse, persistent harassment (contacting blocked individuals from alternate numbers), and predatory behavior — presented as established fact with no evidence. These statements cause demonstrable reputational harm to a named, identifiable private individual.
+
+The unauthorized use of the subject's likeness on a commercial platform without consent also violates California's Right of Publicity statute, Cal. Civ. Code § 3344, and California's Unfair Competition Law, Cal. Bus. & Prof. Code § 17200.
+
+─────────────────────────────────────────
+REQUESTED ACTION
+─────────────────────────────────────────
+
+1. Immediate removal of the post and all associated comments
+2. Removal of the unauthorized photograph and all cached or stored copies from Tea's servers, Firebase Storage (tea-the-app.appspot.com), and CDN (Vercel, AS54113)
+3. Written confirmation of removal within 10 business days
+
+Attachments: NarekA_Evidence_Packet.zip (E01 — Original Photo, E02 — Metadata, E03–E03d — Post Screenshots)
+
+Good faith statement: I affirm, under penalty of perjury, that the information in this notice is accurate, that the photograph was created by the copyright holder, and that its use on your platform is not authorized by the copyright owner, the law, or fair use.
+
+Sincerely,
+<span class="placeholder">Narek  Ambartsoumyan
+</span>
+<span class="placeholder">NAREKARM31@GMAIL.COM
+</span>
+    </div>
+  </section>
+
+  <!-- SECTION 8: CCPA -->
+  <section class="section" id="ccpa">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <div>
+        <h2>CCPA Deletion & Cease-Sale Request</h2>
+        <p>California-specific statutory demand — send to Tea's own designated CCPA contact on Day 0</p>
+      </div>
+    </div>
+
+    <div class="banner ca">
+      <div class="banner-icon">⚖</div>
+      <div class="banner-text">
+        <strong>Why this matters separately from the DMCA:</strong> Tea's published privacy policy explicitly designates <strong>accounthelp@teaforwomen.com</strong> as the CCPA contact and confirms California residents have a statutory right to delete personal information. The CCPA deletion clock starts the moment this email is received. If Tea fails to respond within 45 days, you can file immediately with the CA Attorney General and California Privacy Protection Agency.
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">CCPA Deletion & Cease-Sale Request</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'ccpa-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">accounthelp@teaforwomen.com</span>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> CCPA Deletion & Cease-Sale Request — Narek Ambartsoumyan — California Resident — Unauthorized Photograph</div>
+      <div class="copy-body" id="ccpa-text">To the Tea Dating Advice Privacy Compliance Officer,
+
+I am submitting this request on behalf of Narek Ambartsoumyan, a California resident, pursuant to the California Consumer Privacy Act (CCPA), Cal. Civ. Code §§ 1798.100 et seq.
+
+══════════════════════════════════════════
+I. CCPA APPLICABILITY
+══════════════════════════════════════════
+
+Narek Ambartsoumyan is a California consumer as defined by Cal. Civ. Code § 1798.100. Tea Dating Advice, Inc. is a covered business under the CCPA. This request is submitted to your designated CCPA contact address (accounthelp@teaforwomen.com) as published in Tea's privacy policy.
+
+══════════════════════════════════════════
+II. THE PERSONAL INFORMATION AT ISSUE
+══════════════════════════════════════════
+
+A photograph constituting "personal information" under Cal. Civ. Code § 1798.140(a) — specifically, visual information that identifies the consumer — has been posted without authorization on the Tea platform in the Men's Feed. The post identifies the subject as "Narek" in Burbank, California.
+
+Post URL:     <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</span>
+
+The personal information at issue is the photograph file originally titled "IMG_20161018_194600.jpg," captured on October 18, 2016 at 19:46:00 local time using a Google Pixel device. This image was posted on Tea without the consumer's knowledge or consent.
+
+══════════════════════════════════════════
+III. STATUTORY DEMANDS
+══════════════════════════════════════════
+
+Pursuant to Cal. Civ. Code § 1798.105 (RIGHT TO DELETE):
+We demand that Tea Dating Advice, Inc. immediately delete the photograph and all associated personal identifying information from the public post at the URL listed above, and from all backup systems, archives, and CDN caches.
+
+Pursuant to Cal. Civ. Code § 1798.110 (RIGHT TO OPT OUT OF SALE):
+We demand that Tea Dating Advice, Inc. immediately cease any sale, disclosure, or dissemination of this photograph or any associated personal information to any third-party vendors, analytics platforms, or advertising networks.
+
+Pursuant to Cal. Civ. Code § 1798.100 (RIGHT TO KNOW):
+We request written confirmation of (a) what personal information Tea holds about Narek Ambartsoumyan, (b) the source of the photograph, and (c) any third parties to whom it has been disclosed.
+
+══════════════════════════════════════════
+IV. DEADLINE AND CONSEQUENCES
+══════════════════════════════════════════
+
+Under the CCPA, you are obligated to respond to this request within forty-five (45) days of receipt (with one possible 45-day extension if you provide notice of the extension). Failure to comply will compel the following actions without further notice:
+
+  1. Complaint filed with the California Attorney General's Consumer Privacy Office (oag.ca.gov/privacy/complaint)
+  2. Complaint filed with the California Privacy Protection Agency (cppa.ca.gov)
+  3. Exercise of the private right of action for statutory damages as recognized in California privacy law
+  4. Civil action in California Superior Court under Cal. Bus. & Prof. Code § 17200 (Unfair Competition Law) and Cal. Civ. Code § 3344 (Right of Publicity)
+
+══════════════════════════════════════════
+V. IDENTITY VERIFICATION
+══════════════════════════════════════════
+
+To satisfy any identity verification requirement, we are prepared to provide a copy of a California government-issued ID upon request. Please advise on your preferred verification method.
+
+══════════════════════════════════════════
+VI. PARALLEL NOTICES
+══════════════════════════════════════════
+
+Note: A concurrent DMCA takedown notice and cease-and-desist demand has been submitted today to support@teatheapp.com and dev@teatheapp.com. Abuse reports have also been submitted to Tea's hosting providers (Vercel and Google Cloud Firebase). This CCPA request is an independent statutory demand and is not contingent on the outcome of those parallel proceedings.
+
+Attachments: NarekA_Evidence_Packet.zip (E01 — Original Photo, E02 — Metadata, E03–E03d — Post Screenshots)
+
+Sincerely,
+<span class="placeholder">[REPRESENTATIVE NAME]</span>
+<span class="placeholder">[EMAIL ADDRESS]</span>
+<span class="placeholder">[DATE]</span>
+
+— This request is submitted pursuant to Cal. Civ. Code §§ 1798.100, 1798.105, 1798.110, and 1798.140(a). —</div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: FORMAL C&D -->
+  <section class="section" id="formal">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <div>
+        <h2>Formal DMCA Takedown Notice & Cease-and-Desist</h2>
+        <p>Send to support@teatheapp.com and dev@teatheapp.com on Day 0</p>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Formal C&D / DMCA Letter</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'formal-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">support@teatheapp.com</span>
+        <span class="to-email">dev@teatheapp.com</span>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> DMCA Takedown Notice & Cease-and-Desist — Narek Ambartsoumyan — Unauthorized Copyrighted Image & Defamatory Content</div>
+      <div class="copy-body" id="formal-text">NOTICE OF COPYRIGHT INFRINGEMENT AND CEASE-AND-DESIST DEMAND
+Pursuant to 17 U.S.C. § 512(c) — Digital Millennium Copyright Act
+
+Date:       <span class="placeholder">[DATE]</span>
+Reference:  Narek Ambartsoumyan v. Tea (Tea for Women) — Men's Feed Post
+From:       <span class="placeholder">Narek  Ambartsoumyan</span>
+To:         Designated DMCA Agent and Legal Team, Tea Dating Advice, Inc.
+
+══════════════════════════════════════════
+I. IDENTIFICATION OF THE INFRINGED WORK
+══════════════════════════════════════════
+
+The copyrighted work at issue is a JPEG photograph (the "Work") with the following confirmed metadata:
+
+  Filename:             IMG_20161018_194600.jpg
+  File Type:            JPEG | 100 KB
+  MD5 Checksum:         1a4425125dfe0da93a02cf4fc84c6000
+  Device Make/Model:    Google Pixel
+  Software:             HDR+ 1.0.122092159
+  DateTime Original:    2016-10-18 19:46:00 (local); 2016-10-19 02:46:00Z (UTC)
+  Subsecond Time:       245
+  Exposure:             1/60 · f/2 · ISO 320 · 4.7 mm (26 mm equiv.)
+  Resolution:           1024 × 1024 px (1.0 MP)
+  GPS Position:         34° 8' 33.00" N, 118° 15' 18.36" W
+  GPS Altitude:         159 m above sea level
+  Encoding:             Baseline DCT, Huffman coding
+
+The Work was created on October 18, 2016, in the Los Angeles area of California. It has never been licensed, published, or authorized for third-party use. Copyright vests in Narek Ambartsoumyan as its creator and sole owner.
+
+══════════════════════════════════════════
+II. IDENTIFICATION OF THE INFRINGING MATERIAL
+══════════════════════════════════════════
+
+The infringing material consists of the Work (or a cropped/modified version thereof) uploaded without authorization to Tea's Men's Feed.
+
+  Infringing URL:       <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</span>
+  Post Subject:         "Narek" — Burbank, California
+  Approx. Post Date:    August 2025 (inferred from "6 months" comment age marker as of Feb 2026)
+  Platform Section:     Men's Feed
+
+The post displays the unauthorized photograph alongside a comment thread containing false, defamatory statements about the copyright holder's personal conduct.
+
+══════════════════════════════════════════
+III. LEGAL CLAIMS
+══════════════════════════════════════════
+
+A. FEDERAL COPYRIGHT INFRINGEMENT — 17 U.S.C. § 106
+The reproduction, display, and distribution of the Work on your platform without the copyright holder's authorization constitutes infringement of exclusive rights under 17 U.S.C. § 106(1), (4), and (5).
+
+B. DMCA SAFE HARBOR — 17 U.S.C. § 512(c)
+Upon receipt of this properly filed notice, Tea's safe harbor protection is conditioned on acting expeditiously to remove or disable access to the infringing material. Failure to act expeditiously exposes Tea to direct and secondary liability for copyright infringement.
+
+C. CALIFORNIA RIGHT OF PUBLICITY — Cal. Civ. Code § 3344
+California's codified Right of Publicity prohibits the knowing use of another person's photograph for commercial purposes without prior consent. Tea operates as a for-profit commercial platform. The unauthorized display of Narek Ambartsoumyan's likeness on Tea's platform violates § 3344 and entitles the subject to statutory damages and injunctive relief.
+
+D. CCPA VIOLATION — Cal. Civ. Code §§ 1798.105, 1798.140(a)
+The photograph constitutes visual personal information under Cal. Civ. Code § 1798.140(a). A concurrent, independent CCPA deletion request has been submitted today to accounthelp@teaforwomen.com. Failure to honor that request within 45 days will result in complaints to the California Attorney General and California Privacy Protection Agency.
+
+E. DEFAMATION / LIBEL — CALIFORNIA COMMON LAW
+The comment thread attached to the post contains false statements of fact — presented as established truth — alleging narcissistic personality disorder, emotional abuse, persistent post-blocking harassment by phone, and predatory dating behavior. These statements are published to a broad anonymous audience and cause material reputational harm to a named, identifiable private individual in both his professional and personal life.
+
+F. CALIFORNIA UNFAIR COMPETITION LAW — Cal. Bus. & Prof. Code § 17200
+The platform's hosting of defamatory and infringing content, combined with unauthorized commercial use of a private individual's likeness, constitutes an unlawful or unfair business act or practice under § 17200.
+
+══════════════════════════════════════════
+IV. DEMANDS
+══════════════════════════════════════════
+
+We hereby demand that Tea Dating Advice, Inc.:
+
+1. Immediately remove and permanently disable the infringing post, all associated comments, and all copies of the unauthorized photograph from Tea's servers, Vercel CDN infrastructure (app.teaforwomen.com, AS54113), and Google Cloud Firebase Storage (tea-the-app.appspot.com);
+
+2. Preserve all server logs, account data associated with the original poster, and any data related to the origin or upload of the Work, for potential litigation purposes;
+
+3. Provide written confirmation of removal to <span class="placeholder">NAREKARM31@GMAIL.COM
+</span> within ten (10) business days of receipt.
+
+Failure to comply will result in, without limitation:
+  - Escalation to hosting providers: Vercel (abuse@vercel.com) and Google Cloud Firebase (cloud-abuse@google.com)
+  - Complaints to the California Attorney General (oag.ca.gov/privacy/complaint) and California Privacy Protection Agency (cppa.ca.gov)
+  - Filing before the Copyright Claims Board (17 U.S.C. § 1502)
+  - Civil proceedings in California Superior Court for injunctive relief, actual damages, and statutory damages under Cal. Civ. Code § 3344 and Cal. Bus. & Prof. Code § 17200
+
+══════════════════════════════════════════
+V. STATUTORY AFFIRMATIONS (17 U.S.C. § 512(c)(3))
+══════════════════════════════════════════
+
+I affirm under penalty of perjury under the laws of the United States that:
+  (i)  The information in this notice is accurate;
+  (ii) I am authorized to act on behalf of the copyright owner;
+  (iii) I have a good faith belief that the use of the Work described above is not authorized by the copyright owner, its agent, or the law.
+
+Respectfully submitted,
+
+<span class="placeholder">[REPRESENTATIVE NAME]</span>
+<span class="placeholder">[TITLE / FIRM / AGENCY]</span>
+<span class="placeholder">[EMAIL ADDRESS]</span>
+<span class="placeholder">[DATE]</span>
+
+Attachments:
+  E01 — IMG_20161018_194600.jpg (Original Copyrighted Photograph)
+  E02 — metadata.txt (Full EXIF Metadata Record, MD5: 1a4425125dfe0da93a02cf4fc84c6000)
+  E03–E03d — Tea Post Screenshots (4 files)</div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: VERCEL -->
+  <section class="section" id="vercel">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <div>
+        <h2>Vercel Abuse Report</h2>
+        <p>Send to abuse@vercel.com and submit via vercel.com/abuse on Day 0</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">🔗</div>
+      <div class="banner-text">
+        <strong>Submit via both channels:</strong> Email <a href="mailto:abuse@vercel.com" style="color:var(--gold);">abuse@vercel.com</a> AND complete the form at <a href="https://vercel.com/abuse" target="_blank" style="color:var(--gold);">vercel.com/abuse</a>. Attach NarekA_Evidence_Packet.zip to the email.
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Vercel Abuse Report</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'vercel-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">abuse@vercel.com</span>
+        <span class="to-label" style="margin-left:8px;">FORM</span>
+        <a href="https://vercel.com/abuse" target="_blank" style="font-family:var(--mono); font-size:11px; color:var(--green);">vercel.com/abuse</a>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> Copyright Infringement & Privacy Abuse — Unauthorized Image Hosted via app.teaforwomen.com (Vercel AS54113) — California Resident</div>
+      <div class="copy-body" id="vercel-text">To the Vercel Trust & Safety Team,
+
+I am reporting an active copyright infringement and privacy violation involving content served via Vercel infrastructure at app.teaforwomen.com (CNAME → Vercel, ASN AS54113).
+
+──────────────────────────────
+NATURE OF THE VIOLATION
+──────────────────────────────
+
+A copyrighted personal photograph has been published without authorization on the Tea for Women platform (app.teaforwomen.com), which is hosted and delivered via Vercel. The image identifies a private California resident and accompanies a defamatory and harassing comment thread about that individual.
+
+Infringing URL:   <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</span>
+Platform:         Tea (Tea for Women) — Men's Feed
+Hosting:          app.teaforwomen.com (delivered via Vercel CDN / edge network, AS54113)
+Post Subject:     "Narek" — Burbank, California
+
+──────────────────────────────
+COPYRIGHTED WORK
+──────────────────────────────
+
+  Filename:         IMG_20161018_194600.jpg
+  Created:          October 18, 2016 at 19:46:00 local time
+  Device:           Google Pixel (HDR+ 1.0.122092159)
+  GPS:              34°8'33"N, 118°15'18"W (Los Angeles area)
+  MD5 Checksum:     1a4425125dfe0da93a02cf4fc84c6000
+  Copyright Owner:  Narek Ambartsoumyan (California resident)
+
+EXIF metadata confirming authorship, device, capture date/time, GPS coordinates, and MD5 checksum is attached (Exhibit E02).
+
+──────────────────────────────
+CALIFORNIA LAW CONTEXT
+──────────────────────────────
+
+The copyright owner is a California resident. In addition to federal DMCA claims, this incident involves violations of California Civil Code § 3344 (Right of Publicity) and the California Consumer Privacy Act (Cal. Civ. Code § 1798.105), under which the photograph constitutes personal information subject to deletion. CCPA demands have been submitted concurrently to the Tea platform operator.
+
+──────────────────────────────
+PRIOR NOTICE TO PLATFORM OPERATOR
+──────────────────────────────
+
+A DMCA takedown notice and cease-and-desist demand has been simultaneously submitted to the Tea platform operator at support@teatheapp.com and dev@teatheapp.com on <span class="placeholder">[DATE]</span>. This report to Vercel is submitted concurrently as an independent hosting provider abuse report.
+
+──────────────────────────────
+REQUESTED ACTION
+──────────────────────────────
+
+We request that Vercel investigate and, if the Tea operator does not expeditiously comply with the takedown demand, take appropriate action consistent with Vercel's acceptable use policy and applicable law — including disabling CDN caching and edge delivery of the infringing content at app.teaforwomen.com.
+
+Attachments: NarekA_Evidence_Packet.zip (E01, E02, E03–E03d)
+
+Regards,
+<span class="placeholder">[REPRESENTATIVE NAME]</span>
+<span class="placeholder">[EMAIL ADDRESS]</span>
+<span class="placeholder">[DATE]</span></div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: GOOGLE CLOUD -->
+  <section class="section" id="firebase">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <div>
+        <h2>Google Cloud / Firebase Abuse Report</h2>
+        <p>Send to cloud-abuse@google.com and submit via Google Cloud's abuse form on Day 0</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="banner-icon">🔗</div>
+      <div class="banner-text">
+        <strong>Submit via both channels:</strong> Email <a href="mailto:cloud-abuse@google.com" style="color:var(--gold);">cloud-abuse@google.com</a> AND complete the form at <a href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank" style="color:var(--gold);">Google Cloud Abuse Form</a>. Reference project ID <code style="font-family:var(--mono); font-size:12px;">tea-the-app</code> and bucket <code style="font-family:var(--mono); font-size:12px;">tea-the-app.appspot.com</code> explicitly.
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Google Cloud / Firebase Abuse Report</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'firebase-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">cloud-abuse@google.com</span>
+        <span class="to-label" style="margin-left:8px;">FORM</span>
+        <a href="https://support.google.com/code/contact/cloud_platform_abuse" target="_blank" style="font-family:var(--mono); font-size:11px; color:var(--green);">Google Cloud Abuse Form</a>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> Copyright Infringement & CCPA Violation — Firebase Storage Bucket tea-the-app.appspot.com — California Resident's Photo Stored Without Authorization</div>
+      <div class="copy-body" id="firebase-text">To the Google Cloud Abuse Team,
+
+I am reporting an unauthorized image stored in and served from Google Cloud Firebase infrastructure operated by Tea Dating Advice, Inc. The copyright owner is a California resident whose personal photograph has been published without consent.
+
+──────────────────────────────
+FIREBASE PROJECT DETAILS
+──────────────────────────────
+
+  Firebase Project ID:  tea-the-app
+  Storage Bucket:       tea-the-app.appspot.com
+  Google App ID:        1:457976296914:android:02fcec89504005d31b840b
+  GCM Sender ID:        457976296914
+
+──────────────────────────────
+NATURE OF THE VIOLATION
+──────────────────────────────
+
+A California resident's copyrighted personal photograph has been uploaded without authorization to Tea's Firebase Storage and is being served publicly through the Tea for Women platform. The image accompanies a defamatory comment thread targeting the copyright holder.
+
+Infringing URL:   <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</span>
+Platform:         Tea (Tea for Women) — Men's Feed
+Post Subject:     "Narek" — Burbank, California
+
+──────────────────────────────
+COPYRIGHTED WORK
+──────────────────────────────
+
+  Filename:         IMG_20161018_194600.jpg
+  Created:          October 18, 2016 at 19:46:00 local time
+  Device:           Google Pixel (HDR+ 1.0.122092159)
+  GPS:              34°8'33"N, 118°15'18"W (Los Angeles area)
+  MD5 Checksum:     1a4425125dfe0da93a02cf4fc84c6000
+  Copyright Owner:  Narek Ambartsoumyan (California resident)
+
+──────────────────────────────
+CALIFORNIA CCPA CONTEXT
+──────────────────────────────
+
+The copyright owner is a California resident. In addition to federal DMCA claims, this incident involves a violation of the California Consumer Privacy Act (CCPA), Cal. Civ. Code § 1798.140(a) — the photograph constitutes personal information — and § 1798.105 — the subject has a statutory right to have this data deleted. CCPA deletion demands have been submitted directly to the Tea operator at accounthelp@teaforwomen.com. The unauthorized retention of this photograph in Firebase Storage after receiving deletion demands may constitute a separate CCPA violation.
+
+──────────────────────────────
+PRIOR CONTACT WITH OPERATOR
+──────────────────────────────
+
+A DMCA takedown notice and cease-and-desist demand has been submitted to the Tea platform operator at support@teatheapp.com and dev@teatheapp.com on <span class="placeholder">[DATE]</span>. This report to Google Cloud is submitted concurrently and independently.
+
+──────────────────────────────
+REQUESTED ACTION
+──────────────────────────────
+
+We request that Google Cloud investigate the Firebase project tea-the-app and storage bucket tea-the-app.appspot.com for storage of the infringing image and, following Google Cloud's abuse resolution procedures, take appropriate action to remove the unauthorized content.
+
+Attachments: NarekA_Evidence_Packet.zip (E01, E02, E03–E03d)
+
+Regards,
+<span class="placeholder">[REPRESENTATIVE NAME]</span>
+<span class="placeholder">[EMAIL ADDRESS]</span>
+<span class="placeholder">[DATE]</span></div>
+    </div>
+  </section>
+
+  <!-- SECTION 12: FINAL NOTICE -->
+  <section class="section" id="final-notice">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <div>
+        <h2>Final Escalation Notice</h2>
+        <p>Send on Day 14 only — if Tea has not removed the post and has not responded</p>
+      </div>
+    </div>
+
+    <div class="card danger">
+      <h3 style="color:var(--red);">⚠ Send Only After Day 14 with No Response</h3>
+      <p>This is the last communication before regulatory filing and legal escalation. Do not send before Day 14 — demonstrating the full notice period builds a stronger record before the California AG, CPPA, and any court.</p>
+    </div>
+
+    <div class="copy-block">
+      <div class="copy-header">
+        <span class="copy-label">Final Escalation Notice — Day 14</span>
+        <button class="copy-btn" onclick="copyBlock(this, 'final-text')">Copy</button>
+      </div>
+      <div class="copy-to-row">
+        <span class="to-label">TO</span>
+        <span class="to-email">support@teatheapp.com</span>
+        <span class="to-email">dev@teatheapp.com</span>
+        <span class="to-email">accounthelp@teaforwomen.com</span>
+      </div>
+      <div class="subject-row"><strong>Subject:</strong> FINAL NOTICE — DMCA Takedown & CCPA Deletion — Narek Ambartsoumyan — Immediate Compliance Required</div>
+      <div class="copy-body" id="final-text">FINAL NOTICE BEFORE REGULATORY AND LEGAL ESCALATION
+
+To Tea Dating Advice, Inc. — Legal / Trust & Safety / Privacy Compliance:
+
+On <span class="placeholder">[ORIGINAL SEND DATE]</span>, we submitted the following formal demands, copies of which are attached:
+
+  (1) DMCA Takedown Notice & Cease-and-Desist — to support@teatheapp.com and dev@teatheapp.com
+  (2) CCPA Deletion & Cease-Sale Request — to accounthelp@teaforwomen.com
+
+Both demands concern the unauthorized use of a copyrighted photograph and defamatory content in the post titled "Narek" in Burbank, California:
+
+Post URL:  <span class="placeholder">https://teaforwomen.onelink.me/Jqip/share?postId=3bc2ace1-72a2-4734-89f4-82cd7b8f8c87</span>
+
+As of today, <span class="placeholder">[CURRENT DATE]</span>, 14 days have elapsed. The post has not been removed, and we have received no response to either demand. Abuse reports have already been submitted to Vercel (abuse@vercel.com) and Google Cloud Firebase (cloud-abuse@google.com).
+
+This is your final opportunity to comply voluntarily.
+
+Unless the post, all associated comments, and all copies of the photograph are permanently removed AND written confirmation is provided to <span class="placeholder">NAREKARM31@GMAIL.COM
+</span> within seven (7) calendar days of this notice, we will proceed — without further notice — with the following:
+
+1. CALIFORNIA ATTORNEY GENERAL — CONSUMER PRIVACY COMPLAINT
+   California Attorney General's Consumer Privacy Office
+   Citing CCPA violations: Cal. Civ. Code §§ 1798.105 and 1798.140(a)
+   Filing URL: https://oag.ca.gov/privacy/complaint
+
+2. CALIFORNIA PRIVACY PROTECTION AGENCY — ENFORCEMENT COMPLAINT
+   California Privacy Protection Agency (CPPA)
+   Filing URL: https://cppa.ca.gov/
+
+3. COPYRIGHT CLAIMS BOARD FILING
+   Pursuant to 17 U.S.C. § 1502 (Small Claims Copyright)
+   Filing URL: https://ccb.gov/claimants/file-a-claim/
+
+4. CIVIL ACTION IN CALIFORNIA SUPERIOR COURT
+   Claims: Injunctive relief, actual damages, and statutory damages under:
+     — Cal. Civ. Code § 3344 (Right of Publicity)
+     — Cal. Bus. & Prof. Code § 17200 (Unfair Competition Law)
+     — California common law defamation / libel
+     — Federal copyright infringement (17 U.S.C. § 106)
+
+5. HOSTING PROVIDER ESCALATION
+   Vercel and Google Cloud Firebase escalations are already active and will be followed up directly if Tea remains non-responsive.
+
+All prior notices, evidence packets, and records of delivery are preserved. Receipt of this final notice is being logged.
+
+Sincerely,
+
+<span class="placeholder">Narek  Ambartsoumyan</span>
+<span class="placeholder">NAREKARM31@GMAIL.COM
+
+</span>
+
+
+Attachments:
+  — Original DMCA Notice dated <span class="placeholder">[ORIGINAL DATE]</span>
+  — Original CCPA Deletion Request dated <span class="placeholder">[ORIGINAL DATE]</span>
+  — NarekA_Evidence_Packet.zip (E01, E02, E03–E03d)</div>
+    </div>
+  </section>
+
+  <!-- SECTION 13: TIMELINE -->
+  <section class="section" id="timeline">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <div>
+        <h2>Escalation Timeline</h2>
+        <p>Full schedule from Day 0 through regulatory filing and legal evaluation</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-day">DAY 0 — LAUNCH DATE</div>
+        <h4>All Simultaneous Sends</h4>
+        <p>Execute Steps 4–11. Log each action in the Communications Log with timestamps, recipient addresses, and any ticket numbers received. All five tracks (Tea in-app, Tea support email, CCPA demand, formal C&D, hosting provider reports) go out the same day.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">Tea in-app report</span>
+          <span class="action-tag">Tea support email</span>
+          <span class="action-tag">CCPA deletion request</span>
+          <span class="action-tag">Formal C&D / DMCA</span>
+          <span class="action-tag">Vercel abuse report</span>
+          <span class="action-tag">Google Cloud report</span>
+          <span class="action-tag">Google Play flag</span>
+          <span class="action-tag">Apple App Store flag</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-day">DAY 7</div>
+        <h4>Tea Follow-Up Email</h4>
+        <p>If no response or removal: follow-up to support@teatheapp.com referencing the ticket number. State that CCPA (accounthelp@), Vercel, and Google Cloud escalations are all active. Warn that a Final Notice follows on Day 14.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">Tea follow-up email</span>
+          <span class="action-tag">Check Vercel/GCP case status</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot urgent"></div>
+        <div class="timeline-day urgent">DAY 14 — ESCALATION TRIGGER</div>
+        <h4>Send Final Notice</h4>
+        <p>Send the Final Escalation Notice (Section 12) to support@, dev@, and accounthelp@teaforwomen.com. Follow up with Vercel and Google Cloud abuse teams. This is the last voluntary opportunity for Tea.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">Final notice sent (Section 12)</span>
+          <span class="action-tag">Vercel follow-up</span>
+          <span class="action-tag">Google Cloud follow-up</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot urgent"></div>
+        <div class="timeline-day urgent">DAY 45 — CCPA STATUTORY DEADLINE</div>
+        <h4>California AG + CPPA Complaints</h4>
+        <p>If Tea has not responded to the CCPA deletion request within 45 days (the statutory deadline), file immediately with the California AG at oag.ca.gov/privacy/complaint AND the California Privacy Protection Agency at cppa.ca.gov. Attach all correspondence, evidence packet, and proof of Tea's non-response.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">CA AG complaint filed</span>
+          <span class="action-tag">CPPA complaint filed</span>
+          <span class="action-tag">Evidence packet attached</span>
+        </div>
+        <a class="check-link" href="https://oag.ca.gov/privacy/complaint" target="_blank">→ CA AG Privacy Complaint Portal</a>
+        <br><a class="check-link" href="https://cppa.ca.gov/" target="_blank">→ California Privacy Protection Agency</a>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot urgent"></div>
+        <div class="timeline-day urgent">DAY 52 — LEGAL EVALUATION</div>
+        <h4>Copyright Claims Board + Civil Suit Decision</h4>
+        <p>Evaluate CCB filing at ccb.gov for the copyright infringement track (17 U.S.C. § 1502). Evaluate civil suit in California Superior Court for Cal. Civ. Code § 3344 (Right of Publicity — statutory damages), Cal. Bus. & Prof. Code § 17200 (UCL — injunctive relief), and California defamation. Confirm litigation hold on all preserved evidence.</p>
+        <div class="timeline-actions">
+          <span class="action-tag">CCB filing evaluation</span>
+          <span class="action-tag">CA Superior Court evaluation</span>
+          <span class="action-tag">Litigation hold confirmed</span>
+        </div>
+        <a class="check-link" href="https://ccb.gov/claimants/file-a-claim/" target="_blank">→ Copyright Claims Board</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 14: DRAFTS -->
+  <section class="section" id="drafts">
+    <div class="section-header">
+      <span class="section-num">14</span>
+      <div>
+        <h2>Existing Drafts & File Status</h2>
+        <p>What exists in the Narek case workspace and what to do with each file</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="draft-row">
+        <span class="draft-status update">SUPERSEDED</span>
+        <span class="draft-name">04 Drafts & Final Letters / dmca_draft.md</span>
+        <span class="draft-action">The existing draft is bare-bones ("Original photograph owned by client / Unauthorized use on Tea platform / DMCA takedown requested"). It is superseded entirely by Section 09 of this plan. Archive the old draft; use the formal letter above.</span>
+      </div>
+      <div class="draft-row">
+        <span class="draft-status internal">IGNORE</span>
+        <span class="draft-name">04 Drafts & Final Letters / placeholder.txt</span>
+        <span class="draft-action">Placeholder file only. No content. Disregard.</span>
+      </div>
+      <div class="draft-row">
+        <span class="draft-status update">UPDATE AFTER SEND</span>
+        <span class="draft-name">03 Communications Log.md</span>
+        <span class="draft-action">Currently contains only "Feb 14 2026 — Evidence intake received" and "Feb 18 2026 — Case rewrite executed." After Day 0 sends, add entries for: Tea in-app report, Tea support email (with ticket number), CCPA demand (to accounthelp@), formal C&D, Vercel report, Google Cloud report. Log dates, recipient addresses, ticket numbers, and confirmation references.</span>
+      </div>
+      <div class="draft-row">
+        <span class="draft-status update">UPDATE AFTER REMOVAL</span>
+        <span class="draft-name">05 Outcome & Review.md</span>
+        <span class="draft-action">Currently shows "Status: Pending / Next step: Submit DMCA." Update with removal confirmation date, which track triggered compliance, and platform response summary once resolved.</span>
+      </div>
+      <div class="draft-row">
+        <span class="draft-status new">NEW — CREATE NOW</span>
+        <span class="draft-name">04 Drafts & Final Letters / ccpa_demand.md</span>
+        <span class="draft-action">The CCPA demand (Section 08) is a new document not previously drafted. Save the Section 08 text as ccpa_demand.md in the drafts folder for the case record.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span>CASE · NAREK-001 · PREPARED FEB 18 2026</span>
+  <span>JURISDICTION: CALIFORNIA, UNITED STATES</span>
+  <span>STATUS: ACTIVE · HIGH PRIORITY</span>
+</footer>
+
+<script>
+  function copyBlock(btn, id) {
+    const el = document.getElementById(id);
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>

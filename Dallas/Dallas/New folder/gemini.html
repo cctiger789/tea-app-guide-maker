@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXECUTION PLAN: DALLAS CASCIANI</title>
+    <style>
+        :root {
+            --bg: #0d0f14;
+            --card: #161b22;
+            --gold: #d4af37;
+            --gold-hover: #f1c40f;
+            --text: #c9d1d9;
+            --header: #ffffff;
+            --border: #30363d;
+            --accent: #238636;
+        }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; border: 1px solid var(--border); padding: 40px; background: var(--card); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        
+        header { border-bottom: 2px solid var(--gold); padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { color: var(--gold); text-transform: uppercase; margin: 0; letter-spacing: 2px; font-size: 24px; }
+        .case-info { display: flex; justify-content: space-between; font-size: 14px; margin-top: 10px; color: #8b949e; }
+
+        .day-box { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 25px; overflow: hidden; }
+        .day-header { background: #1c2128; padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .day-num { color: var(--gold); font-weight: bold; font-size: 18px; }
+        .day-content { padding: 20px; }
+        
+        .action-step { margin-bottom: 20px; }
+        .action-title { color: var(--header); font-weight: 600; margin-bottom: 8px; display: block; }
+        
+        .copy-area { background: #0d1117; border: 1px dashed var(--gold); padding: 15px; border-radius: 6px; position: relative; margin-top: 10px; font-family: 'Courier New', monospace; font-size: 13px; color: #8b949e; }
+        .btn-copy { position: absolute; right: 10px; top: 10px; background: var(--gold); border: none; color: black; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .btn-copy:hover { background: var(--gold-hover); }
+        
+        .link-btn { display: inline-block; background: var(--accent); color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-top: 10px; }
+        .fee-warning { color: #ff7b72; font-weight: bold; border-left: 3px solid #ff7b72; padding-left: 10px; margin: 10px 0; }
+        
+        .statute-box { background: rgba(212, 175, 55, 0.05); border-left: 4px solid var(--gold); padding: 15px; margin: 15px 0; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Case Removal Strategy: Dallas C.</h1>
+        <div class="case-info">
+            <span>ID: DALLAS-TEA-2026-001</span>
+            <span>JURISDICTION: PENNSYLVANIA / FEDERAL</span>
+        </div>
+    </header>
+
+    <div class="day-box">
+        <div class="day-header">
+            <span class="day-num">DAY 1: Federal Foundation</span>
+        </div>
+        <div class="day-content">
+            <span class="action-title">1. Statutory Copyright Registration</span>
+            <p>Access the U.S. Copyright Office to register the work. This is the "kill shot" for legal leverage.</p>
+            <div class="fee-warning">REGISTRATION FEE: $45.00</div>
+            <a href="https://www.copyright.gov/registration/" target="_blank" class="link-btn">Open Registration Portal</a>
+            
+            <div class="statute-box">
+                <strong>LEGAL LEVERAGE:</strong> Registration allows for statutory damages up to <strong>$150,000</strong> per willful infringement (17 U.S.C. § 504).
+            </div>
+        </div>
+    </div>
+
+    <div class="day-box">
+        <div class="day-header">
+            <span class="day-num">DAY 2: The Swarm Begins</span>
+        </div>
+        <div class="day-content">
+            <span class="action-title">2. High-Frequency Reporting (App & Support)</span>
+            <p>Report the post 3x daily within the Tea App. Simultaneously, send the formal DMCA notice to their support team.</p>
+            
+            <div class="copy-area" id="copy1">
+                To: support@teaforwomen.com<br>
+                Subject: URGENT: DMCA Takedown Notice - Post ID: d397f4c9-35c9-4c0f-bfc4-e9a6802b26f2<br><br>
+                I am the copyright owner of the image appearing at [URL]. This private asset was stolen from my device. I have filed for federal registration (Case # PENDING). Remove immediately to avoid liability.
+                <button class="btn-copy" onclick="copyText('copy1')">COPY EMAIL</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="day-box">
+        <div class="day-header">
+            <span class="day-num">DAY 3-5: Infrastructure Escalation</span>
+        </div>
+        <div class="day-content">
+            <span class="action-title">3. Vercel Abuse Reporting (The Host)</span>
+            <p>Contact Vercel (the hosting provider) twice daily until a ticket number is issued.</p>
+            <a href="https://vercel.com/abuse" target="_blank" class="link-btn">Submit Vercel Abuse Form</a>
+
+            <div class="statute-box">
+                <strong>PA STATUTE CITE:</strong> 18 Pa. C.S. § 2709.1 (Cyber Harassment). Inform Vercel that their client is facilitating criminal slander in Pennsylvania.
+            </div>
+        </div>
+    </div>
+
+    <div class="day-box">
+        <div class="day-header">
+            <span class="day-num">DAY 6-8: Google & AWS Swarm</span>
+        </div>
+        <div class="day-content">
+            <span class="action-title">4. Google Search De-indexing</span>
+            <p>If the app refuses to move, we force Google to hide the link. Use the Copyright removal tool.</p>
+            <a href="https://search.google.com/search-console/remove-outdated-content" target="_blank" class="link-btn">Google Removal Tool</a>
+
+            <div class="copy-area" id="copy2">
+                Legal Issue: Infringement of Copyrighted Private Data.<br>
+                Location: Chuck Noll Field, Latrobe, PA.<br>
+                Device: Apple iPhone 12 mini.<br>
+                Forensic Coordinates: 40.2900° N, 79.4011° W.
+                <button class="btn-copy" onclick="copyText('copy2')">COPY FORENSICS</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="day-box">
+        <div class="day-header">
+            <span class="day-num">DAY 9-10: Final Compliance</span>
+        </div>
+        <div class="day-content">
+            <span class="action-title">5. Final Audit & Threat of Litigation</span>
+            <p>Final high-pressure email to Tea App developers and registered agents. Use the Grove City Football Roster (Exhibit H) to prove identity theft and reputation damage.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copyText(id) {
+        const text = document.getElementById(id).innerText.replace('COPY EMAIL', '').replace('COPY FORENSICS', '');
+        navigator.clipboard.writeText(text);
+        alert('Copied to clipboard!');
+    }
+</script>
+</body>
+</html>

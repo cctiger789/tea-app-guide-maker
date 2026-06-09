@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment of Copyright — Dallas Casciani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --font-display: 'EB Garamond', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+    --color-bg: #f9f8f5;
+    --color-text: #1a1a18;
+    --color-text-muted: #555550;
+    --color-border: #c8c4bc;
+    --color-accent: #1a3a5c;
+    --color-accent-light: #e8eef5;
+    --color-divider: #dddad4;
+    --page-width: 850px;
+    --margin: 72px;
+  }
+
+  html { background: #d4d0c8; }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 11pt;
+    color: var(--color-text);
+    line-height: 1.65;
+    background: #d4d0c8;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  /* ── Print Controls (screen only) ── */
+  .print-controls {
+    max-width: var(--page-width);
+    margin: 0 auto 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .btn-print {
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: #0f2640; }
+
+  /* ── Page Shell ── */
+  .page {
+    background: #fff;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--margin);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.18);
+    position: relative;
+  }
+
+  /* ── Header / Seal Area ── */
+  .doc-header {
+    text-align: center;
+    border-bottom: 2.5px double var(--color-accent);
+    padding-bottom: 28px;
+    margin-bottom: 32px;
+  }
+
+  .doc-title {
+    font-family: var(--font-display);
+    font-size: 22pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 6px;
+  }
+
+  .doc-subtitle {
+    font-family: var(--font-body);
+    font-size: 9.5pt;
+    color: var(--color-text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── Effective Date Banner ── */
+  .effective-date {
+    background: var(--color-accent-light);
+    border: 1px solid #c2d0e0;
+    border-left: 4px solid var(--color-accent);
+    padding: 10px 18px;
+    margin-bottom: 28px;
+    font-size: 10pt;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  /* ── Parties Block ── */
+  .parties {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0 20px;
+    margin-bottom: 32px;
+    align-items: start;
+  }
+
+  .party-card {
+    border: 1px solid var(--color-border);
+    padding: 18px 20px;
+    background: #fafaf8;
+  }
+
+  .party-role {
+    font-family: var(--font-body);
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--color-divider);
+    padding-bottom: 6px;
+  }
+
+  .party-name {
+    font-family: var(--font-display);
+    font-size: 13.5pt;
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: 6px;
+  }
+
+  .party-detail {
+    font-size: 9.5pt;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .party-detail strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .and-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 30px;
+    gap: 6px;
+  }
+
+  .and-line {
+    width: 1px;
+    height: 28px;
+    background: var(--color-border);
+  }
+
+  .and-text {
+    font-family: var(--font-display);
+    font-size: 10pt;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Sections ── */
+  .section {
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 11pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-divider);
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+  }
+
+  .section-number {
+    display: inline-block;
+    background: var(--color-accent);
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    font-size: 8pt;
+    font-family: var(--font-body);
+    font-weight: 700;
+    margin-right: 8px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  p {
+    margin-bottom: 10px;
+    font-size: 10.5pt;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .recitals ol {
+    padding-left: 20px;
+    margin-bottom: 10px;
+  }
+
+  .recitals ol li {
+    font-size: 10.5pt;
+    margin-bottom: 8px;
+    text-align: justify;
+  }
+
+  ul.rights-list {
+    padding-left: 22px;
+    margin: 8px 0 10px;
+  }
+
+  ul.rights-list li {
+    font-size: 10.5pt;
+    margin-bottom: 5px;
+  }
+
+  /* ── Metadata Table ── */
+  .metadata-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 10px;
+    font-size: 9.5pt;
+  }
+
+  .metadata-table th {
+    background: var(--color-accent);
+    color: #fff;
+    padding: 7px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 8.5pt;
+    letter-spacing: 0.05em;
+  }
+
+  .metadata-table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--color-divider);
+    vertical-align: top;
+  }
+
+  .metadata-table tr:nth-child(even) td {
+    background: #f7f6f2;
+  }
+
+  .metadata-table td:first-child {
+    font-weight: 600;
+    color: var(--color-text-muted);
+    width: 36%;
+    white-space: nowrap;
+  }
+
+  /* ── Warnings / Notice Block ── */
+  .notice-block {
+    border: 1.5px solid #b00020;
+    background: #fff8f8;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+
+  .notice-title {
+    font-family: var(--font-body);
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b00020;
+    margin-bottom: 7px;
+  }
+
+  .notice-block p {
+    font-size: 10pt;
+    color: #3a0010;
+  }
+
+  /* ── Governing Law / PA Badge ── */
+  .pa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-accent-light);
+    border: 1px solid #c2d0e0;
+    padding: 5px 12px;
+    font-size: 9.5pt;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-top: 6px;
+    margin-bottom: 4px;
+  }
+
+  /* ── Signature Block ── */
+  .sig-section {
+    margin-top: 36px;
+    border-top: 2px solid var(--color-accent);
+    padding-top: 28px;
+  }
+
+  .sig-header {
+    font-family: var(--font-display);
+    font-size: 12pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .sig-block {
+    padding-top: 8px;
+  }
+
+  .sig-role {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 50px;
+  }
+
+  .sig-line {
+    border-bottom: 1.5px solid var(--color-text);
+    margin-bottom: 6px;
+    width: 100%;
+  }
+
+  .sig-name {
+    font-family: var(--font-display);
+    font-size: 11pt;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .sig-details {
+    font-size: 9pt;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .sig-date-block {
+    margin-top: 20px;
+  }
+
+  .sig-date-line {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    margin-top: 6px;
+  }
+
+  .sig-date-label {
+    font-size: 9.5pt;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    margin-right: 8px;
+    padding-bottom: 3px;
+  }
+
+  .sig-date-underline {
+    flex: 1;
+    border-bottom: 1px solid var(--color-text);
+    height: 20px;
+  }
+
+  /* ── Footer ── */
+  .doc-footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-divider);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8pt;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Print Styles ── */
+  @media print {
+    html, body {
+      background: #fff;
+      padding: 0;
+      margin: 0;
+    }
+
+    .print-controls { display: none !important; }
+
+    .page {
+      max-width: 100%;
+      box-shadow: none;
+      padding: 0.75in 1in;
+      margin: 0;
+      page-break-inside: avoid;
+    }
+
+    .section { page-break-inside: avoid; }
+    .sig-section { page-break-inside: avoid; }
+    .parties { page-break-inside: avoid; }
+
+    @page {
+      size: letter;
+      margin: 0.75in 1in;
+    }
+
+    body { font-size: 10.5pt; }
+    .page { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Print Button (screen only) -->
+<div class="print-controls">
+  <button class="btn-print" onclick="window.print()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print / Save as PDF
+  </button>
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="doc-header">
+    <div class="doc-title">Assignment of Copyright</div>
+    <div class="doc-subtitle">Commonwealth of Pennsylvania &nbsp;·&nbsp; U.S. Copyright Act, 17 U.S.C. § 101 et seq.</div>
+  </div>
+
+  <!-- Effective Date -->
+  <div class="effective-date">
+    This Assignment of Copyright (the "Assignment") is made effective as of the <strong>21st day of September, 2024</strong> — the date of original image capture.
+  </div>
+
+  <!-- Parties -->
+  <div class="parties">
+    <div class="party-card">
+      <div class="party-role">Assignor (Original Capturer)</div>
+      <div class="party-name">MR. CASCIANI</div>
+      <div class="party-detail">
+        <strong>Location:</strong> Grove City, PA<br>
+        <strong>Email:</strong> [ASSIGNOR EMAIL]<br>
+        <strong>Relationship:</strong> Father of Assignee<br>
+        <strong>Role:</strong> Person who physically captured the image using the Assignee's device, at the Assignee's direction
+      </div>
+    </div>
+
+    <div class="and-divider">
+      <div class="and-line"></div>
+      <div class="and-text">— and —</div>
+      <div class="and-line"></div>
+    </div>
+
+    <div class="party-card">
+      <div class="party-role">Assignee (Copyright Owner)</div>
+      <div class="party-name">Dallas Casciani</div>
+      <div class="party-detail">
+        <strong>Location:</strong> Grove City, PA<br>
+        <strong>Email:</strong> DallasCasciani21pa@gmail.com<br>
+        <strong>Relationship:</strong> Son of Assignor; device owner; primary subject of the Work<br>
+        <strong>Role:</strong> Owner of capturing device; subject of photograph; person who requested image be taken
+      </div>
+    </div>
+  </div>
+
+  <!-- Background / Recitals -->
+  <div class="section recitals">
+    <div class="section-title"><span class="section-number">R</span>Background &amp; Recitals</div>
+    <ol type="A">
+      <li>The Assignor, MR. CASCIANI, physically captured the photograph described herein on <strong>September 21, 2024</strong>, using a device that is the sole personal property of the Assignee, Dallas Casciani — an Apple iPhone 12 mini.</li>
+      <li>The photograph was taken at the Assignee's explicit direction and request, immediately following a college football game in which the Assignee participated as a player (Grove City College Wolverines, #32) at Chuck Noll Field, Saint Vincent College, Latrobe, Pennsylvania.</li>
+      <li>The Assignee, Dallas Casciani, is the primary and intended subject of the Work.</li>
+      <li>The Assignor had no independent claim to authorship or ownership of the Work, and formally acknowledges that all rights belong to the Assignee by virtue of device ownership, direction, and subject matter.</li>
+      <li>The Assignor intends to formally document the full and irrevocable transfer of all rights, title, and interest in the Work to the Assignee.</li>
+    </ol>
+  </div>
+
+  <!-- Section 1: Copyright Details -->
+  <div class="section">
+    <div class="section-title"><span class="section-number">1</span>Copyright Details &amp; Work Description</div>
+    <p>The copyright assigned under this Assignment includes the following Work, identified by verified EXIF metadata:</p>
+
+    <table class="metadata-table">
+      <thead>
+        <tr><th>Metadata Field</th><th>Verified Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Filename</td><td>IMG_20260419_225827.heic</td></tr>
+        <tr><td>Date &amp; Time of Capture</td><td>September 21, 2024 — 4:23:40 PM EDT (20:23:39 UTC)</td></tr>
+        <tr><td>GPS Coordinates</td><td>40°17'24.39"N, 79°24'12.69"W</td></tr>
+        <tr><td>GPS Positional Error</td><td>±4.585 meters</td></tr>
+        <tr><td>Location (Confirmed)</td><td>Chuck Noll Field, Saint Vincent College, Latrobe (Lawson Heights), Pennsylvania 15650</td></tr>
+        <tr><td>Event Context</td><td>Post-game at PAC Division III football game: Grove City College Wolverines (#9, eventual 56–7 winners) vs. Saint Vincent College Bearcats</td></tr>
+        <tr><td>Assignee's Jersey Number</td><td>#32 — Grove City College Wolverines</td></tr>
+        <tr><td>Capturing Device</td><td>Apple iPhone 12 mini (personal property of Assignee)</td></tr>
+        <tr><td>Device OS at Capture</td><td>iOS 17.6.1</td></tr>
+        <tr><td>Camera</td><td>Wide Camera — 26mm equivalent, f/1.6, ISO 32, 1/4464s shutter speed</td></tr>
+        <tr><td>Image Dimensions</td><td>4032 × 3024 pixels (12.2 megapixels)</td></tr>
+        <tr><td>File Size</td><td>2.0 MB (HEIC format)</td></tr>
+        <tr><td>Altitude</td><td>332.9 m above sea level</td></tr>
+        <tr><td>Registration Number</td><td>N/A — Unregistered Personal Work</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 2: Assignment & Consideration -->
+  <div class="section">
+    <div class="section-title"><span class="section-number">2</span>Assignment &amp; Consideration</div>
+    <p>The Assignor, having captured the image at the Assignee's explicit request using the Assignee's own personal device, hereby acknowledges that ownership of the Work rightfully belongs to the Assignee. In recognition of the circumstances of creation — Assignee's personal device, Assignee's direction, Assignee as primary subject — the Assignor does hereby <strong>sell, assign, and transfer to the Assignee all right, title, and interest</strong> in and to the Copyright, including all renewals, extensions, and reversions thereof, without requirement of monetary consideration.</p>
+    <p>The Assignor warrants that no other agreement, license, or assignment of the Work has been made to any third party and that the Assignor has the full authority to execute this Assignment.</p>
+  </div>
+
+  <!-- Section 3: Date of Rights Transfer -->
+  <div class="section">
+    <div class="section-title"><span class="section-number">3</span>Date of Rights Transfer</div>
+    <p>The Parties acknowledge that the Work was created on <strong>September 21, 2024</strong>. The Parties agree that the legal transfer of all ownership rights is effective as of that date — the date of original capture — given that the Work was created at the Assignee's request, on the Assignee's own device, depicting the Assignee as the primary subject. No retroactive claims by any third party to any use of the Work on or after September 21, 2024, are authorized.</p>
+  </div>
+
+  <!-- Section 4: Rights Conferred -->
+  <div class="section">
+    <div class="section-title"><span class="section-number">4</span>Rights Conferred</div>
+    <p>This Assignment transfers <strong>all exclusive rights</strong> conferred by <strong>Section 106 of the U.S. Copyright Act (17 U.S.C. § 106)</strong>, including but not limited to:</p>
+    <ul class="rights-list">
+      <li>The exclusive right to <strong>reproduce</strong> the Work in any medium or format</li>
+      <li>The exclusive right to <strong>distribute</strong> copies of the Work</li>
+      <li>The exclusive right to <strong>publicly display</strong> the Work</li>
+      <li>The exclusive right to <strong>create derivative works</strong> based on the Work</li>
+      <li>The exclusive right to <strong>authorize or withhold permission</strong> for any third-party use</li>
+      <li>The exclusive right to <strong>enforce the Copyright against third parties</strong>, including any person or platform that has used, published, posted, or distributed the Work without the Assignee's prior written authorization</li>
+      <li>The right to pursue all legal remedies available under <strong>17 U.S.C. § 501 et seq.</strong>, including statutory damages up to $150,000 per act of willful infringement</li>
+    </ul>
+    <p>The Assignor <strong>retains no further right</strong> to control, contest, license, or approve any use or removal of the Work from any platform, website, application, or publication.</p>
+  </div>
+
+  <!-- Section 5: Governing Law -->
+  <div class="section">
+    <div class="section-title"><span class="section-number">5</span>Governing Law</div>
+    <p>This Assignment shall be governed by and construed in accordance with the laws of the <strong>Commonwealth of Pennsylvania</strong> and <strong>U.S. Federal Copyright Law (17 U.S.C. § 101 et seq.)</strong>. Any dispute arising under this Assignment shall be subject to the jurisdiction of courts located in the Commonwealth of Pennsylvania.</p>
+    <div class="pa-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Governed by: Commonwealth of Pennsylvania &amp; U.S. Copyright Act, 17 U.S.C. § 101
+    </div>
+  </div>
+
+  <!-- Section 6: Representations & Warranties -->
+  <div class="section">
+    <div class="section-title"><span class="section-number">6</span>Representations &amp; Warranties</div>
+    <p>The Assignor represents and warrants that:</p>
+    <ul class="rights-list">
+      <li>The Assignor was the individual who physically captured the photograph on September 21, 2024, at Chuck Noll Field, Saint Vincent College, Latrobe, Pennsylvania</li>
+      <li>The photograph was captured using the Assignee's personal Apple iPhone 12 mini device, which is solely owned by the Assignee</li>
+      <li>The photograph was taken at the Assignee's direction, request, and instruction</li>
+      <li>No other person or entity has been granted any license, permission, or right to use the Work by the Assignor</li>
+      <li>The Assignor has not entered into any prior agreement that would conflict with or diminish the rights being transferred herein</li>
+      <li>The Assignor had no independent creative intent in the composition of the Work and acted solely at the Assignee's direction</li>
+      <li>The Work in the Assignee's possession is the authentic, original, unaltered Work as captured on the date stated herein</li>
+    </ul>
+  </div>
+
+  <!-- Section 7: Unauthorized Use Notice -->
+  <div class="section">
+    <div class="section-title"><span class="section-number">7</span>Notice Regarding Unauthorized Use</div>
+    <div class="notice-block">
+      <div class="notice-title">⚠ Notice of Unauthorized Use &amp; Copyright Infringement</div>
+      <p>The Assignee, <strong>Dallas Casciani</strong>, is the sole and exclusive copyright owner of all rights to the Work described in Section 1 of this Assignment. Any person, entity, website, application, social media platform, or online service currently displaying, distributing, publishing, or otherwise using this image <strong>without the express prior written permission of the Assignee</strong> is doing so without authorization and in direct violation of the U.S. Copyright Act (17 U.S.C. § 501).</p>
+      <p style="margin-top:8px;">The Assignee expressly reserves all rights to pursue civil and/or criminal remedies available under 17 U.S.C. §§ 501–513, including injunctive relief, actual damages, and statutory damages of up to <strong>$150,000 per act of willful infringement</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Section 8: Entire Agreement -->
+  <div class="section">
+    <div class="section-title"><span class="section-number">8</span>Entire Agreement &amp; Severability</div>
+    <p>This Assignment constitutes the entire agreement between the Parties with respect to the subject matter hereof and supersedes all prior and contemporaneous negotiations, representations, and agreements. If any provision of this Assignment is found to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.</p>
+  </div>
+
+  <!-- Signature Block -->
+  <div class="sig-section">
+    <div class="sig-header">In Witness Whereof</div>
+    <p style="text-align:center; margin-bottom:28px; font-size:10.5pt;">The Parties have executed this Assignment of Copyright as of the date first written above.</p>
+
+    <div class="sig-grid">
+
+      <!-- Assignor -->
+      <div class="sig-block">
+        <div class="sig-role">Assignor Signature</div>
+        <div class="sig-line"></div>
+        <div class="sig-name">MR. CASCIANI</div>
+        <div class="sig-details">
+          Assignor<br>
+          Grove City, PA<br>
+          Email: [ASSIGNOR EMAIL]
+        </div>
+        <div class="sig-date-block">
+          <div style="font-size:9pt; color:#555550; margin-bottom:4px;">Date Signed:</div>
+          <div class="sig-date-line">
+            <span class="sig-date-label">Date: </span>
+            <div class="sig-date-underline"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assignee -->
+      <div class="sig-block">
+        <div class="sig-role">Assignee Signature</div>
+        <div class="sig-line"></div>
+        <div class="sig-name">Dallas Casciani</div>
+        <div class="sig-details">
+          Assignee<br>
+          Grove City, PA<br>
+          Email: DallasCasciani21pa@gmail.com
+        </div>
+        <div class="sig-date-block">
+          <div style="font-size:9pt; color:#555550; margin-bottom:4px;">Date Signed:</div>
+          <div class="sig-date-line">
+            <span class="sig-date-label">Date: </span>
+            <div class="sig-date-underline"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Notary Placeholder -->
+    <div style="margin-top:40px; border: 1px dashed #aaa8a0; padding: 18px 20px; background:#fafaf8;">
+      <div style="font-size:8pt; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#555550; margin-bottom:10px;">Notary Acknowledgment (Optional — Recommended for Enforcement)</div>
+      <p style="font-size:9.5pt; color:#555550; margin-bottom:10px;">Commonwealth of Pennsylvania, County of ____________________</p>
+      <p style="font-size:9.5pt; color:#555550; margin-bottom:14px;">Subscribed and sworn before me on __________________, 20____, by _______________________________, who is personally known to me or proved on the basis of satisfactory evidence to be the person whose name is subscribed to the within instrument.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:8px;">
+        <div>
+          <div style="border-bottom:1px solid #aaa; height:30px;"></div>
+          <div style="font-size:8.5pt; color:#555550; margin-top:4px;">Notary Public Signature</div>
+        </div>
+        <div>
+          <div style="border-bottom:1px solid #aaa; height:30px;"></div>
+          <div style="font-size:8.5pt; color:#555550; margin-top:4px;">Commission Expiration Date</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; font-size:9pt; color:#555550; font-style:italic;">Notary Seal / Stamp:</div>
+      <div style="border:1px solid #c8c4bc; height:60px; margin-top:6px; background:#fff;"></div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="doc-footer">
+    <span>Assignment of Copyright — Dallas Casciani &amp; MR. CASCIANI</span>
+    <span>Effective: September 21, 2024 &nbsp;|&nbsp; Grove City, PA &nbsp;|&nbsp; 17 U.S.C. § 101 et seq.</span>
+  </div>
+
+</div>
+
+</body>
+</html>

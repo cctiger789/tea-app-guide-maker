@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Filling Guide – Dallas Casciani</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        :root {
+            --bg: #0d0f14; --surface: #13161e; --surface2: #1a1e29;
+            --border: #252a38; --border-bright: #2e3448;
+            --gold: #c8965a; --gold-dim: #7d5a2e; --gold-glow: rgba(200,150,90,0.08);
+            --text: #dce1ee; --text-dim: #8a90a8;
+            --mono: 'IBM Plex Mono', monospace;
+            --serif: 'Libre Baskerville', serif;
+            --display: 'Playfair Display', serif;
+        }
+
+        * { box-sizing: border-box; margin:0; padding:0; }
+        body { background: var(--bg); color: var(--text); font-family: var(--serif); font-size: 15px; line-height: 1.7; padding: 40px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 { font-family: var(--display); font-size: 42px; text-align: center; margin-bottom: 10px; color: #fff; }
+        .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 50px; font-size: 16px; }
+        .form-section { background: var(--surface); border: 2px solid var(--border-bright); border-radius: 12px; padding: 32px; margin-bottom: 40px; }
+        .form-header { font-family: var(--display); font-size: 26px; color: var(--gold); margin-bottom: 24px; border-bottom: 2px solid var(--gold-dim); padding-bottom: 12px; }
+        .field { margin-bottom: 20px; }
+        .field-label { font-family: var(--mono); font-size: 12px; color: var(--gold); letter-spacing: 1px; margin-bottom: 6px; display: block; text-transform: uppercase; }
+        .field-value { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 14px 18px; color: #fff; font-family: var(--mono); font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+        .copy-btn { background: var(--gold); color: #2c2c2c; border: none; padding: 8px 16px; border-radius: 4px; font-family: var(--mono); font-size: 11px; cursor: pointer; margin-top: 8px; transition: all 0.2s; }
+        .copy-btn:hover { background: #fff; }
+        .copy-btn.copied { background: var(--green); color: #fff; }
+        footer { text-align: center; margin-top: 60px; color: var(--text-dim); font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Form Filling Guide</h1>
+    <p class="subtitle">Dallas Casciani • Case Number: 1-15146426151 • Assignment Date: April 7, 2026</p>
+
+    <!-- FORM 1: VERCEL -->
+    <div class="form-section">
+        <div class="form-header">1. Vercel Abuse Report Form</div>
+
+        <div class="field">
+            <div class="field-label">Your Full Name</div>
+            <div class="field-value" id="v1">Dallas Casciani</div>
+            <button class="copy-btn" onclick="copyField(this, 'v1')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Your Email Address</div>
+            <div class="field-value" id="v2">DallasCasciani21pa@gmail.com</div>
+            <button class="copy-btn" onclick="copyField(this, 'v2')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Abuse Type</div>
+            <div class="field-value" id="v3">Copyright Infringement / DMCA</div>
+            <button class="copy-btn" onclick="copyField(this, 'v3')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Infringing URL</div>
+            <div class="field-value" id="v4">https://teaforwomen.onelink.me/Jqip/share?postId=d397f4c9-35c9-4c0f-bfc4-e9a6802b26f2</div>
+            <button class="copy-btn" onclick="copyField(this, 'v4')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Where is the infringing material found?</div>
+            <div class="field-value" id="v5">The entire post contains my copyrighted photograph without authorization.</div>
+            <button class="copy-btn" onclick="copyField(this, 'v5')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Detailed Description of Copyrighted Work</div>
+            <div class="field-value" id="v6">Color digital photograph taken with Apple iPhone 12 mini at Chuck Noll Field, Saint Vincent College, Latrobe, Pennsylvania on September 21, 2024. The photograph is registered with the U.S. Copyright Office under Case Number 1-15146426151. Full copyright was assigned to me by the original creator (Marc Casciani) via written Assignment of Copyright dated April 7, 2026.</div>
+            <button class="copy-btn" onclick="copyField(this, 'v6')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Original URL (Location of Original Material)</div>
+            <div class="field-value" id="v7">https://teaforwomen.onelink.me/Jqip/share?postId=d397f4c9-35c9-4c0f-bfc4-e9a6802b26f2</div>
+            <button class="copy-btn" onclick="copyField(this, 'v7')">Copy</button>
+        </div>
+    </div>
+
+    <!-- FORM 2: TEA TAKEDOWN -->
+    <div class="form-section">
+        <div class="form-header">2. Tea - Content Takedown Request Form</div>
+
+        <div class="field">
+            <div class="field-label">Your Email Address</div>
+            <div class="field-value" id="t1">DallasCasciani21pa@gmail.com</div>
+            <button class="copy-btn" onclick="copyField(this, 't1')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Reason for Takedown Request</div>
+            <div class="field-value" id="t2">The post contains my copyrighted photograph used without authorization and includes false and defamatory accusations of sexual assault. The photograph is registered with the U.S. Copyright Office under Case Number 1-15146426151. Full copyright was assigned to me on April 7, 2026.</div>
+            <button class="copy-btn" onclick="copyField(this, 't2')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Your First Name</div>
+            <div class="field-value" id="t3">Dallas</div>
+            <button class="copy-btn" onclick="copyField(this, 't3')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Your Age</div>
+            <div class="field-value" id="t4">21</div>
+            <button class="copy-btn" onclick="copyField(this, 't4')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Post City/State</div>
+            <div class="field-value" id="t5">Grove City, PA</div>
+            <button class="copy-btn" onclick="copyField(this, 't5')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Username of Poster</div>
+            <div class="field-value" id="t6">heyitsme3416</div>
+            <button class="copy-btn" onclick="copyField(this, 't6')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Share Link of Post</div>
+            <div class="field-value" id="t7">https://teaforwomen.onelink.me/Jqip/share?postId=d397f4c9-35c9-4c0f-bfc4-e9a6802b26f2</div>
+            <button class="copy-btn" onclick="copyField(this, 't7')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Any Other Information</div>
+            <div class="field-value" id="t8">The post is located at: https://app.teaforwomen.com/men-feed/d397f4c9-35c9-4c0f-bfc4-e9a6802b26f2. My copyright registration case number is 1-15146426151.</div>
+            <button class="copy-btn" onclick="copyField(this, 't8')">Copy</button>
+        </div>
+    </div>
+
+    <!-- FORM 3: TEA DMCA FORM -->
+    <div class="form-section">
+        <div class="form-header">3. Tea DMCA Request Form (Freshdesk)</div>
+
+        <div class="field">
+            <div class="field-label">Verified Email Address</div>
+            <div class="field-value" id="d1">DallasCasciani21pa@gmail.com</div>
+            <button class="copy-btn" onclick="copyField(this, 'd1')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Full Legal Name (First, Last)</div>
+            <div class="field-value" id="d2">Dallas Casciani</div>
+            <button class="copy-btn" onclick="copyField(this, 'd2')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Physical Address</div>
+            <div class="field-value" id="d3">146 Windwood Dr, Wexford, PA 15090</div>
+            <button class="copy-btn" onclick="copyField(this, 'd3')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Phone Number</div>
+            <div class="field-value" id="d4">412-789-3322</div>
+            <button class="copy-btn" onclick="copyField(this, 'd4')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Name of Copyright Owner</div>
+            <div class="field-value" id="d5">Dallas Casciani</div>
+            <button class="copy-btn" onclick="copyField(this, 'd5')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Ownership of the Content</div>
+            <div class="field-value" id="d6">I am the sole copyright owner. The work was assigned to me by the original creator (Marc Casciani) on April 7, 2026. U.S. Copyright Office Case Number: 1-15146426151.</div>
+            <button class="copy-btn" onclick="copyField(this, 'd6')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Title of the Work</div>
+            <div class="field-value" id="d7">Dallas Casciani at Chuck Noll Field, September 21, 2024</div>
+            <button class="copy-btn" onclick="copyField(this, 'd7')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Verification of Ownership of Work</div>
+            <div class="field-value" id="d8">The photograph was taken on September 21, 2024 at Chuck Noll Field, Saint Vincent College, Latrobe, PA using my personal iPhone 12 mini. Full copyright was assigned to me by the photographer (Marc Casciani) via written Assignment of Copyright dated April 7, 2026. The work is registered with the U.S. Copyright Office under Case Number 1-15146426151.</div>
+            <button class="copy-btn" onclick="copyField(this, 'd8')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Explanation of Match</div>
+            <div class="field-value" id="d9">The photograph posted at https://teaforwomen.onelink.me/Jqip/share?postId=d397f4c9-35c9-4c0f-bfc4-e9a6802b26f2 is the exact same photograph that I own. It is an exact match.</div>
+            <button class="copy-btn" onclick="copyField(this, 'd9')">Copy</button>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Date Content Was Observed on the Platform</div>
+            <div class="field-value" id="d10">09/27/2025</div>
+            <button class="copy-btn" onclick="copyField(this, 'd10')">Copy</button>
+        </div>
+    </div>
+
+    <footer>
+        All information is ready to copy. Use Adobe Acrobat Reader or DocuSign for electronic signatures on the assignment document.
+    </footer>
+
+</div>
+
+<script>
+    function copyField(btn, id) {
+        const el = document.getElementById(id);
+        const text = el.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const original = btn.innerHTML;
+            btn.innerHTML = '✅ COPIED!';
+            setTimeout(() => { btn.innerHTML = original; }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
