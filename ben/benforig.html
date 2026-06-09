@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ben's Instagram Messages for Tea App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 25px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #405de6;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .message-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #405de6;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .message {
+            white-space: pre-line;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .copy-btn {
+            background: #405de6;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .copy-btn:hover {
+            background: #3448c5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+        
+        .comments-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .comment-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #e1306c;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .comment {
+            white-space: pre-line;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        @media (min-width: 768px) {
+            .comments-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Instagram Messages for Tea App</h1>
+            <p class="subtitle">Customized templates for Ben Hogan to demand action</p>
+        </header>
+        
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">Instagram Direct Messages</h2>
+                
+                <div class="message-container">
+                    <div class="message">I've filed multiple DMCA takedown requests to accounthelp@teaforwomen.com, support@teatheapp.com, and Apple regarding unauthorized use of my copyrighted photograph in postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad. I've received no response. Having just lost my mother in a tragic accident, this copyright theft is worsening my mental health crisis. Please direct me to appropriate legal contact ASAP!</div>
+                    <button class="copy-btn" onclick="copyToClipboard(this)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy DM 1
+                    </button>
+                </div>
+                
+                <div class="message-container">
+                    <div class="message">I'm grieving my mother's sudden death while dealing with your copyright infringement in postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad. Your silence is cruel and worsening my trauma. I've emailed benhogan220@gmail.com multiple times with no response. This is causing severe emotional distress. I need legal contact immediately before this destroys my mental health completely.</div>
+                    <button class="copy-btn" onclick="copyToClipboard(this)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy DM 2
+                    </button>
+                </div>
+                
+                <div class="message-container">
+                    <div class="message">Your platform is using my copyrighted photo without permission in postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad. I'm already struggling with my mother's tragic death, and your refusal to respond is pushing me to the edge. I've tried all your contact methods with no results. This negligence is unacceptable. Provide legal contact NOW before I escalate this publicly.</div>
+                    <button class="copy-btn" onclick="copyToClipboard(this)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy DM 3
+                    </button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">Public Instagram Comments</h2>
+                
+                <div class="comments-grid">
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp Grieving my mother's death while you steal my work. Remove postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad NOW!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 1
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp Your copyright theft is destroying my mental health after losing my mom. Remove postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 2
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp I'm in crisis after my mother's death. Stop ignoring my stolen content in postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 3
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp My mental health is collapsing. Remove my stolen photo from postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad immediately!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 4
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp Your silence is cruel while I mourn my mother. Take down postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad NOW!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 5
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp I'm struggling to survive after my mom's death. Your copyright theft is pushing me over the edge. Remove postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 6
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp This copyright violation during my grief is unbearable. Remove postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad immediately!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 7
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp Your theft is worsening my trauma after losing my mother. Remove postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad TODAY!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 8
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp I'm in emotional crisis. Stop ignoring my DMCA requests for postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 9
+                        </button>
+                    </div>
+                    
+                    <div class="comment-container">
+                        <div class="comment">@TeaApp Your negligence is destroying me after my mother's death. Remove postId=c713a68f-824c-4bcc-b37a-22bdcf6fe2ad NOW!</div>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy Comment 10
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Use these templates to contact Tea App on Instagram. Click the copy buttons to easily paste the messages.</p>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(button) {
+            const messageContainer = button.parentElement;
+            const messageElement = messageContainer.querySelector('.message') || messageContainer.querySelector('.comment');
+            const text = messageElement.innerText;
+            
+            navigator.clipboard.writeText(text).then(function() {
+                const originalText = button.innerHTML;
+                button.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Copied!
+                `;
+                
+                setTimeout(function() {
+                    button.innerHTML = originalText;
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy text: ', err);
+                alert('Failed to copy text. Please try again.');
+            });
+        }
+    </script>
+</body>
+</html>
