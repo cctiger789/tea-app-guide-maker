@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Removal Campaign - Tea Dating Advice App</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .client-summary {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .summary-item {
+            padding: 10px;
+            background-color: var(--light);
+            border-radius: 5px;
+        }
+        
+        .campaign-overview {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent);
+        }
+        
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+        
+        .time-marker {
+            background-color: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            min-width: 100px;
+            text-align: center;
+            margin-right: 20px;
+        }
+        
+        .email-content {
+            flex: 1;
+            padding: 15px;
+            background-color: var(--light);
+            border-radius: 5px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .email-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .email-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .email-number {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .email-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .email-meta {
+            margin-left: auto;
+            text-align: right;
+            color: #777;
+        }
+        
+        .email-body {
+            line-height: 1.8;
+        }
+        
+        .email-body h3 {
+            color: var(--primary);
+            margin: 20px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .legal-highlight {
+            background-color: #fff9e6;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .urgent-highlight {
+            background-color: #ffe6e6;
+            border-left: 4px solid var(--danger);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .copy-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .action-steps {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--success);
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .step-card {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .step-number {
+            background-color: var(--success);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .email-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .email-meta {
+                margin-left: 0;
+                margin-top: 10px;
+                text-align: left;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .time-marker {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Removal for Armand Harvey</h1>
+            <p class="subtitle">Made By Chris Frye</p>
+        </header>
+        
+        <section class="client-summary">
+            <h2>Client Information</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <strong>Full Name:</strong> Armand Harvey
+                </div>
+                <div class="summary-item">
+                    <strong>Age:</strong> 28
+                </div>
+                <div class="summary-item">
+                    <strong>Location:</strong> Los Angeles, CA
+                </div>
+                <div class="summary-item">
+                    <strong>Phone:</strong> 202-714-7606
+                </div>
+                <div class="summary-item">
+                    <strong>Email:</strong> armandhcali202@gmail.com
+                </div>
+                <div class="summary-item">
+                    <strong>Occupation:</strong> Private Individual
+                </div>
+            </div>
+            <div style="margin-top: 15px;">
+                <div class="summary-item">
+                    <strong>Mental Health Concerns:</strong> Severe anxiety, emotional distress, defamation-related trauma
+                </div>
+                <div class="summary-item">
+                    <strong>Unique Circumstances:</strong> Private images stolen from Instagram, false allegations of manipulative behavior, coordinated character attack
+                </div>
+            </div>
+        </section>
+        
+        <section class="campaign-overview">
+            <h2>Campaign Strategy Overview</h2>
+            <p>This 8-email campaign is designed to systematically escalate pressure on the Tea Dating Advice app to remove unauthorized content featuring Armand Harvey. The strategy incorporates DMCA procedures, California state laws, mental health impact language, and threats of platform delisting.</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time-marker">9:00 AM</div>
+                    <div class="email-content">
+                        <strong>Email 1:</strong> Initial TOS Violation Notice
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-marker">10:00 AM</div>
+                    <div class="email-content">
+                        <strong>Email 2:</strong> Formal DMCA Notice
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-marker">11:00 AM</div>
+                    <div class="email-content">
+                        <strong>Email 3:</strong> California State Law Violations
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-marker">12:00 PM</div>
+                    <div class="email-content">
+                        <strong>Email 4:</strong> Mental Health Crisis Alert
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-marker">1:00 PM</div>
+                    <div class="email-content">
+                        <strong>Email 5:</strong> Apple Guidelines Violation
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-marker">2:00 PM</div>
+                    <div class="email-content">
+                        <strong>Email 6:</strong> Litigation Hold Notice
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-marker">3:00 PM</div>
+                    <div class="email-content">
+                        <strong>Email 7:</strong> Executive & Media Escalation
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-marker">4:00 PM</div>
+                    <div class="email-content">
+                        <strong>Email 8:</strong> Final 24-Hour Ultimatum
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="email-section">
+            <div class="email-header">
+                <div class="email-number">1</div>
+                <div class="email-title">Initial TOS Violation Notice</div>
+                <div class="email-meta">9:00 AM · Day 1</div>
+            </div>
+            <div class="email-body">
+                <p><strong>To:</strong> accounthelp@teaforwomen.com</p>
+                <p><strong>Cc:</strong> AppStoreNotices@apple.com, copyrightnotices@apple.com, appreview@apple.com</p>
+                <p><strong>Subject:</strong> URGENT: Terms of Service Violation - Unauthorized Content Featuring Armand Harvey</p>
+                
+                <h3>Formal Notice of Terms of Service Violation</h3>
+                <p>To the Legal Department and Content Moderation Team at Tea Dating Advice App,</p>
+                
+                <p>I am writing on behalf of my client, Armand Harvey, to formally notify you of a severe violation of your platform's Terms of Service. Your platform has posted unauthorized content featuring my client without consent.</p>
+                
+                <div class="legal-highlight">
+                    <strong>Violation Details:</strong><br>
+                    - Post URL: https://teaforwomen.onelink.me/Jqip/share?postId=08c5a34c-7055-4ada-9b7b-ed00828268fd<br>
+                    - Offending Usernames: getoveritbae, havenonearth<br>
+                    - Content Type: Private images and defamatory text<br>
+                    - TOS Sections Violated: User Conduct, Privacy, Harassment, Copyright policies
+                </div>
+                
+                <p>This content constitutes a clear violation of your stated community guidelines regarding harassment, privacy, and unauthorized use of personal images. My client never granted permission for their private photographs or personal information to be shared on your platform.</p>
+                
+                <p>We demand immediate removal of this content and all associated metadata. Failure to act within 24 hours will result in escalation to formal DMCA takedown procedures and reporting to app store platforms.</p>
+                
+                <p>Please confirm receipt of this notice and provide your intended course of action.</p>
+                
+                <p><strong>Sincerely,</strong><br>
+                Digital Privacy Legal Strategist<br>
+                Legal Representative for Armand Harvey</p>
+                
+                <button class="copy-btn" onclick="copyEmail(1)">Copy Email Content</button>
+            </div>
+        </section>
+        
+        <section class="email-section">
+            <div class="email-header">
+                <div class="email-number">2</div>
+                <div class="email-title">Formal DMCA Notice</div>
+                <div class="email-meta">10:00 AM · Day 1</div>
+            </div>
+            <div class="email-body">
+                <p><strong>To:</strong> accounthelp@teaforwomen.com</p>
+                <p><strong>Cc:</strong> AppStoreNotices@apple.com, copyrightnotices@apple.com, appreview@apple.com</p>
+                <p><strong>Subject:</strong> FORMAL DMCA TAKEDOWN NOTICE: Unauthorized Use of Copyrighted Images of Armand Harvey</p>
+                
+                <h3>Digital Millennium Copyright Act (DMCA) Takedown Notice</h3>
+                <p>To the Designated Copyright Agent at Tea Dating Advice App,</p>
+                
+                <p>Pursuant to 17 U.S.C. § 512(c), this constitutes a formal DMCA takedown notice regarding unauthorized use of copyrighted material on your platform.</p>
+                
+                <div class="legal-highlight">
+                    <strong>DMCA Compliance Requirements:</strong><br>
+                    - Identification of copyrighted work: Personal photographs of Armand Harvey<br>
+                    - Infringing material location: https://teaforwomen.onelink.me/Jqip/share?postId=08c5a34c-7055-4ada-9b7b-ed00828268fd<br>
+                    - Contact information: armandhcali202@gmail.com, 202-714-7606<br>
+                    - Good faith statement: Content used without authorization<br>
+                    - Accuracy statement: Under penalty of perjury
+                </div>
+                
+                <p>My client, Armand Harvey, holds full copyright to the images being unlawfully distributed on your platform. These images include personal photographs taken at a wedding by a friend and self-portraits, all of which have never been licensed for public distribution.</p>
+                
+                <p>As a service provider, you are required to expeditiously remove or disable access to the infringing material upon receipt of this notice. Failure to comply exposes your platform to secondary liability for copyright infringement.</p>
+                
+                <p>We have preserved metadata and original files that conclusively establish copyright ownership.</p>
+                
+                <p><strong>Sincerely,</strong><br>
+                Digital Privacy Legal Strategist<br>
+                Legal Representative for Armand Harvey</p>
+                
+                <button class="copy-btn" onclick="copyEmail(2)">Copy Email Content</button>
+            </div>
+        </section>
+        
+        <section class="email-section">
+            <div class="email-header">
+                <div class="email-number">3</div>
+                <div class="email-title">California State Law Violations</div>
+                <div class="email-meta">11:00 AM · Day 1</div>
+            </div>
+            <div class="email-body">
+                <p><strong>To:</strong> accounthelp@teaforwomen.com</p>
+                <p><strong>Cc:</strong> AppStoreNotices@apple.com, copyrightnotices@apple.com, appreview@apple.com</p>
+                <p><strong>Subject:</strong> VIOLATION OF CALIFORNIA LAWS: Defamation & Cyberharassment - Armand Harvey</p>
+                
+                <h3>Notice of California State Law Violations</h3>
+                <p>To the Legal Compliance Department at Tea Dating Advice App,</p>
+                
+                <p>This notice outlines specific violations of California statutes occurring on your platform regarding defamatory content featuring Armand Harvey of Los Angeles, California.</p>
+                
+                <div class="legal-highlight">
+                    <strong>California Law Violations:</strong><br>
+                    - California Civil Code § 1708.85: Sexual Cyberharassment<br>
+                    - California Civil Code § 48a: Defamation<br>
+                    - California Civil Code § 3344: Unauthorized Use of Name or Likeness<br>
+                    - California Penal Code § 653.2: Electronic Cyberharassment
+                </div>
+                
+                <p>The content in question meets all elements for defamation per se under California law, as it falsely attributes manipulative behavior, jealousy, and territorial conduct to my client. The coordinated character attack between multiple users constitutes unlawful cyberharassment.</p>
+                
+                <p>Your platform's continued hosting of this unlawful content after notification makes you potentially liable as a publisher under California precedent. We have already initiated documentation for civil action in Los Angeles Superior Court.</p>
+                
+                <p>Immediate removal is required to mitigate damages and avoid enhanced penalties available under California law for willful violations, including statutory damages up to $25,000 under Civil Code § 1708.85.</p>
+                
+                <p><strong>Sincerely,</strong><br>
+                Digital Privacy Legal Strategist<br>
+                Legal Representative for Armand Harvey</p>
+                
+                <button class="copy-btn" onclick="copyEmail(3)">Copy Email Content</button>
+            </div>
+        </section>
+        
+        <section class="email-section">
+            <div class="email-header">
+                <div class="email-number">4</div>
+                <div class="email-title">Mental Health Crisis Alert</div>
+                <div class="email-meta">12:00 PM · Day 1</div>
+            </div>
+            <div class="email-body">
+                <p><strong>To:</strong> accounthelp@teaforwomen.com</p>
+                <p><strong>Cc:</strong> AppStoreNotices@apple.com, copyrightnotices@apple.com, appreview@apple.com</p>
+                <p><strong>Subject:</strong> CRITICAL: Defamatory Content Causing Severe Mental Health Crisis - Armand Harvey</p>
+                
+                <h3>Urgent Mental Health Impact Notification</h3>
+                <p>To the Executive Team at Tea Dating Advice App,</p>
+                
+                <p>I am writing with extreme urgency regarding the severe mental health impact your platform's defamatory content is having on my client, Armand Harvey.</p>
+                
+                <div class="urgent-highlight">
+                    <strong>Mental Health Emergency:</strong><br>
+                    - Client experiencing severe anxiety and emotional distress<br>
+                    - Content has triggered significant psychological trauma<br>
+                    - Documented sleep disruption and social withdrawal directly linked to this incident<br>
+                    - Client seeking professional support due to this coordinated character attack
+                </div>
+                
+                <p>Your platform's failure to remove this damaging content constitutes negligence per se given the known vulnerabilities of my client. We have documentation establishing the causal connection between your inaction and my client's deteriorating mental state.</p>
+                
+                <p>Platforms have been held liable for similar failures under both common law negligence and statutory duties of care. The continued availability of this content creates an imminent risk of severe harm to a Los Angeles resident.</p>
+                
+                <p>This is not merely a content moderation issue but a situation causing genuine psychological harm requiring immediate intervention.</p>
+                
+                <p><strong>Sincerely,</strong><br>
+                Digital Privacy Legal Strategist<br>
+                Legal Representative for Armand Harvey</p>
+                
+                <button class="copy-btn" onclick="copyEmail(4)">Copy Email Content</button>
+            </div>
+        </section>
+        
+        <section class="email-section">
+            <div class="email-header">
+                <div class="email-number">5</div>
+                <div class="email-title">Apple Guidelines Violation</div>
+                <div class="email-meta">1:00 PM · Day 1</div>
+            </div>
+            <div class="email-body">
+                <p><strong>To:</strong> accounthelp@teaforwomen.com</p>
+                <p><strong>Cc:</strong> AppStoreNotices@apple.com, copyrightnotices@apple.com, appreview@apple.com</p>
+                <p><strong>Subject:</strong> APP STORE GUIDELINE VIOLATIONS: Defamation & Cyberharassment - Tea Dating Advice App</p>
+                
+                <h3>Formal Notice of App Store Guideline Violations</h3>
+                <p>To the App Review Board and Legal Compliance at Apple Inc.,</p>
+                
+                <p>This formal notice documents severe violations of Apple App Store Guidelines by the Tea Dating Advice application.</p>
+                
+                <div class="legal-highlight">
+                    <strong>App Store Guideline Violations:</strong><br>
+                    - Section 1.2: User Generated Content - inadequate moderation of defamatory content<br>
+                    - Section 5.1.1: Privacy - unauthorized use of personal data and images<br>
+                    - Section 5.2.5: Intellectual Property - hosting infringing personal photographs<br>
+                    - Section 5.3.4: Harassment - facilitating coordinated character attacks
+                </div>
+                
+                <p>The Tea Dating Advice app has failed to implement adequate content moderation systems, allowing clear defamation and cyberharassment to persist despite formal notification. This creates liability for Apple under principles of platform responsibility.</p>
+                
+                <p>We demand immediate investigation into these violations and suspension of the application until adequate moderation systems are implemented. Continued hosting of this unlawful content violates Apple's own commitment to user safety and privacy.</p>
+                
+                <p>Failure to address these violations will necessitate formal complaints to regulatory bodies including the FTC and California Attorney General.</p>
+                
+                <p><strong>Sincerely,</strong><br>
+                Digital Privacy Legal Strategist<br>
+                Legal Representative for Armand Harvey</p>
+                
+                <button class="copy-btn" onclick="copyEmail(5)">Copy Email Content</button>
+            </div>
+        </section>
+        
+        <section class="email-section">
+            <div class="email-header">
+                <div class="email-number">6</div>
+                <div class="email-title">Litigation Hold Notice</div>
+                <div class="email-meta">2:00 PM · Day 1</div>
+            </div>
+            <div class="email-body">
+                <p><strong>To:</strong> accounthelp@teaforwomen.com</p>
+                <p><strong>Cc:</strong> AppStoreNotices@apple.com, copyrightnotices@apple.com, appreview@apple.com</p>
+                <p><strong>Subject:</strong> LITIGATION HOLD NOTICE: Preserve All Evidence Related to Armand Harvey Defamation</p>
+                
+                <h3>Formal Litigation Hold Notice</h3>
+                <p>To the Legal Department and IT Department at Tea Dating Advice App,</p>
+                
+                <p>This constitutes a formal litigation hold notice requiring preservation of all evidence related to the unauthorized content featuring Armand Harvey.</p>
+                
+                <div class="legal-highlight">
+                    <strong>Preservation Requirements:</strong><br>
+                    - Complete user data for "getoveritbae", "havenonearth" and all associated accounts<br>
+                    - Server logs, IP addresses, and access records for the content<br>
+                    - All internal communications regarding content moderation decisions<br>
+                    - Metadata and backend data for the infringing posts<br>
+                    - Records of any previous moderation actions on this content
+                </div>
+                
+                <p>Failure to preserve this evidence constitutes spoliation and will result in sanctions including adverse inference instructions and monetary penalties. You must suspend any document destruction policies for all relevant materials.</p>
+                
+                <p>We have already initiated the legal complaint process and will be filing in Los Angeles Superior Court within 10 business days if content remains available. The claims will include defamation, invasion of privacy, intentional infliction of emotional distress, and negligence.</p>
+                
+                <p>Formal discovery requests will follow filing, requiring production of all preserved materials.</p>
+                
+                <p><strong>Sincerely,</strong><br>
+                Digital Privacy Legal Strategist<br>
+                Legal Representative for Armand Harvey</p>
+                
+                <button class="copy-btn" onclick="copyEmail(6)">Copy Email Content</button>
+            </div>
+        </section>
+        
+        <section class="email-section">
+            <div class="email-header">
+                <div class="email-number">7</div>
+                <div class="email-title">Executive & Media Escalation</div>
+                <div class="email-meta">3:00 PM · Day 1</div>
+            </div>
+            <div class="email-body">
+                <p><strong>To:</strong> accounthelp@teaforwomen.com</p>
+                <p><strong>Cc:</strong> AppStoreNotices@apple.com, copyrightnotices@apple.com, appreview@apple.com</p>
+                <p><strong>Subject:</strong> FINAL NOTICE: Executive Escalation & Media Exposure Imminent - Armand Harvey Case</p>
+                
+                <h3>Notice of Executive Escalation and Media Strategy</h3>
+                <p>To the CEO and Board of Directors at Tea Dating Advice App,</p>
+                
+                <p>This final notice before media escalation outlines the imminent public relations crisis and executive liability your platform faces regarding the defamatory content featuring Armand Harvey.</p>
+                
+                <div class="urgent-highlight">
+                    <strong>Imminent Actions:</strong><br>
+                    - Press release to LA Times, KTLA5, and California media outlets<br>
+                    - Social media campaign highlighting your failure to prevent cyberharassment<br>
+                    - Regulatory complaints to FTC, California AG, and EU data protection authorities<br>
+                    - Community alerts about platform's dangerous enabling of character attacks
+                </div>
+                
+                <p>We have prepared a comprehensive media package including:</p>
+                <ul>
+                    <li>Documented timeline of your platform's inaction</li>
+                    <li>Evidence of psychological harm caused to my client</li>
+                    <li>Expert analysis of your inadequate moderation systems</li>
+                    <li>Screen captures showing coordinated defamation campaign</li>
+                </ul>
+                
+                <p>This situation will become a case study in platform responsibility failure, with significant reputational and financial consequences for your company. Executive leadership may face personal liability for ignoring known defamation on your platform.</p>
+                
+                <p>This is your final opportunity to resolve this matter privately before public exposure.</p>
+                
+                <p><strong>Sincerely,</strong><br>
+                Digital Privacy Legal Strategist<br>
+                Legal Representative for Armand Harvey</p>
+                
+                <button class="copy-btn" onclick="copyEmail(7)">Copy Email Content</button>
+            </div>
+        </section>
+        
+        <section class="email-section">
+            <div class="email-header">
+                <div class="email-number">8</div>
+                <div class="email-title">Final 24-Hour Ultimatum</div>
+                <div class="email-meta">4:00 PM · Day 1</div>
+            </div>
+            <div class="email-body">
+                <p><strong>To:</strong> accounthelp@teaforwomen.com</p>
+                <p><strong>Cc:</strong> AppStoreNotices@apple.com, copyrightnotices@apple.com, appreview@apple.com</p>
+                <p><strong>Subject:</strong> FINAL 24-HOUR ULTIMATUM: Legal Action Commencing Against Tea Dating Advice</p>
+                
+                <h3>Final Notice Before Legal Action</h3>
+                <p>To the Legal Representatives of Tea Dating Advice App,</p>
+                
+                <p>This constitutes our final communication before commencing formal legal proceedings against your platform for failure to remove defamatory and unauthorized content featuring Armand Harvey.</p>
+                
+                <div class="urgent-highlight">
+                    <strong>Final Deadline:</strong><br>
+                    - You have 24 hours to remove all infringing content<br>
+                    - Provide written confirmation of removal<br>
+                    - Preserve all evidence as previously instructed<br>
+                    - Failure will result in immediate filing of lawsuit
+                </div>
+                
+                <p>The complaint will allege:</p>
+                <ul>
+                    <li>Violation of California Cyberharassment Act (Civil Code § 1708.85)</li>
+                    <li>Defamation per se under California law</li>
+                    <li>Intentional Infliction of Emotional Distress</li>
+                    <li>Negligence and Gross Negligence</li>
+                    <li>Violation of California Right of Publicity Act</li>
+                    <li>Digital Millennium Copyright Act Violations</li>
+                </ul>
+                
+                <p>We will seek statutory damages, compensatory damages, punitive damages, and attorneys' fees. The media strategy outlined in our previous communication will be implemented simultaneously with filing.</p>
+                
+                <p>This is your absolute final opportunity to avoid costly litigation and significant reputational damage.</p>
+                
+                <p><strong>Sincerely,</strong><br>
+                Digital Privacy Legal Strategist<br>
+                Legal Representative for Armand Harvey</p>
+                
+                <button class="copy-btn" onclick="copyEmail(8)">Copy Email Content</button>
+            </div>
+        </section>
+        
+                
+        <footer>
+            <p>made by chris frye.</p>
+        </footer>
+    </div>
+
+    <script>
+        function copyEmail(emailNumber) {
+            const emailSections = document.querySelectorAll('.email-section');
+            const emailSection = emailSections[emailNumber - 1];
+            const emailBody = emailSection.querySelector('.email-body');
+            
+            // Extract the text content to copy
+            const toLine = emailBody.querySelector('p:first-child').textContent;
+            const ccLine = emailBody.querySelector('p:nth-child(2)').textContent;
+            const subjectLine = emailBody.querySelector('p:nth-child(3)').textContent;
+            const contentParagraphs = emailBody.querySelectorAll('p:not(:first-child):not(:nth-child(2)):not(:nth-child(3))');
+            
+            let emailText = `${toLine}\n${ccLine}\n${subjectLine}\n\n`;
+            
+            contentParagraphs.forEach(p => {
+                emailText += `${p.textContent}\n\n`;
+            });
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(emailText).then(() => {
+                const button = emailBody.querySelector('.copy-btn');
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.style.backgroundColor = '#27ae60';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy email content. Please select and copy manually.');
+            });
+        }
+    </script>
+</body>
+</html>
